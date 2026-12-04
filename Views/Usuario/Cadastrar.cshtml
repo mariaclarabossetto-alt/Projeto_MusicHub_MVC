@@ -1,0 +1,89 @@
+@using Projeto_MusicHub.ViewModels
+@model CadastrarUsuarioViewModel
+
+@{
+    ViewData["Title"] = "Cadastrar Usuário";
+}
+
+<main class="conteudo-principal">
+
+    <div class="titulo">
+        <a href="s/Icone_seta_esquerda.svg" alt=""></a>
+        <h1>Cadastrar Usuário</h1>
+    </div>
+
+    <section>
+
+        <article class="receber-imagem">
+
+            <label for="foto" class="campo-foto">
+
+                <img src="" alt="Icone de foto">
+                <p>Adicionar Foto</p>
+                <p>Selecione uma foto para seu perfil</p>
+
+            </label>
+
+            <input asp-for="Foto" type="file" id="foto" accept=".jpg,.jpeg,.png,.webp">
+
+        </article>
+
+        <!-- FORMS -->
+        <form class="form">
+
+            <!-- NOME *-->
+            <div class="dados campo-nome">
+
+                <label asp-for="Nome">Nome completo</label>
+                <input asp-for="Nome" placeholder="Ex: Márcio Oliveira">
+                <span asp-validation-for="Nome" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- EMAIL -->
+            <div class="dados">
+
+                <label asp-for="Email">E-mail</label>
+                <input type="email" id="nome" placeholder="Ex.: marcio.oliveira@email.com">
+                <span asp-validation-for="Email" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- SENHA -->
+            <div class="dados">
+
+                <label asp-for="Senha">Senha</label>
+                <input asp-for="Senha" type="password" placeholder="Infrome a senha">
+
+            </div>
+
+            <!-- CELULAR -->
+            <div class="dados">
+
+                <label asp-for="Celular">Celular</label>
+                <input asp-for="Celular" type="tel" placeholder="Ex.: (11) 90000-0000">
+                <span asp-validation-for="Celular" class="mensagem-erro"></span>
+
+            </div>
+
+            <div class="dados">
+
+                <label asp-for="TipoUsuario">Tipo de usuário</label>
+
+                <select asp-for="TipoUsuario" id="tipo-usuario">
+                    <option value="">Selecione o tipo de usuário</option>
+                    <option value="Cliente">Cliente</option>
+                    <option value="Administrador">Administrador</option>
+                </select>
+
+                <span asp-validation-for="TipoUsuario" class="mensagem-erro"></span>
+
+            </div>
+
+            <button class="botao" type="submit">Salvar</button>
+
+        </form>
+
+    </section>
+        
+</main>
