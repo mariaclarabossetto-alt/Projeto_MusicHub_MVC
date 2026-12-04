@@ -9,10 +9,10 @@
     <link rel="stylesheet" href="~/css/global.css">
     <script src="https://iconify.design"></script>
     @await RenderSectionAsync("Styles", required: false)
-      <link rel="shortcut icon" href="~/imgs/imagens/Logo_musichub.svg" type="image/x-icon">
+    <link rel="shortcut icon" href="~/imgs/imagens/Logo_musichub.svg" type="image/x-icon">
 </head>
 
-<body>
+<body class="@ViewData["BodyClass"]">
 
     @if (User.IsInRole("Administrador"))
     {
@@ -33,10 +33,6 @@
             </button>
             <span class="cabecalho__perfil">Administrador</span>
         </header>
-
-        @RenderBody()
-
-        @await RenderSectionAsync("Scripts", required: false)
 
         @* FOOTER ADM *@
         <footer class="rodape">
@@ -126,10 +122,6 @@
         </header>
 
 
-        @RenderBody()
-
-        @await RenderSectionAsync("Scripts", required: false)
-
         @* FOOTER USU *@
         <footer class="rodape">
             <nav class="rodape__navegacao" aria-label="Navegação principal">
@@ -167,7 +159,6 @@
 
             @RenderBody()
     
-
             @await RenderSectionAsync("Scripts", required: false)
         </body>
 
