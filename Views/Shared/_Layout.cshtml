@@ -1,50 +1,165 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Projeto_MusicHub</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Projeto_MusicHub.styles.css" asp-append-version="true" />
-</head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Projeto_MusicHub</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+    <title>MusicHub - @ViewData["Title"]</title>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Projeto_MusicHub - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
-</body>
-</html>
+    <link rel="stylesheet" href="~/css/global.css">
+    <script src="https://iconify.design"></script>
+
+</head>
+
+<body>
+
+    @if (User.IsInRole("Administrador"))
+    {
+
+        @* HEADER ADM *@
+        <header class="cabecalho">
+            <a class="cabecalho__inicio" href="#">
+                <img src="../../../Imagens/Icone_casa_inicio.svg" alt="Pagina inicial">
+            </a>
+            <form class="cabecalho__pesquisa" role="search">
+                <label class="cabecalho__lupa" for="busca-site">
+                    <img src="../../../Imagens/Icone_lupa_busca.svg" alt="Pesquisar no MusicHub">
+                </label>
+                <input id="busca-site" type="search" name="busca" placeholder="Algo em específico hoje?">
+            </form>
+            <button class="cabecalho__filtros" type="button">
+                <img src="../../../Imagens/Icone_filtro.svg" alt="Filtros">
+            </button>
+            <span class="cabecalho__perfil">Administrador</span>
+        </header>
+
+
+        @* FOOTER ADM *@
+        <footer class="rodape">
+            <nav class="rodape__navegacao" aria-label="Navegação principal">
+                <ul class="rodape__lista">
+                    <li>
+                        <a class="rodape__link" href="../Albuns/Albuns.html">Álbuns</a>
+                    </li>
+
+                    <li>
+                        <a class="rodape__link" href="../Artistas/Artistas.html">Artistas</a>
+                    </li>
+
+                    <li>
+                        <a class="rodape__link" href="../Podcasts/Podcasts.html">Podcasts</a>
+                    </li>
+
+
+                    <li>
+                        <details class="rodape__cadastros">
+                            <summary class="rodape__acionador" aria-label="Opções de cadastro">
+                                <span aria-hidden="true">+</span>
+                            </summary>
+
+                            <div class="rodape__painel">
+                                <ul class="rodape__opcoes">
+                                    <li>
+                                        <a href="../../Tela Add Artistas/index.html">Adicionar Artista</a>
+                                    </li>
+
+                                    <li>
+                                        <a href="../../Tela Add Música/adicionar-musica.html">Adicionar Música</a>
+                                    </li>
+
+                                    <li>
+                                        <a href="../../Tela Adicionar Album/adicionar-album.html">Adicionar Álbum</a>
+                                    </li>
+
+                                    <li>
+                                        <a href="../../Tela Adicionar Podcast/adicionar-podcast.html">Adicionar Podcast</a>
+                                    </li>
+
+                                    <li>
+                                        <a href="../TelaPerfil-ADM/telaPerfilADM.html">Adicionar Usuário</a>
+                                    </li>
+                                
+                                    <li>
+                                        <a href="../Visão do ADM/Tela Add Eps/index.html">Adicionar Episódio</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </details>
+                    </li>
+
+                </ul>
+
+                <a class="rodape__perfil" href="#" aria-label="Meu perfil">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                              stroke-width="4"
+                              d="M24 20a7 7 0 1 0 0-14a7 7 0 0 0 0 14M6 40.8V42h36v-1.2c0-4.48 0-6.72-.872-8.432a8 8 0 0 0-3.496-3.496C35.92 28 33.68 28 29.2 28H18.8c-4.48 0-6.72 0-8.432.872a8 8 0 0 0-3.496 3.496C6 34.08 6 36.32 6 40.8" />
+
+                    </svg>
+                </a>
+            </nav>
+        </footer>
+
+    }
+
+    @if (User.IsInRole("Usuario"))
+    {
+        @* HEADER ADM *@
+        <header class="cabecalho">
+            <a class="cabecalho__inicio" href="../inicial-usuarios/index.html">
+                <img src="../../../Imagens/Icone_casa_inicio.svg" alt="Pagina inicial">
+            </a>
+            <form class="cabecalho__pesquisa" role="search">
+                <label class="cabecalho__lupa" for="busca-site">
+                    <img src="../../../Imagens/Icone_lupa_busca.svg" alt="Pesquisar no MusicHub">
+                </label>
+                <input id="busca-site" type="search" name="busca" placeholder="Algo em específico hoje?">
+            </form>
+            <button class="cabecalho__filtros" type="button">
+                <img src="../../../Imagens/Icone_filtro.svg" alt="Filtros">
+            </button>
+            <a class="cabecalho__perfil rodape__link" href="../Tela Login/index.html">LOGIN</a>
+        </header>
+
+        @* FOOTER USU *@
+        <footer class="rodape">
+            <nav class="rodape__navegacao" aria-label="Navegação principal">
+                <ul class="rodape__lista">
+                    <li>
+                        <a class="rodape__link" href="../playlists_usuarios/index.html">Playlists</a>
+                    </li>
+                    <li>
+                        <a class="rodape__link" href="../albuns-usuarios/index.html">Álbuns</a>
+                    </li>
+
+                    <li>
+                        <a class="rodape__link" href="../artista-usuarios/index.html">Artistas</a>
+                    </li>
+
+                    <li>
+                        <a class="rodape__link" href="../podcast-usuarios/index.html">Podcasts</a>
+                    </li>
+                    <li>
+                        <a class="rodape__link" href="../baixados-usuarios/index.html">Baixados</a>
+                    </li>
+                    <li>
+                    </ul>
+
+                    <a class="rodape__perfil" href="../PerfilUsuario/perfilUsuario.html">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+                            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                  stroke-width="4"
+                                  d="M24 20a7 7 0 1 0 0-14a7 7 0 0 0 0 14M6 40.8V42h36v-1.2c0-4.48 0-6.72-.872-8.432a8 8 0 0 0-3.496-3.496C35.92 28 33.68 28 29.2 28H18.8c-4.48 0-6.72 0-8.432.872a8 8 0 0 0-3.496 3.496C6 34.08 6 36.32 6 40.8" />
+                        </svg>
+                    </a>
+                </footer>
+
+            }
+
+            @RenderBody()
+    
+
+            @await RenderSectionAsync("Scripts", required: false)
+        </body>
+
+    </html>
