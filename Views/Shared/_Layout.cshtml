@@ -34,6 +34,10 @@
             <span class="cabecalho__perfil">Administrador</span>
         </header>
 
+        @RenderBody()
+    
+        @await RenderSectionAsync("Scripts", required: false)
+
         @* FOOTER ADM *@
         <footer class="rodape">
             <nav class="rodape__navegacao" aria-label="Navegação principal">
@@ -121,6 +125,9 @@
             <a class="cabecalho__perfil rodape__link" href="../Tela Login/index.html">LOGIN</a>
         </header>
 
+        @RenderBody()
+    
+        @await RenderSectionAsync("Scripts", required: false)
 
         @* FOOTER USU *@
         <footer class="rodape">
