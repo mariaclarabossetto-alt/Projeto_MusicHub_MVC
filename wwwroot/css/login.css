@@ -1,5 +1,5 @@
 body {
-    background-image: url(../../Imagens/Bolinhas.svg);
+    background-image: url(../imgs/Imagens/Bolinhas.svg);
     background-position: center;
     background-size: 100% 130%;
 }
@@ -139,4 +139,8 @@ input{
     color: var(--cor-texto);
     font-size: 0.5em;
     margin-top: 5px;
+}
+
+::placeholder{
+    color: #d3b8f7;
 }
