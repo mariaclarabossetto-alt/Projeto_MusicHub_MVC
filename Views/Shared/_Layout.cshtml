@@ -8,7 +8,8 @@
 
     <link rel="stylesheet" href="~/css/global.css">
     <script src="https://iconify.design"></script>
-
+    @await RenderSectionAsync("Styles", required: false)
+      <link rel="shortcut icon" href="~/imgs/imagens/Logo_musichub.svg" type="image/x-icon">
 </head>
 
 <body>
@@ -33,6 +34,9 @@
             <span class="cabecalho__perfil">Administrador</span>
         </header>
 
+        @RenderBody()
+
+        @await RenderSectionAsync("Scripts", required: false)
 
         @* FOOTER ADM *@
         <footer class="rodape">
@@ -120,6 +124,11 @@
             </button>
             <a class="cabecalho__perfil rodape__link" href="../Tela Login/index.html">LOGIN</a>
         </header>
+
+
+        @RenderBody()
+
+        @await RenderSectionAsync("Scripts", required: false)
 
         @* FOOTER USU *@
         <footer class="rodape">
