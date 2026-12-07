@@ -1,0 +1,1 @@
+// const tipoUsuario = document.getElementById("tipo-usuario");
