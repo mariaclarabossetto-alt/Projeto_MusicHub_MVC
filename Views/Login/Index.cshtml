@@ -6,95 +6,101 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/login.css">
+    <link rel="stylesheet" href="~/css/global.css">
 }
 
- <main class="conteudo">
+<main class="conteudo">
 
-        <img class="logo" src="~/imgs/Imagens/Logo_musichub.svg"
-            alt="O logótipo mostra um botão de play azul claro no centro, cercado por uma onda colorida em que passa de roxo para azul">
+    <img class="logo" src="~/imgs/Imagens/Logo_musichub.svg"
+         alt="O logótipo mostra um botão de play azul claro no centro, cercado por uma onda colorida em que passa de roxo para azul">
 
-        <section>
-
-
-            <form asp-controller="Login" asp-action="Index" method="post">
-
-                @* Exibe a mensagem de erros gerais do formulário*@
-                <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
-                <div class="campo">
+    <section>
 
 
-                    <label for="email">E-mail</label>
-                    @* Vincula o campo de e-mail a propriedade Email do Model ou ViewModel *@
-                    <input asp-for="Email" type="email" id="email" placeholder="email@alunosenai.com">
+        <form asp-controller="Login" asp-action="Index" method="post">
 
-                    @* Exibe mensagens de erro de validação especifica do campo e-mail *@
-                    <span asp-validation-for="Email" class="mensagem-erro"></span>
-
-                </div>
-
-                <div class="campo">
+            @* Exibe a mensagem de erros gerais do formulário*@
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
+            <div class="campo">
 
 
-                    <label for="senha">Senha</label>
+                <label for="email">E-mail</label>
+                @* Vincula o campo de e-mail a propriedade Email do Model ou ViewModel *@
+                <input asp-for="Email" type="email" id="email" placeholder="email@gmail.com">
 
-                    <div class="barra-senha">
+                @* Exibe mensagens de erro de validação especifica do campo e-mail *@
+                <span asp-validation-for="Email" class="mensagem-erro"></span>
+
+            </div>
+
+            <div class="campo">
 
 
-                        <input required type="password" id="senha" placeholder="************">
+                <label for="senha">Senha</label>
 
-                        <button type="button" id="mostrar-senha" class="olho">
+                <div class="barra-senha">
 
 
-                            <img src="~/imgs/Imagens/Icone-olho.svg" alt="Icone de um olho aberto">
+                    <input asp-for="Senha" type="password" id="senha" placeholder="************">
 
-                        </button>
-                        <span asp-validation-for="Senha" class="mensagem-erro"></span>
-                    </div>
+                    <span asp-validation-for="Senha" class="mensagem-erro"></span>
 
-                    <a class="botao-entrar" href="~/inicial-usuarios/index.html">
+                    <button type="button" id="mostrar-senha" class="olho">
 
-                        <button class="entrar" type="submit">Entrar</button>
+                        <img src="~/imgs/Imagens/Icone-olho.svg" alt="Icone de um olho aberto">
+
+                    </button>
                         
-                    </a>
+                </div>
+
+                <a class="botao-entrar" href="~/inicial-usuarios/index.html">
+
+                    <button class="entrar" type="submit">Entrar</button>
+                        
+                </a>
+
+            </div>
+
+
+            <a href="#" class="sem-conta">Não tem conta?</a>
+
+            <div class="outras-formas">
+
+
+                <div class="forma">
+
+
+                    <img src="~/imgs/Imagens/Icone_google.svg" alt="">
+                    <span>Continuar com Google</span>
 
                 </div>
 
-
-                <a href="#" class="sem-conta">Não tem conta?</a>
-
-                <div class="outras-formas">
+                <div class="forma">
 
 
-                    <div class="forma">
-
-
-                        <img src="~/imgs/Imagens/Icone_google.svg" alt="">
-                        <span>Continuar com Google</span>
-
-                    </div>
-
-                    <div class="forma">
-
-
-                        <img src="~/imgs/Imagens/Icone_facebook.svg" alt="">
-                        <span>Continuar com Facebook</span>
-
-                    </div>
-
-                    <div class="forma">
-
-
-                        <img src="~/imgs/Imagens/Icone_telefone.svg" alt="">
-                        <span>Continuar com Telefone</span>
-
-                    </div>
+                    <img src="~/imgs/Imagens/Icone_facebook.svg" alt="">
+                    <span>Continuar com Facebook</span>
 
                 </div>
 
-            </form>
+                <div class="forma">
 
-            <a href="#" class="politica">Política de Privacidade</a>
 
-        </section>
+                    <img src="~/imgs/Imagens/Icone_telefone.svg" alt="">
+                    <span>Continuar com Telefone</span>
 
-    </main>
+                </div>
+
+            </div>
+
+        </form>
+
+        <a href="#" class="politica">Política de Privacidade</a>
+
+    </section>
+
+</main>
+
+@section Scripts {
+    <script src="~/js/Login.js"></script>
+}
