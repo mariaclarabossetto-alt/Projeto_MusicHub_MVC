@@ -5,6 +5,11 @@
     ViewData["Title"] = "Cadastrar Usuário";
 }
 
+@section Styles {
+    <link rel="stylesheet" href="~/css/cadastro-usuario.css">
+    <link rel="stylesheet" href="~/css/global.css">
+}
+
 <main class="conteudo-principal">
 
     <div class="titulo">
@@ -31,7 +36,7 @@
         <!-- FORMS -->
         <form class="form">
 
-            <!-- NOME *-->
+            <!-- NOME -->
             <div class="dados campo-nome">
 
                 <label asp-for="Nome">Nome completo</label>
