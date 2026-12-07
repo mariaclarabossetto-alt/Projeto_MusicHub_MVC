@@ -97,7 +97,7 @@ body>main {
 }
 
 .cabecalho__pesquisa input::placeholder {
-    color: var(--cor-texto-escuro);
+    color: var(--cor-barra);
     opacity: 1;
 }
 

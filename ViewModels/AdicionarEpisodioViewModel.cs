@@ -20,5 +20,5 @@ public class AdicionarEpisodioViewModel
     public IFormFile? Capa { get; set; }
 
     public IFormFile? Audio { get; set; }
-    public string? PodcastId { get; internal set; }
+    public int PodcastId { get; internal set; }
 }

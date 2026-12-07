@@ -23,6 +23,8 @@ public partial class Episodios
 
     public bool? Excluido { get; set; }
 
+    public string? CaminhoImagem { get; set; }
+
     public virtual ICollection<Autores> IdAutor { get; set; } = new List<Autores>();
 
     public virtual ICollection<Playlists> IdPlaylist { get; set; } = new List<Playlists>();

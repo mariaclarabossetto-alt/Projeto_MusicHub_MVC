@@ -6,93 +6,120 @@
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/adicionar-episodio.css"/>
+    <link rel="stylesheet" href="~/css/adicionar-episodio.css" />
 }
 
-
 <main class="pagina-podcast">
-        <div class="pagina-podcast__cabecalho">
-            <a class="pagina-podcast__voltar" href="../TelaInicialAdm/Podcasts/Podcasts.html"
-                aria-label="Voltar para a lista de podcasts">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    aria-hidden="true">
-                    <path d="m14 5-7 7 7 7" />
-                </svg>
-            </a>
-            <h1 class="pagina-podcast__titulo">Adicionar Episódio</h1>
-        </div>
-        <form class="formulario-podcast">
-            <section class="form ">
+    <div class="pagina-podcast__cabecalho">
+        <a class="pagina-podcast__voltar" asp-controller="Episodio" asp-action="Index"
+           aria-label="Voltar para a lista de episódios">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m14 5-7 7 7 7" />
+            </svg>
+        </a>
+        <h1 class="pagina-podcast__titulo">Adicionar Episódio</h1>
+    </div>
 
-                <div class="formulario-podcast__topo">
-                    <div class="capa-podcast">
-                        <p class="capa-podcast__titulo">Capa do Episódio
-                        </p>
-                        <div class="capa-podcast__seletor">
-                        <input type="file" class="capa-podcast__arquivo" id="capa-podcast" name="capa" accept="image/*"
-                            aria-describedby="ajuda-capa">
+    <form class="formulario-podcast" asp-action="AdicionarEpisodio" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <section class="form">
+
+            <!-- COLUNA DIREITA UNIFICADA (Capa + Áudio + Botões) -->
+            <div class="formulario-podcast__topo">
+                <div class="capa-podcast">
+                    <p class="capa-podcast__titulo">Capa do Episódio</p>
+                    <div class="capa-podcast__seletor">
+                        <input type="file" class="capa-podcast__arquivo" id="capa-podcast" asp-for="Capa"
+                               accept="image/*" aria-describedby="ajuda-capa">
                         <label for="capa-podcast" class="capa-podcast__area">
-                            <img src="../../Imagens/Icone_adic_imagem.svg" alt="">
-                            <span class="capa-podcast__chamada">Adicionar imagem</span>
-                            <span id="ajuda-capa" class="ajuda-capa">Clique para selecionar a foto do seu
-                                episódio</span>
+                            <img src="~/imgs/Imagens/Icone_adic_imagem.svg" alt="">
+                            <span class="capa-podcast__chamada" id="nome-capa">Adicionar imagem</span>
+                            <span id="ajuda-capa" class="ajuda-capa">
+                                Clique para selecionar a foto do seu episódio
+                            </span>
                         </label>
                     </div>
+                    <span asp-validation-for="Capa" class="text-danger"></span>
                 </div>
+
                 <div class="audio-podcast">
                     <p class="audio-podcast__titulo">Áudio:</p>
                     <div class="audio-podcast__seletor">
-                        <input type="file" class="audio-podcast__arquivo" id="audio-podcast" name="audio"
-                        accept="audio/*" aria-describedby="ajuda-audio">
+                        <input type="file" class="audio-podcast__arquivo" id="audio-podcast" asp-for="Audio"
+                               accept="audio/*" aria-describedby="ajuda-audio">
                         <label for="audio-podcast" class="audio-podcast__area">
-                            <img src="../../Imagens/Icone_adic_audio_microfone.svg" alt="">
+                            <img src="~/imgs/Imagens/Icone_adic_audio_microfone.svg" alt="">
                             <span class="audio-podcast__textos">
-                                <span class="audio-podcast__chamada">Adicionar áudio</span>
+                                <span class="audio-podcast__chamada" id="nome-audio">Adicionar áudio</span>
                                 <span id="ajuda-audio">Clique para adicionar o áudio do seu episódio.</span>
                             </span>
                         </label>
                     </div>
+                    <span asp-validation-for="Audio" class="text-danger"></span>
+                </div>
+
+                <!-- Botões -->
+                <div class="formulario-podcast__acoes">
+                    <button type="reset" class="botao-podcast botao-podcast--descartar">
+                        Descartar
+                    </button>
+                    <button type="submit" class="botao-podcast botao-podcast--salvar">
+                        Salvar
+                    </button>
                 </div>
             </div>
 
+            <!-- COLUNA ESQUERDA (Dados de texto) -->
             <div class="formulario-podcast__dados">
                 <div class="campo">
-                    <label for="nome-podcast">Título</label>
-                    <input type="text" id="nome-podcast" name="nome" placeholder="Adicione o título do seu episódio"
-                        required>
+                    <label asp-for="Titulo">Título</label>
+                    <input type="text" id="nome-podcast" asp-for="Titulo"
+                           placeholder="Adicione o título do seu episódio" required>
+                    <span asp-validation-for="Titulo" class="text-danger"></span>
                 </div>
+
                 <div class="campo">
-                    <label for="descricao-podcast">Descrição:</label>
-                    <textarea name="descricao" id="descricao-podcast" aria-describedby="ajuda-descricao"
-                        placeholder="Adicione uma descrição para seu episódio." rows="4" maxlength="70"></textarea>
+                    <label asp-for="Descricao">Descrição:</label>
+                    <textarea asp-for="Descricao" id="descricao-podcast" aria-describedby="ajuda-descricao"
+                              placeholder="Adicione uma descrição para seu episódio." rows="4" maxlength="70"></textarea>
                     <small class="campo__ajuda" id="ajuda-descricao">Máximo de 70 caracteres</small>
+                    <span asp-validation-for="Descricao" class="text-danger"></span>
                 </div>
+
+                <div class="formulario-podcast__coluna">
+                    <div class="campo">
+                        <label asp-for="PodcastId">Podcast:</label>
+                        <select id="artista-podcast" asp-for="PodcastId"
+                                asp-items="@(new SelectList(ViewBag.Podcasts, "IdPodcast", "Nome"))" required>
+                            <option value="">Selecione um podcast...</option>
+                        </select>
+                        <span asp-validation-for="PodcastId" class="text-danger"></span>
+                    </div>
+                </div>
+
+                @* Mantenha os campos abaixo apenas se existirem na sua ViewModel e no banco de dados *@
                 <div class="formulario-podcast__coluna">
                     <div class="campo">
                         <label for="categoria-podcast">Categoria:</label>
                         <input type="text" id="categoria-podcast" name="Categoria"
-                        placeholder="Adicione a categoria. Ex: Informativo" required>
+                               placeholder="Adicione a categoria. Ex: Informativo">
                     </div>
                 </div>
+
                 <div class="formulario-podcast__coluna">
                     <div class="campo">
                         <label for="convidado-podcast">Convidado (Opcional):</label>
-                        <input id="convidado-podcast" name="convidado" type="text" placeholder="Nome do convidado">
+                        <input id="convidado-podcast" name="Convidado" type="text" placeholder="Nome do convidado">
                     </div>
                 </div>
             </div>
+
         </section>
-            <div class="formulario-podcast__acoes">
-                <button type="reset" class="botao-podcast botao-podcast--descartar">
-                    Descartar
-                </button>
-                <button type="submit" class="botao-podcast botao-podcast--salvar">
-                    Salvar
-                </button>
-            </div>
-        </form>
-    </main>
+    </form>
+</main>
 
 @section Scripts {
     <script>
@@ -108,6 +135,12 @@
             if (file) {
                 document.getElementById('nome-audio').textContent = file.name;
             }
+        });
+
+        // Restaura os textos originais ao clicar em "Descartar"
+        document.querySelector('.formulario-podcast')?.addEventListener('reset', function () {
+            document.getElementById('nome-capa').textContent = 'Adicionar imagem';
+            document.getElementById('nome-audio').textContent = 'Adicionar áudio';
         });
     </script>
 }
