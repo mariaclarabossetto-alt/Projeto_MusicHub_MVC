@@ -1,5 +1,4 @@
 ﻿@using Projeto_MusicHub.ViewModels
-@model List<MidiaViewModel>
 
 @{
     ViewData["Title"] = "Home Page";
@@ -14,10 +13,10 @@
         <section class="secundario-albuns">
             <h2>Musicas em alta</h2>
             <section class="caroussel caroussel-musicas">
-                @foreach (MidiaViewModel album in Model)
+                @foreach (MidiaViewModel album in ViewBag.AlbunsIndex)
                 {
                     <article class="capas">
-                        <img src="@album.CaminhoImagem" alt="">
+                        <img src="~/imgs/capas/aceofspades.webp" alt="">
                         <h3>@album.Nome</h3>
                         <p>@album.Autor</p>
                     </article>
@@ -27,12 +26,11 @@
         <section class="secundario-artistas">
             <h2>Artistas populares</h2>
             <section class="caroussel caroussel-artistas">
-                @foreach (MidiaViewModel album in Model)
+                @foreach (MidiaViewModel artista in ViewBag.ArtistasIndex)
                 {
                     <article class="capas">
-                        <img src="@album.CaminhoImagem" alt="">
-                        <h3>@album.Nome</h3>
-                        <p>@album.Autor</p>
+                        <img src="@artista.CaminhoImagem" alt="">
+                        <h3>@artista.Nome</h3>
                     </article>
                 }
             </section>
@@ -40,12 +38,11 @@
         <section class="secundario-podcasts">
             <h2>Novos episodios</h2>
             <section class="caroussel caroussel-podcasts">
-                @foreach (MidiaViewModel album in Model)
+                @foreach (MidiaViewModel podcast in ViewBag.PodcastsIndex)
                 {
                     <article class="capas">
-                        <img src="@album.CaminhoImagem" alt="">
-                        <h3>@album.Nome</h3>
-                        <p>@album.Autor</p>
+                        <img src="@podcast.CaminhoImagem" alt="">
+                        <h3>@podcast.Nome</h3>
                     </article>
                 }
             </section>
