@@ -29,24 +29,61 @@ public class HomeController : Controller
         foreach (Albuns a in _context.Albuns.ToList())
         {
 
-            List<Artistas> artistas = _context.Artistas.Where(r => r.IdMusica == a.IdMusica).ToList();
-            List<string> nomesArtistas = new();
-
-            foreach (Artistas ar in artistas)
-            {
-                nomesArtistas.Add(ar.NomeAutor);
-            }
-            var model = new MidiaViewModel
+            MidiaViewModel model = new MidiaViewModel
             {
                 Tipo = "Album",
                 Id = a.IdAlbuns,
                 Nome = a.Nome,
-                Autor = nomesArtistas
+                Autor = GetArtists(a.IdAlbuns),
+                CaminhoImagem = a.CaminhoImagem
+                
             };
             albumList.Add(model);
         }
+        ViewBag.AlbunsIndex = albumList;
 
-        return View(albumList);
+        List<MidiaViewModel> artistaList = new();
+        foreach(Artistas a in _context.Artistas.ToList())
+        {
+            MidiaViewModel model = new MidiaViewModel
+            {
+              Tipo = "Artista",
+              Id = a.IdArtista,
+              Nome = a.NomeAutor,
+              Autor = null,
+              CaminhoImagem = null // TROCAR APOS ATUALIZAO PQ TA FALTANDO
+            };
+            artistaList.Add(model);
+        }
+        ViewBag.ArtistasIndex = artistaList;
+
+        List<MidiaViewModel> podcastList = new();
+        foreach(Podcasts p in _context.Podcasts.ToList())
+        {
+            MidiaViewModel model = new MidiaViewModel
+            {
+                Tipo = "Podcast",
+                Id = p.IdPodcast,
+                Nome = p.Nome,
+                CaminhoImagem = p.CaminhoImagem
+            };
+            podcastList.Add(model);
+        }
+        ViewBag.PodcastsIndex = podcastList;
+
+        return View();
+    }
+
+    private string GetArtists(int idAlbum)
+    {
+        var nome = _context.Database.SqlQuery<string>($@"
+        SELECT DISTINCT ar.NomeAutor AS Value
+        FROM Albuns_Musicas am
+        JOIN Musicas_Artistas ma ON ma.IdMusica = am.IdMusica
+        JOIN Artistas ar ON ar.IdArtista = ma.IdArtista
+        WHERE am.IdAlbuns = {idAlbum}").FirstOrDefault();
+
+        return nome is string ? nome :"null";
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
