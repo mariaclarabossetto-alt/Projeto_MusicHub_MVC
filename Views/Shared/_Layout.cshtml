@@ -5,7 +5,6 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MusicHub - @ViewData["Title"]</title>
-
     <link rel="stylesheet" href="~/css/global.css">
     <script src="https://iconify.design"></script>
     @await RenderSectionAsync("Styles", required: false)
@@ -17,7 +16,7 @@
     @if (User.IsInRole("Administrador"))
     {
         <partial name="_CabecalhoADM" />
-        @RenderBody()
+         @RenderBody()
         <partial name="_RodapeADM" />
     }
 
@@ -25,11 +24,10 @@
     {
 
         <partial name="_Cabecalho" />
-        @RenderBody()
+         @RenderBody()
         <partial name="_Rodape" />
     }
-
+    
     @await RenderSectionAsync("Scripts", required: false)
 </body>
-
 </html>
