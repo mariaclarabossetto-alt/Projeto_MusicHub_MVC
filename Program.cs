@@ -20,26 +20,33 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     )
 );
 
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options =>
-    {
-        // Página para qual o usuário será direcionado caso não esteja autenticado.
-        options.LoginPath = "/Login/Index";
+// --------------------------------------------------------------------------------------------------------
+//tem  que ser encima do var = builder
 
-        // Página para qual o usuário será direcionado caso não tenha permisão
-        options.AccessDeniedPath = "/Login/AcessoNegado";
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
+{
+    // Página para onde o usuário será direcionado caso não esteja autenticado
+    options.LoginPath = "/Login/Index";
 
-        // Define o tempo de validade da autenticação
-        options.ExpireTimeSpan = TimeSpan.FromHours(2);
+    // Página para onde o usuário será direcionado caso não tenha permissão
+    options.AccessDeniedPath = "/Login/AcessoNegado";
 
-        options.SlidingExpiration = true;
-    });
+    // Define o tempo de validade da autenticação
+    options.ExpireTimeSpan = TimeSpan.FromHours(2);
 
+    // Renova a validade da autenticação conforme a atividade do usuário
+    options.SlidingExpiration = true;
+});
+
+//Registra os recursos de autorização
 builder.Services.AddAuthorization();
 
+//Registra o serviço responsável pela geração e validação de hash de senhas
 builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 
 var app = builder.Build();
+// ---------------------------------------------------------------------------------------------------------
+
 
 // using (var scope = app.Services.CreateScope())
 // {
@@ -81,7 +88,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Login}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 

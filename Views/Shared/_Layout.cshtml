@@ -9,9 +9,10 @@
     <link rel="stylesheet" href="~/css/global.css">
     <script src="https://iconify.design"></script>
     @await RenderSectionAsync("Styles", required: false)
+    <link rel="shortcut icon" href="~/imgs/imagens/Logo_musichub.svg" type="image/x-icon">
 </head>
 
-<body>
+<body class="@ViewData["BodyClass"]">
 
     @if (User.IsInRole("Administrador"))
     {
@@ -19,22 +20,22 @@
         @* HEADER ADM *@
         <header class="cabecalho">
             <a class="cabecalho__inicio" href="#">
-                <img src="../../../Imagens/Icone_casa_inicio.svg" alt="Pagina inicial">
+                <img src="~/imgs/Imagens/Icone_casa_inicio.svg" alt="Pagina inicial">
             </a>
             <form class="cabecalho__pesquisa" role="search">
                 <label class="cabecalho__lupa" for="busca-site">
-                    <img src="../../../Imagens/Icone_lupa_busca.svg" alt="Pesquisar no MusicHub">
+                    <img src="~/imgs/Imagens/Icone_lupa_busca.svg" alt="Pesquisar no MusicHub">
                 </label>
                 <input id="busca-site" type="search" name="busca" placeholder="Algo em específico hoje?">
             </form>
             <button class="cabecalho__filtros" type="button">
-                <img src="../../../Imagens/Icone_filtro.svg" alt="Filtros">
+                <img src="~/imgs/Imagens/Icone_filtro.svg" alt="Filtros">
             </button>
             <span class="cabecalho__perfil">Administrador</span>
         </header>
 
         @RenderBody()
-
+    
         @await RenderSectionAsync("Scripts", required: false)
 
         @* FOOTER ADM *@
@@ -42,15 +43,15 @@
             <nav class="rodape__navegacao" aria-label="Navegação principal">
                 <ul class="rodape__lista">
                     <li>
-                        <a class="rodape__link" href="../Albuns/Albuns.html">Álbuns</a>
+                        <a class="rodape__link" href="~/Albuns/Albuns.html">Álbuns</a>
                     </li>
 
                     <li>
-                        <a class="rodape__link" href="../Artistas/Artistas.html">Artistas</a>
+                        <a class="rodape__link" href="~/Artistas/Artistas.html">Artistas</a>
                     </li>
 
                     <li>
-                        <a class="rodape__link" href="../Podcasts/Podcasts.html">Podcasts</a>
+                        <a class="rodape__link" href="~/Podcasts/Podcasts.html">Podcasts</a>
                     </li>
 
 
@@ -63,27 +64,27 @@
                             <div class="rodape__painel">
                                 <ul class="rodape__opcoes">
                                     <li>
-                                        <a href="../../Tela Add Artistas/index.html">Adicionar Artista</a>
+                                        <a href="~/~/Tela Add Artistas/index.html">Adicionar Artista</a>
                                     </li>
 
                                     <li>
-                                        <a href="../../Tela Add Música/adicionar-musica.html">Adicionar Música</a>
+                                        <a href="~/~/Tela Add Música/adicionar-musica.html">Adicionar Música</a>
                                     </li>
 
                                     <li>
-                                        <a href="../../Tela Adicionar Album/adicionar-album.html">Adicionar Álbum</a>
+                                        <a href="~/~/Tela Adicionar Album/adicionar-album.html">Adicionar Álbum</a>
                                     </li>
 
                                     <li>
-                                        <a href="../../Tela Adicionar Podcast/adicionar-podcast.html">Adicionar Podcast</a>
+                                        <a href="~/~/Tela Adicionar Podcast/adicionar-podcast.html">Adicionar Podcast</a>
                                     </li>
 
                                     <li>
-                                        <a href="../TelaPerfil-ADM/telaPerfilADM.html">Adicionar Usuário</a>
+                                        <a href="~/TelaPerfil-ADM/telaPerfilADM.html">Adicionar Usuário</a>
                                     </li>
                                 
                                     <li>
-                                        <a href="../Visão do ADM/Tela Add Eps/index.html">Adicionar Episódio</a>
+                                        <a href="~/Visão do ADM/Tela Add Eps/index.html">Adicionar Episódio</a>
                                     </li>
                                 </ul>
                             </div>
@@ -109,24 +110,23 @@
     {
         @* HEADER ADM *@
         <header class="cabecalho">
-            <a class="cabecalho__inicio" href="../inicial-usuarios/index.html">
-                <img src="../../../Imagens/Icone_casa_inicio.svg" alt="Pagina inicial">
+            <a class="cabecalho__inicio" href="~/inicial-usuarios/index.html">
+                <img src="~/imgs/Imagens/Icone_casa_inicio.svg" alt="Pagina inicial">
             </a>
             <form class="cabecalho__pesquisa" role="search">
                 <label class="cabecalho__lupa" for="busca-site">
-                    <img src="../../../Imagens/Icone_lupa_busca.svg" alt="Pesquisar no MusicHub">
+                    <img src="~/imgs/Imagens/Icone_lupa_busca.svg" alt="Pesquisar no MusicHub">
                 </label>
                 <input id="busca-site" type="search" name="busca" placeholder="Algo em específico hoje?">
             </form>
             <button class="cabecalho__filtros" type="button">
-                <img src="../../../Imagens/Icone_filtro.svg" alt="Filtros">
+                <img src="~/imgs/Imagens/Icone_filtro.svg" alt="Filtros">
             </button>
-            <a class="cabecalho__perfil rodape__link" href="../Tela Login/index.html">LOGIN</a>
+            <a class="cabecalho__perfil rodape__link" href="~/Tela Login/index.html">LOGIN</a>
         </header>
 
-
         @RenderBody()
-
+    
         @await RenderSectionAsync("Scripts", required: false)
 
         @* FOOTER USU *@
@@ -134,26 +134,26 @@
             <nav class="rodape__navegacao" aria-label="Navegação principal">
                 <ul class="rodape__lista">
                     <li>
-                        <a class="rodape__link" href="../playlists_usuarios/index.html">Playlists</a>
+                        <a class="rodape__link" href="~/playlists_usuarios/index.html">Playlists</a>
                     </li>
                     <li>
-                        <a class="rodape__link" href="../albuns-usuarios/index.html">Álbuns</a>
-                    </li>
-
-                    <li>
-                        <a class="rodape__link" href="../artista-usuarios/index.html">Artistas</a>
+                        <a class="rodape__link" href="~/albuns-usuarios/index.html">Álbuns</a>
                     </li>
 
                     <li>
-                        <a class="rodape__link" href="../podcast-usuarios/index.html">Podcasts</a>
+                        <a class="rodape__link" href="~/artista-usuarios/index.html">Artistas</a>
+                    </li>
+
+                    <li>
+                        <a class="rodape__link" href="~/podcast-usuarios/index.html">Podcasts</a>
                     </li>
                     <li>
-                        <a class="rodape__link" href="../baixados-usuarios/index.html">Baixados</a>
+                        <a class="rodape__link" href="~/baixados-usuarios/index.html">Baixados</a>
                     </li>
                     <li>
                     </ul>
 
-                    <a class="rodape__perfil" href="../PerfilUsuario/perfilUsuario.html">
+                    <a class="rodape__perfil" href="~/PerfilUsuario/perfilUsuario.html">
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
                             <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
                                   stroke-width="4"
@@ -166,7 +166,6 @@
 
             @RenderBody()
     
-
             @await RenderSectionAsync("Scripts", required: false)
         </body>
 
