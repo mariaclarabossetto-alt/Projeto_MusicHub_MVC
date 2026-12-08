@@ -11,15 +11,18 @@ using System.Security.Claims;
 namespace Projeto_MusicHub.Controllers;
 
 [Authorize(Roles = "Administrador")]
-public class AdministradorController : Controller
+public class AdministradorCAController : Controller
 {
     private readonly AppDbContext _context;
+    private readonly IWebHostEnvironment _environment;
 
-    public AdministradorController(
-        AppDbContext context
+    public AdministradorCAController(
+        AppDbContext context,
+        IWebHostEnvironment environment
     )
     {
         _context = context;
+        _environment = environment;
     }
 
     //carega os artistas cadastrados no banco de dados
@@ -47,6 +50,10 @@ public class AdministradorController : Controller
     [HttpPost]
     public async Task<IActionResult> Cadastrar(CadastrarArtistaViewModel model)
     {
+        if(model.Genero != null)
+        {
+            
+        }
         //Verifica a extenção da imagem
         if (model.Foto != null)
         {
@@ -79,40 +86,40 @@ public class AdministradorController : Controller
             Genero = model.Genero
         };
 
-        // if (model.Foto != null)
-        // {
-        //     //Define a pasta onde as fotos seram armazenadas.
-        //     //_environment.WebRootPath -> retorna o caminho físico da pasta wwwrooot.
-        //     // Path.Combine -> combina as partes do caminho, utilizando separadores do sistema operacional.
-        //     //"imgs","usuarios" -> são as subpastas onde as imagens serão armazenadas.
-        //     // wwwroot/imgs/usuarios
-        //     var pasta = Path.Combine(_environment.WebRootPath, "imgs", "usuarios");
+        if (model.Foto != null)
+        {
+            //Define a pasta onde as fotos seram armazenadas.
+            //_environment.WebRootPath -> retorna o caminho físico da pasta wwwrooot.
+            // Path.Combine -> combina as partes do caminho, utilizando separadores do sistema operacional.
+            //"imgs","usuarios" -> são as subpastas onde as imagens serão armazenadas.
+            // wwwroot/imgs/usuarios
+            var pasta = Path.Combine(_environment.WebRootPath, "imgs", "usuarios");
 
-        //     //Cria a pasta caso ela não exista
-        //     Directory.CreateDirectory(pasta);
+            //Cria a pasta caso ela não exista
+            Directory.CreateDirectory(pasta);
 
-        //     // Obtem a extensão da imagem (que já validamos antes)
-        //     var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
+            // Obtem a extensão da imagem (que já validamos antes)
+            var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
 
-        //     // ex: 123456.png
-        //     var nomeArquivo = Guid.NewGuid().ToString() + extensao;
+            // ex: 123456.png
+            var nomeArquivo = Guid.NewGuid().ToString() + extensao;
 
-        //     // monta o caminho completo do arquio
-        //     var caminho = Path.Combine(pasta, nomeArquivo);
+            // monta o caminho completo do arquio
+            var caminho = Path.Combine(pasta, nomeArquivo);
 
-        //     //Salva a imagem
-        //     // FileStream: Classe utilizada para realizar operações de leitura e escrita em arquivos
-        //     // FileMode.Create: cria um novo arquivo sobreescreve um arquivo existente
-        //     using (var stream = new FileStream(caminho, FileMode.Create))
-        //     {
-        //         // CopyToAsync(stream): copia o conteudo da foto que o usuario enviou (model.Foto) enviando para o arquivo.
-        //         await model.Foto.CopyToAsync(stream);
-        //     }
+            //Salva a imagem
+            // FileStream: Classe utilizada para realizar operações de leitura e escrita em arquivos
+            // FileMode.Create: cria um novo arquivo sobreescreve um arquivo existente
+            using (var stream = new FileStream(caminho, FileMode.Create))
+            {
+                // CopyToAsync(stream): copia o conteudo da foto que o usuario enviou (model.Foto) enviando para o arquivo.
+                await model.Foto.CopyToAsync(stream);
+            }
 
-        //     //Define o caminho da foto no banco de dados
-        //     artista.CaminhoFoto = "/imgs/usuarios/" + nomeArquivo;
+            //Define o caminho da foto no banco de dados
+            artista.CaminhoImagem = "/imgs/usuarios/" + nomeArquivo;
 
-        // }
+        }
 
         //Adiciona o usuario ao contexo
         _context.Artistas.Add(artista);

@@ -4,7 +4,7 @@ namespace Projeto_MusicHub.ViewModel;
 
 public class CadastrarArtistaViewModel
 {
-    [Required(ErrorMessage = "Informe o nome completo.")]
+    [Required(ErrorMessage = "Informe o nome.")]
     [StringLength(100)]
     public string Nome { get; set; } = string.Empty;
 
