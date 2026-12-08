@@ -44,7 +44,34 @@ builder.Services.AddAuthorization();
 //Registra o serviço responsável pela geração e validação de hash de senhas
 builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 
+
 var app = builder.Build();
+
+// Código temporário para atualizar as senhas de teste.
+using (var scope = app.Services.CreateScope())
+{
+    // Obtém o contexto do banco de dados.
+    var contexto = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
+    // Obtém o serviço responsável pela geração do hash.
+    var passwordHasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<Usuario>>();
+
+    // Busca os usuários que ainda possuem a senha de teste em texto puro.
+    var usuarios = contexto.Usuario
+        .Where(u => u.Senha == "Senha@123")
+        .ToList();
+
+    foreach (var usuario in usuarios)
+    {
+        // Gera o hash da senha do usuário.
+        usuario.Senha = passwordHasher.HashPassword(usuario, usuario.Senha);
+    }
+
+    // Salva as alterações no banco de dados.
+    contexto.SaveChanges();
+}
+
+
 // ---------------------------------------------------------------------------------------------------------
 
 
