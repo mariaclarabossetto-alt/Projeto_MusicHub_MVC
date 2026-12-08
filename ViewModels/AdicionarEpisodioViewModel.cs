@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Projeto_MusicHub_MVC.ViewModels;
 
-
 public class AdicionarEpisodioViewModel
 {
     [Required(ErrorMessage = "Informe o título do episódio.")]
@@ -15,10 +14,15 @@ public class AdicionarEpisodioViewModel
 
     public string? Convidado { get; set; }
 
-    public string Categoria { get; set; } = string.Empty;
+    public string? Categoria { get; set; }
 
+    public string? CaminhoCapa { get; set; }
+
+    [Display(Name = "Capa")]
     public IFormFile? Capa { get; set; }
 
+    [Display(Name = "Arquivo de áudio")]
     public IFormFile? Audio { get; set; }
-    public int PodcastId { get; internal set; }
+
+    public int PodcastId { get; set; }
 }

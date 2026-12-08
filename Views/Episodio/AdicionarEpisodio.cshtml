@@ -34,9 +34,8 @@
                     <div class="capa-podcast__seletor">
                         <input type="file" class="capa-podcast__arquivo" id="capa-podcast" asp-for="Capa"
                                accept="image/*" aria-describedby="ajuda-capa">
-                        <label for="capa-podcast" class="capa-podcast__area">
-                            <img src="~/imgs/Imagens/Icone_adic_imagem.svg" alt="">
-                            <span class="capa-podcast__chamada" id="nome-capa">Adicionar imagem</span>
+                        <label for="capa-podcast" class="capa-podcast__area" id="area-capa">
+                            <img id="preview-capa" src="~/imgs/Imagens/Icone_adic_imagem.svg" alt="Pré-visualização da capa">                            <span class="capa-podcast__chamada" id="nome-capa">Adicionar imagem</span>
                             <span id="ajuda-capa" class="ajuda-capa">
                                 Clique para selecionar a foto do seu episódio
                             </span>
@@ -100,19 +99,18 @@
                     </div>
                 </div>
 
-                @* Mantenha os campos abaixo apenas se existirem na sua ViewModel e no banco de dados *@
                 <div class="formulario-podcast__coluna">
                     <div class="campo">
-                        <label for="categoria-podcast">Categoria:</label>
-                        <input type="text" id="categoria-podcast" name="Categoria"
-                               placeholder="Adicione a categoria. Ex: Informativo">
+                        <label asp-for="Categoria">Categoria:</label>
+                        <input type="text" id="categoria-podcast" asp-for="Categoria"
+                            placeholder="Adicione a categoria. Ex: Informativo">
                     </div>
                 </div>
 
                 <div class="formulario-podcast__coluna">
                     <div class="campo">
-                        <label for="convidado-podcast">Convidado (Opcional):</label>
-                        <input id="convidado-podcast" name="Convidado" type="text" placeholder="Nome do convidado">
+                        <label asp-for="Convidado">Convidado (Opcional):</label>
+                        <input id="convidado-podcast" asp-for="Convidado" type="text" placeholder="Nome do convidado">
                     </div>
                 </div>
             </div>
@@ -123,10 +121,29 @@
 
 @section Scripts {
     <script>
-        document.getElementById('capa-podcast')?.addEventListener('change', function (e) {
+        const inputCapa = document.getElementById('capa-podcast');
+        const previewCapa = document.getElementById('preview-capa');
+        const areaCapa = document.getElementById('area-capa');
+        const nomeCapa = document.getElementById('nome-capa');
+        const ajudaCapa = document.getElementById('ajuda-capa');
+        const iconePadraoCapa = '@Url.Content("~/imgs/Imagens/Icone_adic_imagem.svg")';
+
+        inputCapa?.addEventListener('change', function (e) {
             const file = e.target.files[0];
-            if (file) {
-                document.getElementById('nome-capa').textContent = file.name;
+
+            if (file && file.type.startsWith('image/')) {
+                // Mostra a imagem selecionada preenchendo o quadro
+                previewCapa.src = URL.createObjectURL(file);
+                previewCapa.style.width = '100%';
+                previewCapa.style.height = '100%';
+                previewCapa.style.objectFit = 'cover';
+                previewCapa.style.borderRadius = 'inherit';
+
+                // Remove o espaçamento interno e esconde os textos de placeholder
+                areaCapa.style.padding = '0';
+                areaCapa.style.overflow = 'hidden';
+                nomeCapa.style.display = 'none';
+                ajudaCapa.style.display = 'none';
             }
         });
 
@@ -137,9 +154,16 @@
             }
         });
 
-        // Restaura os textos originais ao clicar em "Descartar"
+        // Restaura o ícone e os textos originais ao clicar em "Descartar"
         document.querySelector('.formulario-podcast')?.addEventListener('reset', function () {
-            document.getElementById('nome-capa').textContent = 'Adicionar imagem';
+            previewCapa.src = iconePadraoCapa;
+            previewCapa.removeAttribute('style');
+
+            areaCapa.removeAttribute('style');
+            nomeCapa.style.display = '';
+            ajudaCapa.style.display = '';
+            nomeCapa.textContent = 'Adicionar imagem';
+
             document.getElementById('nome-audio').textContent = 'Adicionar áudio';
         });
     </script>
