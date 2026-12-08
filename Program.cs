@@ -85,7 +85,11 @@ using (var scope = app.Services.CreateScope())
 
 //     // Busca os usuários que ainda possuem a senha de teste em texto puro.
 //     var usuarios = contexto.Usuario
+<<<<<<< HEAD
 //         .Where(u => u.Senha == "Senha@123")
+=======
+//         .Where(u => u.Senha == "Senai@123")
+>>>>>>> 3f78e7b (:test_tube: test: Tentativa de fazer senha com hash)
 //         .ToList();
 
 //     foreach (var usuario in usuarios)
