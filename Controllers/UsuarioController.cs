@@ -48,9 +48,10 @@ public class UsuarioController : Controller
 
             if (!extensoesPermitidas.Contains(extensao))
             {
-                ModelState.AddModelError("Foto", "Formato de inválido");
+                ModelState.AddModelError("Foto", "Formato de imagem inválido");
             }
         }
+
 
         Usuario usuario = new Usuario
         {
@@ -70,6 +71,7 @@ public class UsuarioController : Controller
             var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
             var nomeArquivo = Guid.NewGuid().ToString() + extensao;
             var caminho = Path.Combine(pasta, nomeArquivo);
+            
             using (var stream = new FileStream(caminho, FileMode.Create))
             {
                 await model.Foto.CopyToAsync(stream);
@@ -77,8 +79,6 @@ public class UsuarioController : Controller
 
             usuario.CaminhoFoto = "/imgs/usuarios/" + nomeArquivo;
         }
-
-        _context.Usuario.Add(usuario);
 
         if (model.TipoUsuario == "Cliente")
         {
@@ -98,70 +98,12 @@ public class UsuarioController : Controller
             };
         }
 
+        _context.Usuario.Add(usuario);
+
         await _context.SaveChangesAsync();
 
         TempData["Sucesso"] = "Usuário cadastrado com sucesso";
 
-        return RedirectToAction("Index");
+        return RedirectToAction(nameof(Cadastrar));
     }
-
-    // [HttpGet]
-    // public async Task<IActionResult> Index(string? tipoUsuario, bool? excluido)
-    // {
-
-    //     var consulta = _context.Usuario
-    //         .Include(u => u.Cliente)
-    //         .Include(u => u.Administrador)
-    //         .AsQueryable();
-
-    //     if (tipoUsuario == "Cliente")
-    //     {
-    //         consulta = consulta.Where(u => u.Cliente != null);
-    //     }
-    //     else if (tipoUsuario == "Administrador")
-    //     {
-    //         consulta = consulta.Where(u => u.Administrador != null);
-    //     }
-
-    //     if (excluido.HasValue)
-    //     {
-    //         consulta = consulta.Where(u => u.Excluido == excluido.Value);
-    //     }
-
-    //     ViewBag.TipoUsuario = tipoUsuario;
-    //     ViewBag.Excluido = excluido;
-
-    //     var usuarios = await consulta
-    //         .OrderBy(u => u.Nome)
-    //         .ToListAsync();
-
-    //     return View();
-    // }
-
-    // [HttpPost]
-    // public async Task<IActionResult> Excluir(int id)
-    // {
-    //      var IdUsuarioLogado = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-    //      if (IdUsuarioLogado == id.ToString())
-    //      {
-    //         TempData["Erro"] = "Você não pode excluir sua própria conta";
-    //         return RedirectToAction("Index");
-    //      }
-
-    //      var usuario = await _context.Usuario.FirstOrDefaultAsync(u => u.IdUsuario == id);
-
-    //      if (usuario == null)
-    //      {
-    //         return NotFound();
-    //      }
-
-    //      usuario.Excluido = true;
-
-    //      await _context.SaveChangesAsync();
-
-    //     TempData["Sucesso"] = "Usuário excluido com sucesso!";
-
-    //     return RedirectToAction("Index");
-    // }
 }

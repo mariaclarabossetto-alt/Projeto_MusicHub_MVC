@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 
 <head>
     <meta charset="utf-8" />
@@ -16,7 +16,6 @@
 
     @if (User.IsInRole("Administrador"))
     {
-
         @* HEADER ADM *@
         <header class="cabecalho">
             <a class="cabecalho__inicio" href="#">
@@ -33,11 +32,31 @@
             </button>
             <span class="cabecalho__perfil">Administrador</span>
         </header>
+    }
+    else if (User.IsInRole("Usuario") || User.IsInRole("Aluno"))
+    {
+        @* HEADER USU *@
+        <header class="cabecalho">
+            <a class="cabecalho__inicio" href="~/inicial-usuarios/index.html">
+                <img src="~/imgs/Imagens/Icone_casa_inicio.svg" alt="Pagina inicial">
+            </a>
+            <form class="cabecalho__pesquisa" role="search">
+                <label class="cabecalho__lupa" for="busca-site">
+                    <img src="~/imgs/Imagens/Icone_lupa_busca.svg" alt="Pesquisar no MusicHub">
+                </label>
+                <input id="busca-site" type="search" name="busca" placeholder="Algo em específico hoje?">
+            </form>
+            <button class="cabecalho__filtros" type="button">
+                <img src="~/imgs/Imagens/Icone_filtro.svg" alt="Filtros">
+            </button>
+            <a class="cabecalho__perfil rodape__link" href="~/Tela Login/index.html">LOGIN</a>
+        </header>
+    }
 
-        @RenderBody()
-    
-        @await RenderSectionAsync("Scripts", required: false)
+    @RenderBody()
 
+    @if (User.IsInRole("Administrador"))
+    {
         @* FOOTER ADM *@
         <footer class="rodape">
             <nav class="rodape__navegacao" aria-label="Navegação principal">
@@ -64,7 +83,7 @@
                             <div class="rodape__painel">
                                 <ul class="rodape__opcoes">
                                     <li>
-                                        <a href="~/~/Tela Add Artistas/index.html">Adicionar Artista</a>
+                                        <a asp-controller="AdministradorCA" asp-action="CadastrarArtistas">Adicionar Artista</a>
                                     </li>
 
                                     <li>
@@ -103,32 +122,9 @@
                 </a>
             </nav>
         </footer>
-
     }
-
-    @if (User.IsInRole("Usuario"))
+    else if (User.IsInRole("Usuario") || User.IsInRole("Aluno"))
     {
-        @* HEADER ADM *@
-        <header class="cabecalho">
-            <a class="cabecalho__inicio" href="~/inicial-usuarios/index.html">
-                <img src="~/imgs/Imagens/Icone_casa_inicio.svg" alt="Pagina inicial">
-            </a>
-            <form class="cabecalho__pesquisa" role="search">
-                <label class="cabecalho__lupa" for="busca-site">
-                    <img src="~/imgs/Imagens/Icone_lupa_busca.svg" alt="Pesquisar no MusicHub">
-                </label>
-                <input id="busca-site" type="search" name="busca" placeholder="Algo em específico hoje?">
-            </form>
-            <button class="cabecalho__filtros" type="button">
-                <img src="~/imgs/Imagens/Icone_filtro.svg" alt="Filtros">
-            </button>
-            <a class="cabecalho__perfil rodape__link" href="~/Tela Login/index.html">LOGIN</a>
-        </header>
-
-        @RenderBody()
-    
-        @await RenderSectionAsync("Scripts", required: false)
-
         @* FOOTER USU *@
         <footer class="rodape">
             <nav class="rodape__navegacao" aria-label="Navegação principal">
@@ -150,8 +146,7 @@
                     <li>
                         <a class="rodape__link" href="~/baixados-usuarios/index.html">Baixados</a>
                     </li>
-                    <li>
-                    </ul>
+                </ul>
 
                     <a class="rodape__perfil" href="~/PerfilUsuario/perfilUsuario.html">
                         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
@@ -160,13 +155,10 @@
                                   d="M24 20a7 7 0 1 0 0-14a7 7 0 0 0 0 14M6 40.8V42h36v-1.2c0-4.48 0-6.72-.872-8.432a8 8 0 0 0-3.496-3.496C35.92 28 33.68 28 29.2 28H18.8c-4.48 0-6.72 0-8.432.872a8 8 0 0 0-3.496 3.496C6 34.08 6 36.32 6 40.8" />
                         </svg>
                     </a>
-                </footer>
+            </nav>
+        </footer>
+    }
 
-            }
-
-            @RenderBody()
-    
-            @await RenderSectionAsync("Scripts", required: false)
-        </body>
-
-    </html>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
