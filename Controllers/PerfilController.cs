@@ -1,7 +1,10 @@
 
+using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Projeto_MusicHub.Data;
 using Projeto_MusicHub.Models;
+using Projeto_MusicHub_MVC.ViewModel;
 
 namespace Projeto_MusicHub_MVC;
 
@@ -22,6 +25,13 @@ public class PerfilController : Controller
     [HttpGet]
     public IActionResult VisualizarPerfil()
     {
+        var idUsuario = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        var model = new EditarPerfilViewModel
+        {
+            
+        }
+
         return View();
     }
     
