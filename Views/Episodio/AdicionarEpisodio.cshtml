@@ -32,10 +32,10 @@
                 <div class="capa-podcast">
                     <p class="capa-podcast__titulo">Capa do Episódio</p>
                     <div class="capa-podcast__seletor">
-                        <input type="file" class="capa-podcast__arquivo" id="capa-podcast" asp-for="Capa"
-                               accept="image/*" aria-describedby="ajuda-capa">
+                        <input type="file" class="capa-podcast__arquivo" id="capa-podcast" asp-for="Capa" accept="image/*" aria-describedby="ajuda-capa">
                         <label for="capa-podcast" class="capa-podcast__area" id="area-capa">
-                            <img id="preview-capa" src="~/imgs/Imagens/Icone_adic_imagem.svg" alt="Pré-visualização da capa">                            <span class="capa-podcast__chamada" id="nome-capa">Adicionar imagem</span>
+                            <img id="preview-capa" src="~/imgs/Imagens/Icone_adic_imagem.svg" alt="Pré-visualização da capa"> 
+                                 <span class="capa-podcast__chamada" id="nome-capa">Adicionar imagem</span>
                             <span id="ajuda-capa" class="ajuda-capa">
                                 Clique para selecionar a foto do seu episódio
                             </span>
@@ -46,16 +46,27 @@
 
                 <div class="audio-podcast">
                     <p class="audio-podcast__titulo">Áudio:</p>
-                    <div class="audio-podcast__seletor">
-                        <input type="file" class="audio-podcast__arquivo" id="audio-podcast" asp-for="Audio"
-                               accept="audio/*" aria-describedby="ajuda-audio">
-                        <label for="audio-podcast" class="audio-podcast__area">
+                    <div class="audio-podcast__seletor" id="seletor-audio">
+                        <input type="file" class="audio-podcast__arquivo" id="audio-podcast" asp-for="Audio" accept="audio/*" aria-describedby="ajuda-audio">
+                        <label for="audio-podcast" class="audio-podcast__area" id="area-audio">
                             <img src="~/imgs/Imagens/Icone_adic_audio_microfone.svg" alt="">
                             <span class="audio-podcast__textos">
                                 <span class="audio-podcast__chamada" id="nome-audio">Adicionar áudio</span>
                                 <span id="ajuda-audio">Clique para adicionar o áudio do seu episódio.</span>
                             </span>
                         </label>
+
+                        <!-- Ocupa 100% do campo quando um áudio é selecionado -->
+                        <div id="preview-audio-container"
+                             style="display: none; width: 100%; height: 100%; padding: 10px 14px; box-sizing: border-box; flex-direction: column; justify-content: center; gap: 6px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                                <span id="nome-audio-selecionado" style="font-size: 0.85rem; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></span>
+                                <label for="audio-podcast" style="font-size: 0.75rem; color: #5bc0eb; cursor: pointer; text-decoration: underline; flex-shrink: 0; margin: 0;">
+                                    Trocar
+                                </label>
+                            </div>
+                            <audio id="player-preview-audio" controls style="width: 100%; height: 32px;"></audio>
+                        </div>
                     </div>
                     <span asp-validation-for="Audio" class="text-danger"></span>
                 </div>
@@ -103,7 +114,7 @@
                     <div class="campo">
                         <label asp-for="Categoria">Categoria:</label>
                         <input type="text" id="categoria-podcast" asp-for="Categoria"
-                            placeholder="Adicione a categoria. Ex: Informativo">
+                               placeholder="Adicione a categoria. Ex: Informativo">
                     </div>
                 </div>
 
@@ -128,18 +139,23 @@
         const ajudaCapa = document.getElementById('ajuda-capa');
         const iconePadraoCapa = '@Url.Content("~/imgs/Imagens/Icone_adic_imagem.svg")';
 
+        const inputAudio = document.getElementById('audio-podcast');
+        const seletorAudio = document.getElementById('seletor-audio');
+        const areaAudio = document.getElementById('area-audio');
+        const previewAudioContainer = document.getElementById('preview-audio-container');
+        const nomeAudioSelecionado = document.getElementById('nome-audio-selecionado');
+        const playerPreviewAudio = document.getElementById('player-preview-audio');
+
         inputCapa?.addEventListener('change', function (e) {
             const file = e.target.files[0];
 
             if (file && file.type.startsWith('image/')) {
-                // Mostra a imagem selecionada preenchendo o quadro
                 previewCapa.src = URL.createObjectURL(file);
                 previewCapa.style.width = '100%';
                 previewCapa.style.height = '100%';
                 previewCapa.style.objectFit = 'cover';
                 previewCapa.style.borderRadius = 'inherit';
 
-                // Remove o espaçamento interno e esconde os textos de placeholder
                 areaCapa.style.padding = '0';
                 areaCapa.style.overflow = 'hidden';
                 nomeCapa.style.display = 'none';
@@ -147,23 +163,34 @@
             }
         });
 
-        document.getElementById('audio-podcast')?.addEventListener('change', function (e) {
+        inputAudio?.addEventListener('change', function (e) {
             const file = e.target.files[0];
+
             if (file) {
-                document.getElementById('nome-audio').textContent = file.name;
+                seletorAudio.style.padding = '0';
+                areaAudio.style.setProperty('display', 'none', 'important');
+
+                nomeAudioSelecionado.textContent = file.name;
+                playerPreviewAudio.src = URL.createObjectURL(file);
+                previewAudioContainer.style.display = 'flex';
             }
         });
 
-        // Restaura o ícone e os textos originais ao clicar em "Descartar"
         document.querySelector('.formulario-podcast')?.addEventListener('reset', function () {
+            // Restaura capa
             previewCapa.src = iconePadraoCapa;
             previewCapa.removeAttribute('style');
-
             areaCapa.removeAttribute('style');
             nomeCapa.style.display = '';
             ajudaCapa.style.display = '';
             nomeCapa.textContent = 'Adicionar imagem';
 
+            // Restaura áudio
+            playerPreviewAudio.pause();
+            playerPreviewAudio.removeAttribute('src');
+            previewAudioContainer.style.display = 'none';
+            seletorAudio.removeAttribute('style');
+            areaAudio.style.removeProperty('display');
             document.getElementById('nome-audio').textContent = 'Adicionar áudio';
         });
     </script>

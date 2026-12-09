@@ -300,7 +300,6 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.IdPodcast).HasName("PK__Podcasts__D7B8C535649D3BD4");
 
-            entity.Property(e => e.IdPodcast).ValueGeneratedNever();
             entity.Property(e => e.CaminhoImagem)
                 .HasMaxLength(255)
                 .IsUnicode(false);
