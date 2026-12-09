@@ -1,46 +1,50 @@
 using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Projeto_MusicHub.Data;
+using Projeto_MusicHub.Models;
 
 // Carrega as variáveis de ambiente.
 Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// Configura a conexão com o banco de dados.
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(
-        builder.Configuration.GetConnectionString("ConexaoPadrao")
+        builder.Configuration.GetConnectionString("DefaultConnection")
     )
 );
 
-// 1. Configura a autenticação por Cookies
+// Configura a autenticação por Cookies
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
-        options.LoginPath = "/Home/Index";       // Altere para "/Usuario/Login" quando criar a tela de login
-        options.AccessDeniedPath = "/Home/Index";
+        options.LoginPath = "/Login/Index";
+        options.AccessDeniedPath = "/Login/AcessoNegado";
         options.ExpireTimeSpan = TimeSpan.FromHours(2);
+        options.SlidingExpiration = true;
     });
+
+builder.Services.AddAuthorization();
+
+// Registra o serviço responsável pela geração e validação de hash de senhas
+builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
 app.UseHttpsRedirection();
 app.UseRouting();
 
-// 2. Ativa a autenticação (sempre ANTES do UseAuthorization)
+// Mantém a autenticação ativa ANTES do UseAuthorization
 app.UseAuthentication();
 app.UseAuthorization();
 
