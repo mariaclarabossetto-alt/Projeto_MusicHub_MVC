@@ -60,6 +60,12 @@ body>main {
     flex: 1;
 }
 
+.mensagem-erro{
+    color: #DDD7F9;
+    font-size: 13px;
+    margin: 10px;
+}
+
 /* CABEÇALHO GLOBAL */
 
 .cabecalho {
