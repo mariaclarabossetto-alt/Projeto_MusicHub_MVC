@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 
 <head>
     <meta charset="utf-8" />
@@ -19,8 +19,7 @@
         @RenderBody()
         <partial name="_RodapeADM" />
     }
-
-    @if (User.IsInRole("Usuario"))
+    else if (User.IsInRole("Usuario") || User.IsInRole("Aluno"))
     {
 
         <partial name="_Cabecalho" />
