@@ -1,10 +1,9 @@
-@using Projeto_MusicHub_MVC.ViewModels
+@using Projeto_MusicHub.ViewModels
 @{
-    var controllerAtual = ViewContext.RouteData.Values["controller"]?.ToString();
-    var actionAtual = ViewContext.RouteData.Values["action"]?.ToString();
+    string? controllerAtual = ViewContext.RouteData.Values["controller"]?.ToString();
+    string? actionAtual = ViewContext.RouteData.Values["action"]?.ToString();
     string? letras = ViewBag.LetraMusicaPlayerLateral;
-    MusicaPlayerViewModel MusicaAtual = ViewBag.MusicaAtualPlayer;
-    List<MusicaPlayerViewModel> Fila = ViewBag.FilaExecucao;
+    MidiaViewModel? MusicaAtual = ViewBag.MusicaAtualPlayer ?? new MidiaViewModel{};
 }
 
 
@@ -18,12 +17,12 @@
         </div>
 
     </div>
-    <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.genius.com%2F5538ab98016314fd6d617ffb3d5d926b.1000x1000x1.png&f=1&nofb=1&ipt=46fe8cd169bba7584ffda0a6048237ec7b70d485cfcf71c64fba35294ac533b0"
+    <img src="@(MusicaAtual.CaminhoImagem)"
          alt="" class="capa-album">
     <div class="sub-cover">
         <div class="textos-player">
-            <h2 style="font-size: 20px;"></h2>
-            <h3 style="font-size: 10px;"></h3>
+            <h2 style="font-size: 20px;">@(MusicaAtual.Autor)</h2>
+            <h3 style="font-size: 10px;">@(MusicaAtual.Nome)</h3>
         </div>
         <div class="icones-player">
             <i class="fa fa-download"></i>
@@ -32,15 +31,17 @@
     </div>
     <input type="range">
     <div class="controles-player">
-        <i class="fa-solid fa-backward"></i>
-        <i class="fa-regular fa-circle-pause"></i>
-        <i class="fa-solid fa-forward"></i>
+        <i class="fa-solid fa-backward" onclick="retardar()"></i>
+        <i class="fa-regular fa-circle-pause" onclick="playpause()"></i>
+        <i class="fa-solid fa-forward" onclick="avancar()"></i>
     </div>
+@if(MusicaAtual.Tipo == "Album"){
     <div class="letras-player">
         <p>
             @letras
         </p>
     </div>
+}
 </aside>
 
 <aside class="oculto" id="botao-mostrar">

@@ -11,3 +11,20 @@ botaoMostrar.addEventListener("click", function () {
     botaoMostrar.classList.add("oculto");
     aside.classList.remove("oculto");
 })
+
+function retardar(){
+    console.log("Retardado");
+    fetch("/Home/PlayerRetardar").then(
+        
+    )
+}
+
+function playpause(){
+    console.log("PlayPause");
+    fetch("/Home/PlayerPlayPause");
+}
+
+function avancar(){
+    console.log("Avançado");
+    fetch("/Home/PlayerAvancar");
+}

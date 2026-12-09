@@ -27,7 +27,11 @@
          @RenderBody()
         <partial name="_Rodape" />
     }
-    
+        else
+        {
+            @RenderBody();
+        }
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
