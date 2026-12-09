@@ -5,7 +5,7 @@ namespace Projeto_MusicHub.ViewModels;
 public class CadastrarUsuarioViewModel
 {
     [Required(ErrorMessage = "Informe o nome completo.")]
-    [StringLength(100)]
+    [StringLength(100, ErrorMessage = "O nome deve ter no máximo 100 caracteres.")]
     public string Nome {get; set;} = string.Empty;
 
     [Required(ErrorMessage = "Informe o e-mail.")]

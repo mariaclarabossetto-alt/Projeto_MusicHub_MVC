@@ -1,13 +1,14 @@
 @using Projeto_MusicHub.ViewModels
+
 @model CadastrarUsuarioViewModel
 
 @{
     ViewData["Title"] = "Cadastrar Usuário";
+    ViewData["BodyClass"] = "pagina-listagem";
 }
 
 @section Styles {
     <link rel="stylesheet" href="~/css/cadastro-usuario.css">
-    <link rel="stylesheet" href="~/css/global.css">
 }
 
 <main class="conteudo-principal">
@@ -17,24 +18,38 @@
         <h1>Cadastrar Usuário</h1>
     </div>
 
-    <section>
+    @if (TempData["Sucesso"] is string sucesso)
+    {
+        <p class="mensagem-sucesso" role="status">@sucesso</p>
+    }
 
-        <article class="receber-imagem">
+    <section class="agrupar">
 
-            <label for="foto" class="campo-foto">
+        <!-- FORMS -->
+        <article>
+            <span class="add-imagem">
 
-                <img src="" alt="Icone de foto">
-                <p>Adicionar Foto</p>
-                <p>Selecione uma foto para seu perfil</p>
+                <input asp-for="Foto" class="selecionar-foto" type="file" id="foto" form="form-usuario"
+                       accept=".jpg,.jpeg,.png,.webp">
 
-            </label>
+                <label for="foto" class="campo-foto" id="campo-foto">
+                        <img id="preview" class="preview-imagem" alt="Foto selecionada">
+                    <div id="conteudo-imagem">
+                        <img class="icone-imagem" src="~/imgs/Imagens/Icone_adicionar_usuario.svg" alt="Icone de foto">
+                        <p>Adicionar Foto</p>
+                        <p class="clique">Clique para selecionar uma foto</p>
+                    </div>
+                </label>
 
-            <input asp-for="Foto" type="file" id="foto" accept=".jpg,.jpeg,.png,.webp">
+            </span>
+
+            <span asp-validation-for="Foto" class="mensagem-erro"></span>
 
         </article>
 
-        <!-- FORMS -->
         <form class="form">
+
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
 
             <!-- NOME -->
             <div class="dados campo-nome">
@@ -92,3 +107,7 @@
     </section>
         
 </main>
+
+@section Scripts {
+    <script src="~/js/cadastro-usuario.js" asp-append-version="true"></script>
+}

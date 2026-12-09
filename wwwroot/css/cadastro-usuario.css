@@ -1,5 +1,5 @@
 main {
-    padding: 120px 100px;
+    padding: 50px 100px;
 }
 
 .titulo {
@@ -17,10 +17,8 @@ section {
 
 /* INPUT ADICIONAR FOTO */
 
-.receber-imagem {
-    padding: 10px 0;
-    display: flex;
-    flex-direction: column;
+
+.add-imagem {
     align-items: center;
     width: 300px;
     height: 300px;
@@ -29,20 +27,37 @@ section {
     border-radius: 50%;
     background-color: transparent;
 
+    display: flex;
+    align-items: center;
     text-align: center;
+    flex-direction: column;
     justify-content: center;
     gap: 5px;
     box-sizing: border-box;
+    cursor: pointer;
+
+    position: relative;
+    overflow: hidden;
 }
 
-.receber-imagem label{
+.add-imagem label{
     font-weight: var(--peso-negrito);
     cursor: pointer;
-}
+    
 
-.receber-imagem p{
-    max-width: 200px;
-} 
+    
+    /* font-weight: 700; */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    cursor: pointer;
+}
 
 /* FORMULARIO */
 
@@ -99,4 +114,142 @@ section {
     color: var(--cor-branco);
     cursor: pointer;
     background-color: #4AB1DF;
+}
+
+.dados select {
+    width: 100%;
+    height: 50px;
+
+    padding: 0 20px;
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+
+    background-color: var(--cor-fundo);
+
+    font-family: inherit;
+
+    color: var(--cor-texto);
+
+    outline: none;
+
+    box-shadow: 3px 4px 4px rgba(0, 0, 0, 0.20);
+
+    display: flex;
+    align-items: center;
+
+    cursor: pointer;
+
+    color: var(--cor-texto);
+
+    transition: 0.2s;
+}
+
+
+/* SETINHA DO SELECT */
+
+.dados select::picker-icon {
+    color: var(--cor-fundo);
+
+    transition: 0.3s;
+}
+
+
+/* GIRA A SETA QUANDO ABRIR */
+
+.dados select:open::picker-icon {
+    rotate: 180deg;
+}
+
+
+/* CAIXA DAS OPÇÕES */
+
+.dados select::picker(select) {
+    margin-top: 8px;
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 10px;
+
+    background-color: var(--cor-fundo);
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+
+    overflow: hidden;
+}
+
+
+/* OPÇÕES */
+
+.dados select option {
+    padding: 15px;
+
+    background-color: var(--cor-fundo);
+    color: var(--cor-superficie-clara);
+
+    font-family: inherit;
+    font-size: 1em;
+
+    cursor: pointer;
+}
+
+
+/* HOVER NAS OPÇÕES */
+
+.dados select option:hover {
+    background-color: var(--cor-fundo);
+}
+
+
+/* OPÇÃO SELECIONADA */
+
+.dados select option:checked {
+    background-color: var(--cor-destaque);
+
+    color: var(--cor-fundo);
+
+    font-weight: 600;
+}
+
+
+/* CHECK DA OPÇÃO */
+
+.dados select option::checkmark {
+    color: var(--cor-fundo);
+}
+
+
+/* PRIMEIRA OPÇÃO */
+
+.dados select option:disabled {
+    color: var(--cor-borda);
+}
+
+/* INPUT ADICIONAR FOTO */
+
+.selecionar-foto {
+    display: none;
+}
+
+.preview-imagem {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: none;
+}
+
+#conteudo-imagem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.clique{
+    max-width: 200px;
+    font-weight: 300;
+}
+
+.add-imagem:hover{
+    border-color: var(--cor-destaque);;
 }
