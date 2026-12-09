@@ -13,7 +13,7 @@
 
 <body>
 
-    @if (User.IsInRole("Administrador") || true )
+    @if (User.IsInRole("Administrador"))
     {
         @* HEADER ADM *@
         <header class="cabecalho">
@@ -55,7 +55,7 @@
 
     @RenderBody()
 
-    @if (User.IsInRole("Administrador") || true )
+    @if (User.IsInRole("Administrador"))
     {
         @* FOOTER ADM *@
         <footer class="rodape">

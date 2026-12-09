@@ -7,7 +7,7 @@ using Projeto_MusicHub_MVC.ViewModels;
 
 namespace Projeto_MusicHub_MVC.Controllers
 {
-    // [Authorize(Roles = "Administrador")]
+    [Authorize(Roles = "Administrador")]
     public class PodcastController : Controller
     {
         private readonly AppDbContext _context;
