@@ -31,9 +31,6 @@
 
     <section>
 
-            
-        <form asp-controller="AdminCAController" asp-action="CadastrarArtistas" method="post" class="form">
-           
             <article class="receber-imagem">
                 
                 <span class="add-imagem">
@@ -50,11 +47,14 @@
                 </span>
                 
             </article>
+            
+        <form asp-controller="AdministradorCA" asp-action="CadastrarArtistas" method="post" class="form">
+           
                 
             <div class="dados">
                     
                 <label for="nome">Nome do(s) Artista(s):</label>
-                <input asp-for="Nome" type="text" class="mensagem-erro" id="nome"
+                <input asp-for="NomeAutor" type="text" class="mensagem-erro" id="nome"
                        placeholder="Adicione o nome do(s) artista(s)">
                     
             </div>

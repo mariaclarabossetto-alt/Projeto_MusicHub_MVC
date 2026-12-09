@@ -52,8 +52,32 @@ public class AdministradorCAController : Controller
     {
         if(model.Genero != null)
         {
-            
+            return View(CadastrarArtistas);
         }
+        else
+        {
+            ModelState.AddModelError("Genero", "Informe pelo menos 1 gênero musical.");
+        }
+
+        if(model.NomeAutor != null)
+        {
+            return View(CadastrarArtistas);
+        }
+        else
+        {
+            ModelState.AddModelError("NomeAutor", "Informe o nome do artista(s).");
+        }
+
+        if(model.Descricao != null)
+        {
+            return View(CadastrarArtistas);
+        }
+        else
+        {
+            ModelState.AddModelError("Descricao", "Informe uma descrição sobre o artista.");
+        }
+
+
         //Verifica a extenção da imagem
         if (model.Foto != null)
         {
@@ -81,7 +105,7 @@ public class AdministradorCAController : Controller
 
         Artistas artista = new Artistas
         {
-            NomeAutor = model.Nome,
+            NomeAutor = model.NomeAutor!,
             Descricao = model.Descricao,
             Genero = model.Genero
         };
@@ -131,7 +155,7 @@ public class AdministradorCAController : Controller
         //Podemos estilizar depois
         TempData["Sucesso"] = "Artista cadastrado com sucesso";
 
-        return RedirectToAction("Index");
+        return RedirectToAction("CadastarArtistas");
 
     }
 }
