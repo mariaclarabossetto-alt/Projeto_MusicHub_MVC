@@ -36,29 +36,29 @@ public class HomeController : Controller
                 Nome = a.Nome,
                 Autor = GetArtists(a.IdAlbuns),
                 CaminhoImagem = a.CaminhoImagem
-                
+
             };
             albumList.Add(model);
         }
         ViewBag.AlbunsIndex = albumList;
 
         List<MidiaViewModel> artistaList = new();
-        foreach(Artistas a in _context.Artistas.ToList())
+        foreach (Artistas a in _context.Artistas.ToList())
         {
             MidiaViewModel model = new MidiaViewModel
             {
-              Tipo = "Artista",
-              Id = a.IdArtista,
-              Nome = a.NomeAutor,
-              Autor = null,
-              CaminhoImagem = null // TROCAR APOS ATUALIZAO PQ TA FALTANDO
+                Tipo = "Artista",
+                Id = a.IdArtista,
+                Nome = a.NomeAutor,
+                Autor = null,
+                CaminhoImagem = null // TROCAR APOS ATUALIZAO PQ TA FALTANDO
             };
             artistaList.Add(model);
         }
         ViewBag.ArtistasIndex = artistaList;
 
         List<MidiaViewModel> podcastList = new();
-        foreach(Podcasts p in _context.Podcasts.ToList())
+        foreach (Podcasts p in _context.Podcasts.ToList())
         {
             MidiaViewModel model = new MidiaViewModel
             {
@@ -70,7 +70,6 @@ public class HomeController : Controller
             podcastList.Add(model);
         }
         ViewBag.PodcastsIndex = podcastList;
-
         return View();
     }
 
@@ -83,8 +82,47 @@ public class HomeController : Controller
         JOIN Artistas ar ON ar.IdArtista = ma.IdArtista
         WHERE am.IdAlbuns = {idAlbum}").FirstOrDefault();
 
-        return nome is string ? nome :"null";
+        return nome is string ? nome : "null";
     }
+    [HttpPost]
+    public void PlayerRetardar()
+    {
+        Musicas? musicaAtual = _context.Musicas.FirstOrDefault(m => m.IdMusica == 1);
+        if(musicaAtual != null)
+        {
+            MidiaViewModel model = new()
+            {
+                Autor = _context.Artistas.FirstOrDefault(u => musicaAtual.IdArtista.Any(m => m.IdArtista == u.IdArtista))!.NomeAutor,
+                CaminhoImagem = musicaAtual.CaminhoAudio,
+                Id = musicaAtual.IdMusica,
+                Nome = musicaAtual.NomeMusica,
+                Tipo = "Album"
+
+            };
+        }
+        else
+        {
+            musicaAtual = new();
+        }
+        ViewBag.MusicaAtualPlayer = musicaAtual;
+        ViewBag.LetraMusicaPlayerLateral = "opcao1";
+    }
+    [HttpPost]
+    public void PlayerPlayPause()
+    {
+        var musicaAtual = _context.Musicas.Where(m => m.IdMusica == 2);
+        ViewBag.MusicaAtualPlayer = musicaAtual;
+        ViewBag.LetraMusicaPlayerLateral = "opcao2";
+    }
+
+    [HttpPost]
+    public void PlayerAvancar()
+    {
+        var musicaAtual = _context.Musicas.Where(m => m.IdMusica == 3);
+        ViewBag.MusicaAtualPlayer = musicaAtual;
+        ViewBag.LetraMusicaPlayerLateral = "opcao3";
+    }
+
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
