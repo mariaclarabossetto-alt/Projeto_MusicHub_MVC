@@ -14,7 +14,7 @@
 
     <div class="titulo">
 
-        <a href="../TelaInicialAdm/Artistas/Artistas.html">
+        <a asp-controller="Home" asp-action="Index" aria-label="Voltar">
 
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -29,12 +29,19 @@
 
     </div>
 
+    
+
+    @if (TempData["Sucesso"] is string sucesso)
+    {
+        <p class="mensagem-sucesso" role="status">@sucesso</p>
+    }
+
     <section>
 
             <article class="receber-imagem">
                 
                 <span class="add-imagem">
-                    <input asp-for="Foto" class="selecionar-foto" type="file" id="foto">
+                    <input asp-for="Foto" class="selecionar-foto" type="file" id="foto" form="form-artista" accept=".jpg,.jpeg,.png,.webp">
 
                     <label for="foto">
                         
@@ -45,33 +52,37 @@
                     </label>
                     
                 </span>
-                
+                <span asp-validation-for="Foto" class="mensagem-erro"></span>
             </article>
             
-        <form asp-controller="AdministradorCA" asp-action="CadastrarArtistas" method="post" class="form">
+        <form asp-controller="AdministradorCA" asp-action="Cadastrar" method="post" enctype="multipart/form-data" id="form-artista" class="form">
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
            
                 
             <div class="dados">
                     
-                <label for="nome">Nome do(s) Artista(s):</label>
-                <input asp-for="NomeAutor" type="text" class="mensagem-erro" id="nome"
+                <label asp-for="NomeAutor">Nome do(s) Artista(s):</label>
+                <input asp-for="NomeAutor" type="text"
                        placeholder="Adicione o nome do(s) artista(s)">
+                <span asp-validation-for="NomeAutor" class="mensagem-erro"></span>
                     
             </div>
                 
             <div class="dados descricao">
                     
-                <label for="nome">Descrição:</label>
-                <input asp-for="Descricao" type="text" class="mensagem-erro" id="nome"
+                <label asp-for="Descricao">Descrição:</label>
+                <input asp-for="Descricao" type="text"
                        placeholder="Adicione uma descrição sobre o(s) artista(s)">
+                <span asp-validation-for="Descricao" class="mensagem-erro"></span>
                     
             </div>
                 
             <div class="dados">
                     
-                <label for="nome">Genêro Musical:</label>
-                <input asp-for="Genero" class="mensagem-erro" type="text" id="nome"
+                <label asp-for="Genero">Gênero Musical:</label>
+                <input asp-for="Genero" type="text"
                        placeholder="Ex: Rock, Jazz, Rap...">
+                <span asp-validation-for="Genero" class="mensagem-erro"></span>
                     
             </div>
             

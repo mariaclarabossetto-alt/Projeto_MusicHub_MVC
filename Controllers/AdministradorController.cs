@@ -1,12 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Projeto_MusicHub.Data;
-using Microsoft.AspNetCore.Identity;
 using Projeto_MusicHub.Models;
 using Microsoft.EntityFrameworkCore;
 using Projeto_MusicHub.ViewModel;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
-using System.Security.Claims;
 
 namespace Projeto_MusicHub.Controllers;
 
@@ -40,13 +37,16 @@ public class AdministradorController : Controller
 
         //retorna a view como uma view model vazia
         //por boas praticas é legal retornar a view model para garantir que o model seja inicializado
-        //instanciando o objeto CadastrarUsuarioViewModel
+        //instanciando o objeto CadastrarArtistaViewModel
         return View(new CadastrarArtistaViewModel());
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Cadastrar(CadastrarArtistaViewModel model)
     {
+        // Os campos obrigatórios são validados pelos atributos do ViewModel.
+
         //Verifica a extenção da imagem
         if (model.Foto != null)
         {
@@ -58,7 +58,7 @@ public class AdministradorController : Controller
             //Verifica se não existe a extensão no caminho da foto incluida
             if (!extensoesPermitidas.Contains(extensao))
             {
-                ModelState.AddModelError("Foto", "Formato de imagem inválida");
+                ModelState.AddModelError(nameof(model.Foto), "Formato de imagem inválido. Use JPG, JPEG, PNG ou WEBP.");
 
             }
         }
@@ -67,9 +67,9 @@ public class AdministradorController : Controller
         if (!ModelState.IsValid)
         {
             //Temos que carregar os artistas novamente, pois o viewbag não mantém os dados entre as requisições
-            //Para preencher o select novamente, precisamos chama CarregarCurso()
+            // Recarrega os artistas antes de retornar à página.
             await CarregarArtistas();
-            return View(model);
+            return View(nameof(CadastrarArtistas), model);
         }
 
         Artistas artista = new Artistas
@@ -114,17 +114,17 @@ public class AdministradorController : Controller
 
         // }
 
-        //Adiciona o usuario ao contexo
+        //Adiciona o artista ao contexto
         _context.Artistas.Add(artista);
 
-        //Salva o usuário e seu respectivo perfil (adm ou aluno)
+        //Salva o artista no banco de dados
         await _context.SaveChangesAsync();
 
         //Armazena uma mensagem temporaria de sucesso
         //Podemos estilizar depois
         TempData["Sucesso"] = "Artista cadastrado com sucesso";
 
-        return RedirectToAction("CadastarArtistas");
+        return RedirectToAction(nameof(CadastrarArtistas));
 
     }
 }
