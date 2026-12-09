@@ -4,7 +4,7 @@ body {
     background-size: 100% 130%;
 }
 
-section{
+section {
     display: flex;
     align-items: center;
     flex-direction: column;
@@ -46,7 +46,7 @@ label {
     font-weight: 600;
 }
 
-input{
+input {
     background: linear-gradient(to right, var(--cor-barra), #4e2968);
     color: #fff;
     border-radius: 5px;
@@ -71,7 +71,7 @@ input{
     cursor: pointer;
 }
 
-.olho img{
+.olho img {
     width: 25px;
     height: 25px;
 }
@@ -93,13 +93,13 @@ input{
     box-sizing: border-box;
 }
 
-.botao-entrar{
+.botao-entrar {
     display: flex;
     justify-content: center;
     text-decoration: none;
 }
 
-.sem-conta{
+.sem-conta {
     /* border-radius: 10px;
     background: linear-gradient(to bottom, #ffffff42, #ffffffb0);
     padding: 5px 7px; */
@@ -109,13 +109,13 @@ input{
     text-decoration: none;
 }
 
-.outras-formas{
+.outras-formas {
     align-items: center;
     margin-top: 15px;
     width: 400px;
 }
 
-.forma{
+.forma {
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -141,6 +141,15 @@ input{
     margin-top: 5px;
 }
 
-::placeholder{
+::placeholder {
     color: #d3b8f7;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-text-fill-color: #fff;
+    caret-color: #fff;
+    transition: background-color 5000s ease-in-out 0s;
 }
