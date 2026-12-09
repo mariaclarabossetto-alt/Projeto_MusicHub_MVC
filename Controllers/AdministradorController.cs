@@ -74,7 +74,7 @@ public class AdministradorController : Controller
 
         Artistas artista = new Artistas
         {
-            NomeAutor = model.Nome,
+            NomeAutor = model.NomeAutor!,
             Descricao = model.Descricao,
             Genero = model.Genero
         };
@@ -124,7 +124,7 @@ public class AdministradorController : Controller
         //Podemos estilizar depois
         TempData["Sucesso"] = "Artista cadastrado com sucesso";
 
-        return RedirectToAction("Index");
+        return RedirectToAction("CadastarArtistas");
 
     }
 }
