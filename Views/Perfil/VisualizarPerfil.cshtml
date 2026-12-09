@@ -1,64 +1,76 @@
 @{
     ViewData["Title"] = "Seu Perfil";
 }
+
 @section Styles {
-    <link rel="stylesheet" href="~/css/tela-perfil.css">
+    <link rel="stylesheet" href="~/css/tela-perfil.css" />
 }
 
 <main class="conteudo-principal">
+    <form asp-action="VisualizarPerfil" method="post" enctype="multipart/form-data" class="profile-container">
+        
+        <!-- Foto de Perfil -->
+        <div class="foto-perfil">
+            <label for="foto-input" class="botao-editar" title="Alterar foto">
+                @if (!string.IsNullOrEmpty(Model.CaminhoFoto))
+                    {
+                        <img src="@Url.Content(Model.CaminhoFoto)" class="foto-atual" alt="Foto do usuário">
+                    }
+                    else
+                    {
+                        <i class="fa-solid fa-pencil"></i>
+                        <p>Adicionar foto</p>
+                        <span>Clique para selecionar uma imagem</span>
+                    }
 
-<form asp-action="VisualizarPerfil" method="post">
-        <section class="profile-container">
-            <div class="foto-perfil">
-                <img id="visualizacao-foto" src="../../Imagens/capa album - acdc.svg" alt="Foto de perfil"
-                     class="foto-avatar">
-                <label for="foto-input" class="botao-editar" title="Alterar foto">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
-                    </svg>
-                </label>
-                <input type="file" id="foto-input" accept="image/*">
-            </div>
-            <div class="formulario-usuario">
+            </label>
+            <input type="file" id="foto-input" name="FotoPerfil" accept="image/*" />
+        </div>
+
+        <!-- Campos em 2 Colunas -->
+        <div class="formulario-usuario">
+            <!-- Coluna Esquerda: Dados Pessoais -->
+            <div class="coluna-campos">
                 <div class="campo">
-                    <label for="nome" class="dados-usuario">Nome de Usuário</label>
-                    <input type="text" id="nome" placeholder="Insira seu nome">
+                    <label for="nome">Nome de Usuário</label>
+                    <input type="text" id="nome" name="Nome" placeholder="Carlos Silva" />
                 </div>
+
                 <div class="campo">
-                    <label for="email" class="dados-usuario">E-mail</label>
-                    <input type="email" id="email" placeholder="seunome@email.com">
+                    <label >E-mail</label>
+                    <input type="email" placeholder="carlossilva@gmail.com" />
                 </div>
+
                 <div class="campo">
-                    <label for="celular" class="dados-usuario">Celular</label>
-                    <input type="tel" id="celular" placeholder="(11) 9 9999-9999">
-                </div>
-                <button class="btn-senha" id="alterar-senha">Alterar Senha</button>
-                <div class="trocar-senha">
-                    <h3>Insira sua senha</h3>
-                    <div class="campo-senha">
-                        <label for="senha-antiga">Senha antiga</label>
-                        <input type="password" id="senha-antiga" placeholder="*****">
-                    </div>
-                    <div class="campo-senha">
-                        <label for="senha">Senha</label>
-                        <input type="password" id="senha" placeholder="*****">
-                    </div>
-                    <div class="campo-senha">
-                        <label for="senha-confirmar">Confirme sua senha</label>
-                        <input type="password" id="senha-confirmar" placeholder="*****">
-                    </div>
-                    <div class="finalizar-Senha">
-                        <button type="reset" class="btn-cancelar">CANCELAR</button>
-                        <button type="submit" class="btn-salvar-senha">SALVAR</button>
-                    </div>
+                    <label for="celular">Celular</label>
+                    <input type="tel" id="celular" name="Celular" placeholder="(11) 99999-9999" />
                 </div>
             </div>
-        </form>
 
-         
-        <button type="submit" class="btn-salvar">SALVAR</button>
-        <button class="btn-sair">SAIR</button>
-          
-    </section>
+            <!-- Coluna Direita: Alteração de Senha -->
+            <div class="coluna-campos">
+                <div class="campo">
+                    <label for="senha-antiga" class="label-maiuscula">SENHA ANTIGA</label>
+                    <input type="password" id="senha-antiga" name="SenhaAntiga" />
+                </div>
+
+                <div class="campo">
+                    <label for="senha-nova" class="label-maiuscula">SENHA NOVA</label>
+                    <input type="password" id="senha-nova" name="SenhaNova" />
+                </div>
+
+                <div class="campo">
+                    <label for="confirmar-senha" class="label-maiuscula">CONFIRMAR SENHA</label>
+                    <input type="password" id="confirmar-senha" name="ConfirmarSenha" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Ações Inferiores -->
+        <div class="acoes-formulario">
+            <button type="submit" class="btn-salvar">SALVAR</button>
+            <a asp-controller="Home" asp-action="Index" class="link-voltar">Voltar para home</a>
+        </div>
+
+    </form>
 </main>
