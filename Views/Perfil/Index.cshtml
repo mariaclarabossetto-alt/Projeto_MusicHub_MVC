@@ -1,0 +1,78 @@
+@model EditarPerfilViewModel
+@{
+    ViewData["Title"] = "Seu Perfil";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/tela-perfil.css" />
+}
+
+<main class="conteudo-principal">
+    <form asp-action="VisualizarPerfil" method="post" enctype="multipart/form-data" class="profile-container">
+        
+        <!-- Foto de Perfil -->
+        <div class="foto-perfil">
+            <label for="foto-input" class="botao-editar" title="Alterar foto">
+                @if (!string.IsNullOrEmpty(Model.CaminhoFoto))
+                    {
+                        <i class="fa-solid fa-pencil"></i>
+                        <img src="@Url.Content(Model.CaminhoFoto)" class="foto-atual" alt="Foto do usuário">
+                    }
+                    else
+                    {
+                        <i class="fa-solid fa-pencil"></i>
+                        <p>Adicionar foto</p>
+                        <span>Clique para selecionar uma imagem</span>
+                    }
+
+            </label>
+            <input type="file" asp-for="CaminhoFoto" id="foto-input" accept=".jpg,.jpeg,.png,.webp" />
+        </div>
+
+        <!-- Campos em 2 Colunas -->
+        <div class="formulario-usuario">
+            <!-- Coluna Esquerda: Dados Pessoais -->
+            <div class="coluna-campos">
+                <div class="campo">
+                    <label asp-for="Nome">Nome de Usuário</label>
+                    <input asp-for="Nome" placeholder="Insira seu nome..." />
+                </div>
+
+                <div class="campo">
+                    <label asp-for="Email">E-mail</label>
+                    <input asp-for="Email" type="email" placeholder="carlossilva@gmail.com" />
+                </div>
+
+                <div class="campo">
+                    <label asp-for="Celular">Celular</label>
+                    <input asp-for="Celular" placeholder="(11) 99999-9999" />
+                </div>
+            </div>
+
+            <!-- Coluna Direita: Alteração de Senha -->
+            <div class="coluna-campos">
+                <div class="campo">
+                    <label asp-for="Senha" class="label-maiuscula">SENHA ANTIGA</label>
+                    <input type="password" />
+                </div>
+
+                <div class="campo">
+                    <label asp-for="Senha" class="label-maiuscula">SENHA NOVA</label>
+                    <input type="password" />
+                </div>
+
+                <div class="campo">
+                    <label asp-for="Senha" class="label-maiuscula">CONFIRMAR SENHA</label>
+                    <input type="password" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Ações Inferiores -->
+        <div class="acoes-formulario">
+            <button type="submit" class="btn-salvar">SALVAR</button>
+            <a asp-controller="Home" asp-action="Index" class="link-voltar">Voltar para home</a>
+        </div>
+
+    </form>
+</main>
