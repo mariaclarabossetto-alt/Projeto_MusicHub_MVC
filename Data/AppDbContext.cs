@@ -301,10 +301,7 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.IdPodcast).HasName("PK__Podcasts__D7B8C535649D3BD4");
 
-<<<<<<< HEAD
-=======
             entity.Property(e => e.IdPodcast).HasDefaultValueSql("NEXT VALUE FOR dbo.SeqArtistas").ValueGeneratedOnAdd();
->>>>>>> 997dfd09cfa6213a4c72295dd12ed36b10ffd3cb
             entity.Property(e => e.CaminhoImagem)
                 .HasMaxLength(255)
                 .IsUnicode(false);
