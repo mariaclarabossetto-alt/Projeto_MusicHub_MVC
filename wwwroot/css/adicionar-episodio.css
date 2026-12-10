@@ -18,8 +18,7 @@
 }
 
 .formulario-podcast .campo input,
-.formulario-podcast .campo textarea,
-.formulario-podcast .campo select {
+.formulario-podcast .campo textarea {
     width: 100%;
     padding: 10px 20px;
     border: 1px solid var(--cor-borda);
@@ -305,6 +304,314 @@
     outline-offset: 4px;
 }
 
+/* Campo gatilho no formulário (substitui visualmente o <select>) */
+.seletor-podcast-gatilho {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid var(--cor-borda, #ffffff);
+    border-radius: var(--raio-campo, 12px);
+    background-color: transparent;
+    color: var(--cor-texto, #ffffff);
+    font: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.2s ease;
+}
+
+.seletor-podcast-gatilho:hover,
+.seletor-podcast-gatilho:focus-visible {
+    border-color: var(--cor-destaque, #56b8e6);
+    outline: none;
+}
+
+.seletor-podcast-gatilho__texto--placeholder {
+    opacity: 0.75;
+}
+
+/* Fundo escuro atrás do menu */
+.modal-podcast-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: rgba(4, 7, 22, 0.8);
+    backdrop-filter: blur(4px);
+}
+
+.modal-podcast-overlay--aberto {
+    display: flex;
+}
+
+/* Container principal do menu (azul-marinho arredondado) */
+.modal-podcast {
+    width: 100%;
+    max-width: 960px;
+    max-height: 82vh;
+    padding: 22px 26px;
+    border-radius: 28px;
+    background: linear-gradient(180deg, #161b40 0%, #090d26 100%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    box-sizing: border-box;
+}
+
+/* Barra superior roxa */
+.modal-podcast__cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 24px;
+    border-radius: 20px;
+    background-color: #a864c4;
+    flex-shrink: 0;
+}
+
+.modal-podcast__voltar {
+    width: 38px;
+    height: 38px;
+    border: 1.5px solid #ffffff;
+    border-radius: 50%;
+    background: transparent;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.modal-podcast__voltar:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: scale(1.05);
+}
+
+.modal-podcast__busca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 440px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background-color: #e5dcf5;
+}
+
+.modal-podcast__busca svg {
+    color: #9b59b6;
+    flex-shrink: 0;
+}
+
+.modal-podcast__busca input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #2d1b3d;
+    font: inherit;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.modal-podcast__busca input::placeholder {
+    color: #9b59b6;
+}
+
+.modal-podcast__filtro {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+.modal-podcast__perfil {
+    margin-left: auto;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Lista rolável com barra lateral clara */
+.modal-podcast__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    padding-right: 12px;
+}
+
+.modal-podcast__lista::-webkit-scrollbar {
+    width: 4px;
+}
+
+.modal-podcast__lista::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+}
+
+.modal-podcast__lista::-webkit-scrollbar-thumb {
+    background: #ffffff;
+    border-radius: 4px;
+}
+
+/* Card individual de cada podcast */
+.podcast-item-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    padding: 12px 22px;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    border-radius: 22px;
+    background-color: #090d26;
+    color: #ffffff;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    box-sizing: border-box;
+}
+
+.podcast-item-card:hover {
+    background-color: #141a42;
+    border-color: #56b8e6;
+}
+
+.podcast-item-card--selecionado {
+    background-color: #141d4b;
+    border-color: #56b8e6;
+}
+
+.podcast-item-card__capa {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    object-fit: cover;
+    background-color: #1e2552;
+    flex-shrink: 0;
+}
+
+.podcast-item-card__info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    flex: 1;
+}
+
+.podcast-item-card__titulo {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.podcast-item-card__subtitulo {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Ícone (+) circular à direita */
+.podcast-item-card__acao {
+    width: 26px;
+    height: 26px;
+    border: 1.5px solid #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.podcast-item-card--selecionado .podcast-item-card__acao {
+    background-color: #56b8e6;
+    border-color: #56b8e6;
+    color: #090d26;
+}
+
+.modal-podcast__vazio {
+    text-align: center;
+    color: #cbd5e1;
+    padding: 24px 0;
+    font-size: 0.95rem;
+}
+
+.input-validacao-oculta {
+    position: absolute;
+    bottom: 8px;
+    left: 24px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    border: 0;
+    padding: 0;
+}
+
+.capa-podcast__seletor,
+.audio-podcast__seletor {
+    position: relative;
+}
+
+.capa-podcast__arquivo,
+.audio-podcast__arquivo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* Ícone quadrado dos cards de categoria */
+.podcast-item-card__icone {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #252d68 0%, #161b40 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #a864c4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.podcast-item-card--selecionado .podcast-item-card__icone {
+    color: #56b8e6;
+    border-color: rgba(86, 184, 230, 0.4);
+}
+
+.mensagem-sucesso {
+    color: #6dd69a;
+    margin-top: 20px;
+}
+
 /* Responsividade */
 
 @media (max-width: 800px) {
@@ -359,5 +666,26 @@
 
     .formulario-podcast__dados {
         padding-top: 0;
+    }
+}
+
+@media (max-width: 650px) {
+    .modal-podcast {
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    .modal-podcast__cabecalho {
+        padding: 10px 14px;
+        gap: 10px;
+    }
+
+    .modal-podcast__perfil {
+        display: none;
+    }
+
+    .podcast-item-card {
+        padding: 10px 14px;
+        gap: 12px;
     }
 }

@@ -3,6 +3,15 @@
 
 @{
     ViewData["Title"] = "Adicionar Episódio";
+
+    var categoriasEpisodio = new[]
+    {
+        new { Nome = "Tecnologia", Descricao = "Inovação, programação, ciência e mundo digital" },
+        new { Nome = "Música", Descricao = "Entrevistas, bastidores, álbuns e cultura musical" },
+        new { Nome = "Educação", Descricao = "Aulas, idiomas, história e aprendizado contínuo" },
+        new { Nome = "Entretenimento", Descricao = "Humor, cinema, séries, games e cultura pop" },
+        new { Nome = "Informativo", Descricao = "Notícias, debates, atualidades e análises" }
+    };
 }
 
 @section Styles {
@@ -11,7 +20,7 @@
 
 <main class="pagina-podcast">
     <div class="pagina-podcast__cabecalho">
-        <a class="pagina-podcast__voltar" asp-controller="Episodio" asp-action="Index"
+        <a class="pagina-podcast__voltar" asp-controller="Home" asp-action="Index"
            aria-label="Voltar para a lista de episódios">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -21,6 +30,11 @@
         </a>
         <h1 class="pagina-podcast__titulo">Adicionar Episódio</h1>
     </div>
+
+    @if (TempData["Sucesso"] is string sucesso)
+    {
+        <p class="mensagem-sucesso" role="status">@sucesso</p>
+    }
 
     <form class="formulario-podcast" asp-action="AdicionarEpisodio" method="post" enctype="multipart/form-data">
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
@@ -32,10 +46,11 @@
                 <div class="capa-podcast">
                     <p class="capa-podcast__titulo">Capa do Episódio</p>
                     <div class="capa-podcast__seletor">
-                        <input type="file" class="capa-podcast__arquivo" id="capa-podcast" asp-for="Capa" accept="image/*" aria-describedby="ajuda-capa">
+                        <input type="file" class="capa-podcast__arquivo" id="capa-podcast" asp-for="Capa"
+                               accept="image/*" aria-describedby="ajuda-capa" required>
                         <label for="capa-podcast" class="capa-podcast__area" id="area-capa">
-                            <img id="preview-capa" src="~/imgs/Imagens/Icone_adic_imagem.svg" alt="Pré-visualização da capa"> 
-                                 <span class="capa-podcast__chamada" id="nome-capa">Adicionar imagem</span>
+                            <img id="preview-capa" src="~/imgs/Imagens/Icone_adic_imagem.svg" alt="Pré-visualização da capa">
+                            <span class="capa-podcast__chamada" id="nome-capa">Adicionar imagem</span>
                             <span id="ajuda-capa" class="ajuda-capa">
                                 Clique para selecionar a foto do seu episódio
                             </span>
@@ -47,7 +62,8 @@
                 <div class="audio-podcast">
                     <p class="audio-podcast__titulo">Áudio:</p>
                     <div class="audio-podcast__seletor" id="seletor-audio">
-                        <input type="file" class="audio-podcast__arquivo" id="audio-podcast" asp-for="Audio" accept="audio/*" aria-describedby="ajuda-audio">
+                        <input type="file" class="audio-podcast__arquivo" id="audio-podcast" asp-for="Audio"
+                               accept="audio/*" aria-describedby="ajuda-audio" required>
                         <label for="audio-podcast" class="audio-podcast__area" id="area-audio">
                             <img src="~/imgs/Imagens/Icone_adic_audio_microfone.svg" alt="">
                             <span class="audio-podcast__textos">
@@ -94,27 +110,49 @@
                 <div class="campo">
                     <label asp-for="Descricao">Descrição:</label>
                     <textarea asp-for="Descricao" id="descricao-podcast" aria-describedby="ajuda-descricao"
-                              placeholder="Adicione uma descrição para seu episódio." rows="4" maxlength="70"></textarea>
+                              placeholder="Adicione uma descrição para seu episódio." rows="4" maxlength="70" required></textarea>
                     <small class="campo__ajuda" id="ajuda-descricao">Máximo de 70 caracteres</small>
                     <span asp-validation-for="Descricao" class="text-danger"></span>
                 </div>
 
+                <!-- SELETOR MODAL: PODCAST -->
                 <div class="formulario-podcast__coluna">
-                    <div class="campo">
+                    <div class="campo" style="position: relative;">
                         <label asp-for="PodcastId">Podcast:</label>
-                        <select id="artista-podcast" asp-for="PodcastId"
-                                asp-items="@(new SelectList(ViewBag.Podcasts, "IdPodcast", "Nome"))" required>
-                            <option value="">Selecione um podcast...</option>
-                        </select>
+                        <input type="text" asp-for="PodcastId" id="id-podcast-selecionado"
+                               value="@(Model?.PodcastId > 0 ? Model.PodcastId.ToString() : "")"
+                               class="input-validacao-oculta" tabindex="-1" required />
+
+                        <button type="button" class="seletor-podcast-gatilho" id="btn-abrir-modal-podcast">
+                            <span id="texto-podcast-selecionado" class="seletor-podcast-gatilho__texto--placeholder">
+                                Selecione um podcast...
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </button>
                         <span asp-validation-for="PodcastId" class="text-danger"></span>
                     </div>
                 </div>
 
+                <!-- SELETOR MODAL: CATEGORIA -->
                 <div class="formulario-podcast__coluna">
-                    <div class="campo">
+                    <div class="campo" style="position: relative;">
                         <label asp-for="Categoria">Categoria:</label>
-                        <input type="text" id="categoria-podcast" asp-for="Categoria"
-                               placeholder="Adicione a categoria. Ex: Informativo">
+                        <input type="text" asp-for="Categoria" id="categoria-selecionada"
+                               class="input-validacao-oculta" tabindex="-1" required />
+
+                        <button type="button" class="seletor-podcast-gatilho" id="btn-abrir-modal-categoria">
+                            <span id="texto-categoria-selecionada" class="seletor-podcast-gatilho__texto--placeholder">
+                                Selecione a categoria...
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </button>
+                        <span asp-validation-for="Categoria" class="text-danger"></span>
                     </div>
                 </div>
 
@@ -128,10 +166,152 @@
 
         </section>
     </form>
+
+    <!-- MODAL 1: SELEÇÃO DE PODCAST -->
+    <div class="modal-podcast-overlay" id="modal-podcast-overlay" aria-hidden="true">
+        <div class="modal-podcast" role="dialog" aria-modal="true" aria-label="Selecionar podcast">
+            <div class="modal-podcast__cabecalho">
+                <button type="button" class="modal-podcast__voltar" id="btn-fechar-modal-podcast" aria-label="Voltar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <div class="modal-podcast__busca">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="search" id="busca-modal-podcast" placeholder="Selecionar podcast..." autocomplete="off" />
+                </div>
+
+                <button type="button" class="modal-podcast__filtro" aria-label="Filtros">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" y1="6" x2="20" y2="6" />
+                        <circle cx="9" cy="6" r="2" fill="#a864c4" />
+                        <line x1="4" y1="12" x2="20" y2="12" />
+                        <circle cx="15" cy="12" r="2" fill="#a864c4" />
+                        <line x1="4" y1="18" x2="20" y2="18" />
+                        <circle cx="11" cy="18" r="2" fill="#a864c4" />
+                    </svg>
+                </button>
+
+                <span class="modal-podcast__perfil">ADMINISTRADOR</span>
+            </div>
+
+            <div class="modal-podcast__lista" id="lista-cards-podcasts">
+                @if (ViewBag.Podcasts != null)
+                {
+                    foreach (var pod in ViewBag.Podcasts)
+                    {
+                        var capaUrl = string.IsNullOrEmpty(pod.CaminhoImagem)
+                            ? Url.Content("~/imgs/Imagens/Icone_adic_imagem.svg")
+                            : Url.Content("~/" + pod.CaminhoImagem);
+
+                        <button type="button"
+                                class="podcast-item-card @(Model?.PodcastId == pod.IdPodcast ? "podcast-item-card--selecionado" : "")"
+                                data-id="@pod.IdPodcast"
+                                data-nome="@pod.Nome">
+                            <img src="@capaUrl" alt="@pod.Nome" class="podcast-item-card__capa" />
+                            <div class="podcast-item-card__info">
+                                <span class="podcast-item-card__titulo">@pod.Nome</span>
+                                <span class="podcast-item-card__subtitulo">@(string.IsNullOrWhiteSpace(pod.Descricao) ? "Podcast" : pod.Descricao)</span>
+                            </div>
+                            <span class="podcast-item-card__acao" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
+                            </span>
+                        </button>
+                    }
+                }
+                <p class="modal-podcast__vazio" id="msg-nenhum-podcast" style="display: none;">
+                    Nenhum podcast encontrado.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: SELEÇÃO DE CATEGORIA -->
+    <div class="modal-podcast-overlay" id="modal-categoria-overlay" aria-hidden="true">
+        <div class="modal-podcast" role="dialog" aria-modal="true" aria-label="Selecionar categoria">
+            <div class="modal-podcast__cabecalho">
+                <button type="button" class="modal-podcast__voltar" id="btn-fechar-modal-categoria" aria-label="Voltar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <div class="modal-podcast__busca">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="search" id="busca-modal-categoria" placeholder="Selecionar categoria..." autocomplete="off" />
+                </div>
+
+                <button type="button" class="modal-podcast__filtro" aria-label="Filtros">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" y1="6" x2="20" y2="6" />
+                        <circle cx="9" cy="6" r="2" fill="#a864c4" />
+                        <line x1="4" y1="12" x2="20" y2="12" />
+                        <circle cx="15" cy="12" r="2" fill="#a864c4" />
+                        <line x1="4" y1="18" x2="20" y2="18" />
+                        <circle cx="11" cy="18" r="2" fill="#a864c4" />
+                    </svg>
+                </button>
+
+                <span class="modal-podcast__perfil">ADMINISTRADOR</span>
+            </div>
+
+            <div class="modal-podcast__lista" id="lista-cards-categorias">
+                @foreach (var cat in categoriasEpisodio)
+                {
+                    <button type="button"
+                            class="podcast-item-card @(Model?.Categoria == cat.Nome ? "podcast-item-card--selecionado" : "")"
+                            data-nome="@cat.Nome">
+                        <span class="podcast-item-card__icone" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z" />
+                                <path d="M7 7h.01" />
+                            </svg>
+                        </span>
+                        <div class="podcast-item-card__info">
+                            <span class="podcast-item-card__titulo">@cat.Nome</span>
+                            <span class="podcast-item-card__subtitulo">@cat.Descricao</span>
+                        </div>
+                        <span class="podcast-item-card__acao" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg>
+                        </span>
+                    </button>
+                }
+                <p class="modal-podcast__vazio" id="msg-nenhuma-categoria" style="display: none;">
+                    Nenhuma categoria encontrada.
+                </p>
+            </div>
+        </div>
+    </div>
 </main>
 
+<!-- SCRIPTS UNIFICADOS (Preview + Modal Podcast + Modal Categoria + Reset) -->
 @section Scripts {
     <script>
+        // ==========================================
+        // 1. PRÉ-VISUALIZAÇÃO DA CAPA E DO ÁUDIO
+        // ==========================================
         const inputCapa = document.getElementById('capa-podcast');
         const previewCapa = document.getElementById('preview-capa');
         const areaCapa = document.getElementById('area-capa');
@@ -176,6 +356,151 @@
             }
         });
 
+        // ==========================================
+        // 2. MODAL DE SELEÇÃO DE PODCAST
+        // ==========================================
+        const overlayPodcast = document.getElementById('modal-podcast-overlay');
+        const btnAbrirPodcast = document.getElementById('btn-abrir-modal-podcast');
+        const btnFecharPodcast = document.getElementById('btn-fechar-modal-podcast');
+        const inputBuscaPodcast = document.getElementById('busca-modal-podcast');
+        const inputHiddenPodcast = document.getElementById('id-podcast-selecionado');
+        const textoPodcastSelecionado = document.getElementById('texto-podcast-selecionado');
+        const cardsPodcasts = document.querySelectorAll('#lista-cards-podcasts .podcast-item-card');
+        const msgNenhumPodcast = document.getElementById('msg-nenhum-podcast');
+
+        const cardPodcastInicial = document.querySelector('#lista-cards-podcasts .podcast-item-card--selecionado');
+        if (cardPodcastInicial) {
+            textoPodcastSelecionado.textContent = cardPodcastInicial.dataset.nome;
+            textoPodcastSelecionado.classList.remove('seletor-podcast-gatilho__texto--placeholder');
+        }
+
+        btnAbrirPodcast?.addEventListener('click', () => {
+            overlayPodcast.classList.add('modal-podcast-overlay--aberto');
+            inputBuscaPodcast.value = '';
+            filtrarPodcasts('');
+            inputBuscaPodcast.focus();
+        });
+
+        function fecharModalPodcast() {
+            overlayPodcast.classList.remove('modal-podcast-overlay--aberto');
+        }
+
+        btnFecharPodcast?.addEventListener('click', fecharModalPodcast);
+        overlayPodcast?.addEventListener('click', (e) => {
+            if (e.target === overlayPodcast) fecharModalPodcast();
+        });
+
+        function filtrarPodcasts(termo) {
+            const busca = termo.toLowerCase().trim();
+            let visiveis = 0;
+
+            cardsPodcasts.forEach(card => {
+                const nome = card.dataset.nome.toLowerCase();
+                const corresponde = nome.includes(busca);
+                card.style.display = corresponde ? 'flex' : 'none';
+                if (corresponde) visiveis++;
+            });
+
+            if (msgNenhumPodcast) {
+                msgNenhumPodcast.style.display = visiveis === 0 ? 'block' : 'none';
+            }
+        }
+
+        inputBuscaPodcast?.addEventListener('input', (e) => filtrarPodcasts(e.target.value));
+
+        cardsPodcasts.forEach(card => {
+            card.addEventListener('click', () => {
+                cardsPodcasts.forEach(c => c.classList.remove('podcast-item-card--selecionado'));
+                card.classList.add('podcast-item-card--selecionado');
+
+                inputHiddenPodcast.value = card.dataset.id;
+                textoPodcastSelecionado.textContent = card.dataset.nome;
+                textoPodcastSelecionado.classList.remove('seletor-podcast-gatilho__texto--placeholder');
+
+                fecharModalPodcast();
+            });
+        });
+
+        // ==========================================
+        // 3. MODAL DE SELEÇÃO DE CATEGORIA
+        // ==========================================
+        const overlayCategoria = document.getElementById('modal-categoria-overlay');
+        const btnAbrirCategoria = document.getElementById('btn-abrir-modal-categoria');
+        const btnFecharCategoria = document.getElementById('btn-fechar-modal-categoria');
+        const inputBuscaCategoria = document.getElementById('busca-modal-categoria');
+        const inputHiddenCategoria = document.getElementById('categoria-selecionada');
+        const textoCategoriaSelecionada = document.getElementById('texto-categoria-selecionada');
+        const cardsCategorias = document.querySelectorAll('#lista-cards-categorias .podcast-item-card');
+        const msgNenhumaCategoria = document.getElementById('msg-nenhuma-categoria');
+
+        const cardCategoriaInicial = document.querySelector('#lista-cards-categorias .podcast-item-card--selecionado');
+        if (cardCategoriaInicial) {
+            textoCategoriaSelecionada.textContent = cardCategoriaInicial.dataset.nome;
+            textoCategoriaSelecionada.classList.remove('seletor-podcast-gatilho__texto--placeholder');
+        }
+
+        btnAbrirCategoria?.addEventListener('click', () => {
+            overlayCategoria.classList.add('modal-podcast-overlay--aberto');
+            inputBuscaCategoria.value = '';
+            filtrarCategorias('');
+            inputBuscaCategoria.focus();
+        });
+
+        function fecharModalCategoria() {
+            overlayCategoria.classList.remove('modal-podcast-overlay--aberto');
+        }
+
+        btnFecharCategoria?.addEventListener('click', fecharModalCategoria);
+        overlayCategoria?.addEventListener('click', (e) => {
+            if (e.target === overlayCategoria) fecharModalCategoria();
+        });
+
+        function filtrarCategorias(termo) {
+            const busca = termo.toLowerCase().trim();
+            let visiveis = 0;
+
+            cardsCategorias.forEach(card => {
+                const nome = card.dataset.nome.toLowerCase();
+                const corresponde = nome.includes(busca);
+                card.style.display = corresponde ? 'flex' : 'none';
+                if (corresponde) visiveis++;
+            });
+
+            if (msgNenhumaCategoria) {
+                msgNenhumaCategoria.style.display = visiveis === 0 ? 'block' : 'none';
+            }
+        }
+
+        inputBuscaCategoria?.addEventListener('input', (e) => filtrarCategorias(e.target.value));
+
+        cardsCategorias.forEach(card => {
+            card.addEventListener('click', () => {
+                cardsCategorias.forEach(c => c.classList.remove('podcast-item-card--selecionado'));
+                card.classList.add('podcast-item-card--selecionado');
+
+                inputHiddenCategoria.value = card.dataset.nome;
+                textoCategoriaSelecionada.textContent = card.dataset.nome;
+                textoCategoriaSelecionada.classList.remove('seletor-podcast-gatilho__texto--placeholder');
+
+                fecharModalCategoria();
+            });
+        });
+
+        // Fecha qualquer modal aberto com a tecla Esc
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (overlayPodcast?.classList.contains('modal-podcast-overlay--aberto')) {
+                    fecharModalPodcast();
+                }
+                if (overlayCategoria?.classList.contains('modal-podcast-overlay--aberto')) {
+                    fecharModalCategoria();
+                }
+            }
+        });
+
+        // ==========================================
+        // 4. BOTÃO DESCARTAR (RESET COMPLETO)
+        // ==========================================
         document.querySelector('.formulario-podcast')?.addEventListener('reset', function () {
             // Restaura capa
             previewCapa.src = iconePadraoCapa;
@@ -192,6 +517,18 @@
             seletorAudio.removeAttribute('style');
             areaAudio.style.removeProperty('display');
             document.getElementById('nome-audio').textContent = 'Adicionar áudio';
+
+            // Restaura podcast selecionado
+            inputHiddenPodcast.value = '';
+            textoPodcastSelecionado.textContent = 'Selecione um podcast...';
+            textoPodcastSelecionado.classList.add('seletor-podcast-gatilho__texto--placeholder');
+            cardsPodcasts.forEach(c => c.classList.remove('podcast-item-card--selecionado'));
+
+            // Restaura categoria selecionada
+            inputHiddenCategoria.value = '';
+            textoCategoriaSelecionada.textContent = 'Selecione a categoria...';
+            textoCategoriaSelecionada.classList.add('seletor-podcast-gatilho__texto--placeholder');
+            cardsCategorias.forEach(c => c.classList.remove('podcast-item-card--selecionado'));
         });
     </script>
 }

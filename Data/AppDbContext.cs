@@ -84,7 +84,7 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.IdArtista).HasName("PK__Artistas__0A2C19251D3A3627");
 
-            entity.Property(e => e.IdArtista).HasDefaultValueSql("NEXT VALUE FOR dbo.SeqArtistas").ValueGeneratedOnAdd();
+            entity.Property(e => e.IdArtista).UseIdentityColumn();
             entity.Property(e => e.Descricao)
                 .HasMaxLength(500)
                 .IsUnicode(false);
