@@ -1,0 +1,146 @@
+@using Projeto_MusicHub.ViewModels
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/login.css">
+}
+
+<main class="conteudo">
+
+    <img class="logo" src="~/imgs/Imagens/Logo_musichub.svg"
+         alt="O logótipo mostra um botão de play azul claro no centro, cercado por uma onda colorida em que passa de roxo para azul">
+
+    <section>
+
+
+        <form asp-controller="Login" asp-action="Index" method="post">
+
+            @* Exibe a mensagem de erros gerais do formulário*@
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
+            <div class="campo">
+
+
+                <label for="email">E-mail</label>
+                @* Vincula o campo de e-mail a propriedade Email do Model ou ViewModel *@
+                <input autocomplete="off" asp-for="Email" type="email" id="email" placeholder="email@gmail.com">
+
+                @* Exibe mensagens de erro de validação especifica do campo e-mail *@
+                <span asp-validation-for="Email" class="mensagem-erro"></span>
+
+            </div>
+
+            <div class="campo">
+
+
+                <label for="senha">Senha</label>
+
+                <div class="barra-senha">
+
+
+                    <input autocomplete="off" asp-for="Senha" type="password" id="senha" placeholder="************">
+
+
+                    <button type="button" id="mostrar-senha" class="olho">
+
+                        <img id="icone-olho" src="~/imgs/Imagens/Icone-olho.svg" alt="Mostrar senha">
+
+                    </button>
+                        
+                </div>
+                <span asp-validation-for="Senha" class="mensagem-erro"></span>
+
+                <a class="botao-entrar" href="~/inicial-usuarios/index.html">
+
+                    <button class="entrar" type="submit">Entrar</button>
+                        
+                </a>
+
+            </div>
+
+
+            <p class="texto-cadastro">
+                Não tem conta?
+                <button type="button" id="abrir-popup-cadastro" class="btn-link-cadastro">
+                    Cadastre-se
+                </button>
+            </p>
+
+            <div class="outras-formas">
+
+
+                <div class="forma">
+
+
+                    <img src="~/imgs/Imagens/Icone_google.svg" alt="">
+                    <span>Continuar com Google</span>
+
+                </div>
+
+                <div class="forma">
+
+
+                    <img src="~/imgs/Imagens/Icone_facebook.svg" alt="">
+                    <span>Continuar com Facebook</span>
+
+                </div>
+
+                <div class="forma">
+
+
+                    <img src="~/imgs/Imagens/Icone_telefone.svg" alt="">
+                    <span>Continuar com Telefone</span>
+
+                </div>
+
+            </div>
+
+        </form>
+
+        <a href="#" class="politica">Política de Privacidade</a>
+
+    </section>
+
+</main>
+
+@* POP-UP DE CADASTRO *@
+
+<div id="popup-cadastro" class="popup-cadastro">
+    <div class="popup-conteudo">
+        <button type="button" id="fechar-popup-cadastro" class="fechar-popup">
+            <img src="~/imgs/imagens/Icone_seta_esquerda.svg" alt="Fechar Pop-Up">
+        </button>
+
+        <p class="popup-subtitulo">✧ Cadastro</p>
+        <h2 class="popup-titulo">
+            Insira seu dados abaixo para<br>
+            realizarmos seu cadastro
+        </h2>
+
+        <form asp-controller="Login" asp-action="CadastrarUsuario" method="post" class="form-popup-cadastro">
+            <div class="campo-popup">
+                <label for="nomeCadastro">Nome</label>
+                <input type="text" id="nomeCadastro" name="Nome" />
+            </div>
+
+            <div class="campo-popup">
+                <label for="emailCadastro">E-mail</label>
+                <input type="email" id="emailCadastro" name="Email" />
+            </div>
+
+            <div class="campo-popup">
+                <label for="celularCadastro">Celular</label>
+                <input type="text" id="celularCadastro" name="Celular" />
+            </div>
+
+            <button type="submit" class="botao-enviar-cadastro">ENVIAR</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/Login.js"></script>
+    <script src="~/js/login.js" asp-append-version="true"></script>
+}
