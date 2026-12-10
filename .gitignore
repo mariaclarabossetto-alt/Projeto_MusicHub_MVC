@@ -496,6 +496,7 @@ obj/
 .env.*
 
 #  Permite o versionamento do arquivo de exemplo
+<<<<<<< HEAD
 !.env.example
 
 
@@ -503,3 +504,6 @@ obj/
 
 obj/
 bin/
+=======
+!.env.example
+>>>>>>> a748b6092d9a8533cffff9d445ed207e9c520740

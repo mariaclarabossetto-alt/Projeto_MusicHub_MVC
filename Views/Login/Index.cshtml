@@ -6,7 +6,6 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/login.css">
-    <link rel="stylesheet" href="~/css/global.css">
 }
 
 <main class="conteudo">
@@ -26,7 +25,7 @@
 
                 <label for="email">E-mail</label>
                 @* Vincula o campo de e-mail a propriedade Email do Model ou ViewModel *@
-                <input asp-for="Email" type="email" id="email" placeholder="email@gmail.com">
+                <input autocomplete="off" asp-for="Email" type="email" id="email" placeholder="email@gmail.com">
 
                 @* Exibe mensagens de erro de validação especifica do campo e-mail *@
                 <span asp-validation-for="Email" class="mensagem-erro"></span>
@@ -41,17 +40,17 @@
                 <div class="barra-senha">
 
 
-                    <input asp-for="Senha" type="password" id="senha" placeholder="************">
+                    <input autocomplete="off" asp-for="Senha" type="password" id="senha" placeholder="************">
 
-                    <span asp-validation-for="Senha" class="mensagem-erro"></span>
 
                     <button type="button" id="mostrar-senha" class="olho">
 
-                        <img src="~/imgs/Imagens/Icone-olho.svg" alt="Icone de um olho aberto">
+                        <img id="icone-olho" src="~/imgs/Imagens/Icone-olho.svg" alt="Mostrar senha">
 
                     </button>
                         
                 </div>
+                <span asp-validation-for="Senha" class="mensagem-erro"></span>
 
                 <a class="botao-entrar" href="~/inicial-usuarios/index.html">
 
@@ -62,7 +61,12 @@
             </div>
 
 
-            <a href="#" class="sem-conta">Não tem conta?</a>
+            <p class="texto-cadastro">
+                Não tem conta?
+                <button type="button" id="abrir-popup-cadastro" class="btn-link-cadastro">
+                    Cadastre-se
+                </button>
+            </p>
 
             <div class="outras-formas">
 
@@ -101,6 +105,42 @@
 
 </main>
 
+@* POP-UP DE CADASTRO *@
+
+<div id="popup-cadastro" class="popup-cadastro">
+    <div class="popup-conteudo">
+        <button type="button" id="fechar-popup-cadastro" class="fechar-popup">
+            <img src="~/imgs/imagens/Icone_seta_esquerda.svg" alt="Fechar Pop-Up">
+        </button>
+
+        <p class="popup-subtitulo">✧ Cadastro</p>
+        <h2 class="popup-titulo">
+            Insira seu dados abaixo para<br>
+            realizarmos seu cadastro
+        </h2>
+
+        <form asp-controller="Login" asp-action="CadastrarUsuario" method="post" class="form-popup-cadastro">
+            <div class="campo-popup">
+                <label for="nomeCadastro">Nome</label>
+                <input type="text" id="nomeCadastro" name="Nome" />
+            </div>
+
+            <div class="campo-popup">
+                <label for="emailCadastro">E-mail</label>
+                <input type="email" id="emailCadastro" name="Email" />
+            </div>
+
+            <div class="campo-popup">
+                <label for="celularCadastro">Celular</label>
+                <input type="text" id="celularCadastro" name="Celular" />
+            </div>
+
+            <button type="submit" class="botao-enviar-cadastro">ENVIAR</button>
+        </form>
+    </div>
+</div>
+
 @section Scripts {
     <script src="~/js/Login.js"></script>
+    <script src="~/js/login.js" asp-append-version="true"></script>
 }
