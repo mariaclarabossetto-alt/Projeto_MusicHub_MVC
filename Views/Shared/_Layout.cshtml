@@ -31,27 +31,6 @@
             </button>
             <span class="cabecalho__perfil">Administrador</span>
         </header>
-    }
-
-    @if (User.IsInRole("Usuario"))
-    {
-        @* HEADER USUÁRIO *@
-        <header class="cabecalho">
-            <a class="cabecalho__inicio" asp-controller="Home" asp-action="Index">
-                <img src="~/imgs/Imagens/Icone_casa_inicio.svg" alt="Página inicial">
-            </a>
-            <form class="cabecalho__pesquisa" role="search">
-                <label class="cabecalho__lupa" for="busca-site">
-                    <img src="~/imgs/Imagens/Icone_lupa_busca.svg" alt="Pesquisar no MusicHub">
-                </label>
-                <input id="busca-site" type="search" name="busca" placeholder="Algo em específico hoje?">
-            </form>
-            <button class="cabecalho__filtros" type="button">
-                <img src="~/imgs/Imagens/Icone_filtro.svg" alt="Filtros">
-            </button>
-            <a class="cabecalho__perfil rodape__link" href="../Tela Login/index.html">LOGIN</a>
-        </header>
-    }
 
     @RenderBody()
 
@@ -79,7 +58,7 @@
                             <div class="rodape__painel">
                                 <ul class="rodape__opcoes">
                                     <li>
-                                        <a href="../../Tela Add Artistas/index.html">Adicionar Artista</a>
+                                        <a href="~/~/Tela Add Artistas/index.html">Adicionar Artista</a>
                                     </li>
                                     <li>
                                         <a href="../../Tela Add Música/adicionar-musica.html">Adicionar Música</a>
@@ -115,7 +94,28 @@
 
     @if (User.IsInRole("Usuario"))
     {
-        @* FOOTER USUÁRIO *@
+        @* HEADER ADM *@
+        <header class="cabecalho">
+            <a class="cabecalho__inicio" href="~/inicial-usuarios/index.html">
+                <img src="~/imgs/Imagens/Icone_casa_inicio.svg" alt="Pagina inicial">
+            </a>
+            <form class="cabecalho__pesquisa" role="search">
+                <label class="cabecalho__lupa" for="busca-site">
+                    <img src="~/imgs/Imagens/Icone_lupa_busca.svg" alt="Pesquisar no MusicHub">
+                </label>
+                <input id="busca-site" type="search" name="busca" placeholder="Algo em específico hoje?">
+            </form>
+            <button class="cabecalho__filtros" type="button">
+                <img src="~/imgs/Imagens/Icone_filtro.svg" alt="Filtros">
+            </button>
+            <a class="cabecalho__perfil rodape__link" href="~/Tela Login/index.html">LOGIN</a>
+        </header>
+
+        @RenderBody()
+    
+        @await RenderSectionAsync("Scripts", required: false)
+
+        @* FOOTER USU *@
         <footer class="rodape">
             <nav class="rodape__navegacao" aria-label="Navegação principal">
                 <ul class="rodape__lista">
@@ -136,19 +136,20 @@
                     </li>
                 </ul>
 
-                <a class="rodape__perfil" href="../PerfilUsuario/perfilUsuario.html" aria-label="Meu perfil">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
-                        <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                              stroke-width="4"
-                              d="M24 20a7 7 0 1 0 0-14a7 7 0 0 0 0 14M6 40.8V42h36v-1.2c0-4.48 0-6.72-.872-8.432a8 8 0 0 0-3.496-3.496C35.92 28 33.68 28 29.2 28H18.8c-4.48 0-6.72 0-8.432.872a8 8 0 0 0-3.496 3.496C6 34.08 6 36.32 6 40.8" />
-                    </svg>
-                </a>
-            </nav>
-        </footer>
-    }
+                    <a class="rodape__perfil" href="~/PerfilUsuario/perfilUsuario.html">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+                            <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                  stroke-width="4"
+                                  d="M24 20a7 7 0 1 0 0-14a7 7 0 0 0 0 14M6 40.8V42h36v-1.2c0-4.48 0-6.72-.872-8.432a8 8 0 0 0-3.496-3.496C35.92 28 33.68 28 29.2 28H18.8c-4.48 0-6.72 0-8.432.872a8 8 0 0 0-3.496 3.496C6 34.08 6 36.32 6 40.8" />
+                        </svg>
+                    </a>
+                </footer>
 
-    @await RenderSectionAsync("Scripts", required: false)
+            }
 
-</body>
+            @RenderBody()
+    
+            @await RenderSectionAsync("Scripts", required: false)
+        </body>
 
-</html>
+    </html>
