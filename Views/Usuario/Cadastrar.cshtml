@@ -29,8 +29,7 @@
         <article>
             <span class="add-imagem">
 
-                <input asp-for="Foto" class="selecionar-foto" type="file" id="foto" form="form-usuario"
-                       accept=".jpg,.jpeg,.png,.webp">
+                <input asp-for="Foto" class="selecionar-foto" type="file" id="foto" form="form-usuario" accept=".jpg,.jpeg,.png,.webp">
 
                 <label for="foto" class="campo-foto" id="campo-foto">
                         <img id="preview" class="preview-imagem" alt="Foto selecionada">
@@ -47,7 +46,7 @@
 
         </article>
 
-        <form class="form">
+        <form asp-controller="Usuario" asp-action="Cadastrar" method="post" enctype="multipart/form-data" class="form">
 
             <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
 
@@ -64,7 +63,7 @@
             <div class="dados">
 
                 <label asp-for="Email">E-mail</label>
-                <input type="email" id="nome" placeholder="Ex.: marcio.oliveira@email.com">
+                <input asp-for="Email" type="email" id="nome" placeholder="Ex.: marcio.oliveira@email.com">
                 <span asp-validation-for="Email" class="mensagem-erro"></span>
 
             </div>
@@ -73,7 +72,8 @@
             <div class="dados">
 
                 <label asp-for="Senha">Senha</label>
-                <input asp-for="Senha" type="password" placeholder="Infrome a senha">
+                <input asp-for="Senha" type="password" placeholder="***********">
+                <span asp-validation-for="Senha" class="mensagem-erro"></span>
 
             </div>
 
