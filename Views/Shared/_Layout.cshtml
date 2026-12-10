@@ -16,7 +16,7 @@
     @if (User.IsInRole("Administrador"))
     {
         <partial name="_CabecalhoADM" />
-         @RenderBody()
+        @RenderBody()
         <partial name="_RodapeADM" />
     }
 
@@ -24,14 +24,17 @@
     {
 
         <partial name="_Cabecalho" />
-         @RenderBody()
+        @RenderBody()
         <partial name="_Rodape" />
     }
-        else
-        {
-            @RenderBody();
-        }
+    else
+    {
+        <partial name="_Cabecalho" />
+        @RenderBody()
+        <partial name="_Rodape" />
+    }
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>
+
 </html>

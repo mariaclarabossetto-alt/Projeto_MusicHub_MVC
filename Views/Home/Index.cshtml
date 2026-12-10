@@ -15,7 +15,7 @@
             <section class="caroussel caroussel-musicas">
                 @foreach (MidiaViewModel album in ViewBag.AlbunsIndex)
                 {
-                    <article class="capas">
+                    <article class="capas" onclick="AlternarOculto(@album.Id, 'Album')">
                         <img src="~/imgs/capas/aceofspades.webp" alt="">
                         <h3>@album.Nome</h3>
                         <p>@album.Autor</p>
