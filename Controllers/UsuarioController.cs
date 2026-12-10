@@ -7,7 +7,7 @@ using Projeto_MusicHub.Data;
 using Projeto_MusicHub.Models;
 using Projeto_MusicHub.ViewModels;
 
-namespace Projeto_MusicHub.Controllers;
+namespace Projeto_MusicHub_MVC.Controllers;
 
 [Authorize(Roles = "Administrador")]
 
@@ -24,22 +24,31 @@ public class UsuarioController : Controller
         _passwordHasher = passwordHasher;
     }
 
+    private async Task CarregarUsuarios()
+    {
+        ViewBag.Usuarios = await _context.Usuario
+            .OrderBy(u => u.Nome)
+            .ToListAsync();
+    }
+
     [HttpGet]
     public async Task<IActionResult> Cadastrar()
     {
+        await CarregarUsuarios();
         return View(new CadastrarUsuarioViewModel());
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Cadastrar(CadastrarUsuarioViewModel model)
     {
         if (model.TipoUsuario != "Cliente" && model.TipoUsuario != "Administrador")
-            ModelState.AddModelError("TipoUsuario", "Tipo de usuário inválido.");
+            ModelState.AddModelError(nameof(model.TipoUsuario), "Tipo de usuário inválido.");
 
         bool emailExiste = await _context.Usuario.AnyAsync(U => U.Email == model.Email);
 
         if (emailExiste)
-            ModelState.AddModelError("Email", "Este e-mail já está cadastrado.");
+            ModelState.AddModelError(nameof(model.Email), "Este e-mail já está cadastrado.");
 
         if (model.Foto != null)
         {
@@ -48,8 +57,14 @@ public class UsuarioController : Controller
 
             if (!extensoesPermitidas.Contains(extensao))
             {
-                ModelState.AddModelError("Foto", "Formato de imagem inválido");
+                ModelState.AddModelError(nameof(model.Foto), "Formato de imagem inválido. Use JPG, JPEG, PNG ou WEBP.");
             }
+        }
+
+        if (!ModelState.IsValid)
+        {
+            await CarregarUsuarios();
+            return View(nameof(Cadastrar), model);
         }
 
 
@@ -57,6 +72,7 @@ public class UsuarioController : Controller
         {
             Nome = model.Nome,
             Email = model.Email,
+            Senha = model.Senha,
             Celular = model.Celular,
             DataCadastro = DateTime.Now,
             Excluido = false
