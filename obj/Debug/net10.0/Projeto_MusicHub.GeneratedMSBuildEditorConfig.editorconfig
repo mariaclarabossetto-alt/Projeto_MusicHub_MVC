@@ -47,12 +47,28 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/52860545875/Desktop/Projeto_MusicHub/Views/Shared/_Cabecalho.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9DYWJlY2FsaG8uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/52860545875/Desktop/Projeto_MusicHub/Views/Shared/_CabecalhoADM.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9DYWJlY2FsaG9BRE0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/52860545875/Desktop/Projeto_MusicHub/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/52860545875/Desktop/Projeto_MusicHub/Views/Shared/_PlayerLateral.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9QbGF5ZXJMYXRlcmFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/52860545875/Desktop/Projeto_MusicHub/Views/Shared/_Rodape.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Sb2RhcGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/52860545875/Desktop/Projeto_MusicHub/Views/Shared/_RodapeADM.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Sb2RhcGVBRE0uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/52860545875/Desktop/Projeto_MusicHub/Views/_ViewImports.cshtml]
