@@ -1,27 +1,31 @@
-const usuarios = document.querySelectorAll(".usuario");
+const formulario = document.getElementById("form-busca");
 const busca = document.getElementById("busca-site");
+const filtro = document.getElementById("tipo-midia");
+const resultados = document.getElementById("resultados-busca");
+let ultimaPesquisa = 0;
 
-// PESQUISA
+async function pesquisarMidias() {
+    const pesquisaAtual = ++ultimaPesquisa;
+    resultados.hidden = !busca.value.trim() && !filtro.value;
+    if (resultados.hidden) return;
 
-// Pesquisa os usuários de acordo com o texto digitado.
-function pesquisarUsuarios() {
-
-    // Obtém o texto digitado, convertendo para letras minúsculas
-    // e removendo os espaços do início e do final.
-    const textoBusca = busca.value.toLowerCase().trim();
-
-    // Filtra os usuários de acordo com o texto pesquisado.
-    usuariosFiltrados = Array.from(usuarios).filter(function (usuario) {
-
-        // Obtém o conteúdo do atributo data-busca.
-        const textoUsuario = usuario.dataset.busca.toLowerCase();
-
-        // Retorna true quando o usuário corresponde à pesquisa.
-        return textoUsuario.includes(textoBusca);
-
-    });
-
+    const parametros = new URLSearchParams(new FormData(formulario));
+    try {
+        const resposta = await fetch(formulario.action + "?" + parametros);
+        if (!resposta.ok) throw new Error();
+        const html = await resposta.text();
+        if (pesquisaAtual === ultimaPesquisa) resultados.innerHTML = html;
+    } catch {
+        if (pesquisaAtual === ultimaPesquisa)
+            resultados.textContent = "Não foi possível pesquisar.";
+    }
 }
 
-// Realiza a pesquisa enquanto o usuário digita.
-busca.addEventListener("input", pesquisarUsuarios);
+if (formulario) {
+    busca.addEventListener("input", pesquisarMidias);
+    filtro.addEventListener("change", pesquisarMidias);
+    formulario.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        pesquisarMidias();
+    });
+}

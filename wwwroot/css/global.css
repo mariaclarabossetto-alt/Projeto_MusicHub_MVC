@@ -519,3 +519,53 @@ body>main {
         font-size: var(--fonte-base);
     }
 }
+
+/* PESQUISA E FILTROS */
+.cabecalho__pesquisa, .filtros-pesquisa {
+    position: relative;
+}
+
+#resultados-busca, .opcoes-filtro {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding: 16px;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-barra);
+    border-radius: var(--raio-campo);
+    z-index: 1000;
+}
+
+#resultados-busca {
+    width: 100%;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+#resultados-busca p {
+    padding: 8px 0;
+}
+
+.opcoes-filtro {
+    width: 200px;
+    z-index: 1001;
+}
+
+.opcoes-filtro select {
+    width: 100%;
+    padding: 8px;
+    border-radius: var(--raio-campo);
+}
+
+.filtros-pesquisa summary::-webkit-details-marker {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .cabecalho__pesquisa { grid-column: 1; grid-row: 2; }
+    .cabecalho { grid-template-columns: minmax(0, 1fr) 48px; }
+    .filtros-pesquisa { grid-column: 2; grid-row: 2; }
+    .cabecalho__perfil { grid-column: 1 / -1; }
+    .cabecalho__pesquisa input { min-width: 0; padding-left: 4px; }
+}
