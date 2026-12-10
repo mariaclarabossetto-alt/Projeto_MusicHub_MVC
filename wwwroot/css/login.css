@@ -4,7 +4,15 @@ body {
     background-size: 100% 130%;
 }
 
-section {
+.cabecalho{
+    display: none;
+}
+
+.rodape{
+    display: none;
+}
+
+section{
     display: flex;
     align-items: center;
     flex-direction: column;
