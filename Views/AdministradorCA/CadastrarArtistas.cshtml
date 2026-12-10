@@ -1,0 +1,109 @@
+@using Projeto_MusicHub.ViewModel
+@model CadastrarArtistaViewModel
+
+@{
+    ViewData["Title"] = "Cadastrar Artista";
+    ViewData["BodyClass"] = "pagina-listagem";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/cadastrar-artistas.css">
+}
+
+<main>
+
+    <div class="titulo">
+
+        <a asp-controller="Home" asp-action="Index" aria-label="Voltar">
+
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m14 5-7 7 7 7" />
+            </svg>
+
+        </a>
+
+        <h1>Adicionar Artista(s)</h1>
+
+
+    </div>
+
+    
+
+    @if (TempData["Sucesso"] is string sucesso)
+    {
+        <p class="mensagem-sucesso" role="status">@sucesso</p>
+    }
+
+    <section>
+
+        <article class="receber-imagem">
+
+            <span class="add-imagem">
+
+                <input asp-for="Foto" class="selecionar-foto" type="file" id="foto" form="form-artista"
+                       accept=".jpg,.jpeg,.png,.webp">
+
+                <label for="foto">
+
+                    <img id="preview" class="preview-imagem" alt="Foto selecionada">
+
+                    <div id="conteudo-imagem">
+                        <img class="icone-imagem" src="~/imgs/Imagens/Icone_foto.svg" alt="">
+
+                        Adicionar Imagem
+
+                        <p class="clique">
+                            Clique para selecionar a foto do(s) artista(s)
+                        </p>
+                    </div>
+
+                </label>
+
+            </span>
+
+            <span asp-validation-for="Foto" class="mensagem-erro"></span>
+
+        </article>
+            
+        <form asp-controller="AdministradorCA" asp-action="Cadastrar" method="post" enctype="multipart/form-data"
+              id="form-artista" class="form">
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
+           
+                
+            <div class="dados">
+                    
+                <label asp-for="NomeAutor">Nome do(s) Artista(s):</label>
+                <input asp-for="NomeAutor" type="text" placeholder="Adicione o nome do(s) artista(s)">
+                <span asp-validation-for="NomeAutor" class="mensagem-erro"></span>
+                    
+            </div>
+                
+            <div class="dados descricao">
+                    
+                <label asp-for="Descricao">Descrição:</label>
+                <input asp-for="Descricao" type="text" placeholder="Adicione uma descrição sobre o(s) artista(s)">
+                <span asp-validation-for="Descricao" class="mensagem-erro"></span>
+                    
+            </div>
+                
+            <div class="dados">
+                    
+                <label asp-for="Genero">Gênero Musical:</label>
+                <input asp-for="Genero" type="text" placeholder="Ex: Rock, Jazz, Rap...">
+                <span asp-validation-for="Genero" class="mensagem-erro"></span>
+                    
+            </div>
+            
+            <button class="botao" type="submit">Salvar</button>
+            
+        </form>
+        
+    </section>
+
+</main>
+
+@section Scripts {
+    <script src="~/js/CadastrarArtistas.js" asp-append-version="true"></script>
+}
