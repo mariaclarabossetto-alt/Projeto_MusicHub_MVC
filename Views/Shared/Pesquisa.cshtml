@@ -1,0 +1,28 @@
+<form id="form-busca" class="cabecalho__pesquisa" role="search"
+      asp-controller="Pesquisa" asp-action="Resultados" method="get">
+    <label class="cabecalho__lupa" for="busca-site">
+        <img src="~/imgs/Imagens/Icone_lupa_busca.svg" alt="Pesquisar">
+    </label>
+    <input id="busca-site" name="busca" type="search" autocomplete="off"
+           maxlength="100" placeholder="Algo em específico hoje?">
+    <div id="resultados-busca" aria-live="polite" hidden></div>
+</form>
+
+<details class="filtros-pesquisa">
+    <summary class="cabecalho__filtros" aria-label="Filtros">
+        <img src="~/imgs/Imagens/Icone_filtro.svg" alt="Filtros">
+    </summary>
+    <div class="opcoes-filtro">
+        <label for="tipo-midia">Filtrar por:</label>
+        <select id="tipo-midia" name="tipo" form="form-busca">
+            <option value="">Todos</option>
+            <option value="Musica">Músicas</option>
+            <option value="Artista">Artistas</option>
+            <option value="Album">Álbuns</option>
+            <option value="Podcast">Podcasts</option>
+            <option value="Episodio">Episódios</option>
+            <option value="Autor">Autores</option>
+            <option value="Playlist">Playlists públicas</option>
+        </select>
+    </div>
+</details>
