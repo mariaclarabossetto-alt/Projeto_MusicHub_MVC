@@ -20,61 +20,65 @@ build_property.TargetFrameworkVersion = v10.0
 build_property.EntryPointFilePath = 
 build_property.RootNamespace = Projeto_MusicHub
 build_property.RootNamespace = Projeto_MusicHub
-build_property.ProjectDir = C:\Users\49966629807\Desktop\Projeto_MusicHub_MVC\
+build_property.ProjectDir = C:\Users\22575165830\Documents\Music Hub MVC\Projeto_MusicHub_MVC\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 10.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\Users\49966629807\Desktop\Projeto_MusicHub_MVC
+build_property.MSBuildProjectDirectory = C:\Users\22575165830\Documents\Music Hub MVC\Projeto_MusicHub_MVC
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/49966629807/Desktop/Projeto_MusicHub_MVC/Views/AdministradorCA/CadastrarArtistas.cshtml]
+[C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/AdministradorCA/CadastrarArtistas.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5pc3RyYWRvckNBXENhZGFzdHJhckFydGlzdGFzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/49966629807/Desktop/Projeto_MusicHub_MVC/Views/Episodio/AdicionarEpisodio.cshtml]
+[C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/Episodio/AdicionarEpisodio.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXBpc29kaW9cQWRpY2lvbmFyRXBpc29kaW8uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/49966629807/Desktop/Projeto_MusicHub_MVC/Views/Episodio/index.cshtml]
+[C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/Episodio/index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXBpc29kaW9caW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/49966629807/Desktop/Projeto_MusicHub_MVC/Views/Home/Index.cshtml]
+[C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/49966629807/Desktop/Projeto_MusicHub_MVC/Views/Login/Index.cshtml]
+[C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/Login/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9naW5cSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/49966629807/Desktop/Projeto_MusicHub_MVC/Views/Podcast/AdicionarPodcast.cshtml]
+[C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/Podcast/AdicionarPodcast.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUG9kY2FzdFxBZGljaW9uYXJQb2RjYXN0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/49966629807/Desktop/Projeto_MusicHub_MVC/Views/Podcast/index.cshtml]
+[C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/Podcast/index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUG9kY2FzdFxpbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/49966629807/Desktop/Projeto_MusicHub_MVC/Views/Shared/Error.cshtml]
+[C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/Shared/AcessoNegado.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEFjZXNzb05lZ2Fkby5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/49966629807/Desktop/Projeto_MusicHub_MVC/Views/Shared/_Layout.cshtml]
+[C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/49966629807/Desktop/Projeto_MusicHub_MVC/Views/Shared/_PlayerLateral.cshtml]
+[C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/Shared/_PlayerLateral.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9QbGF5ZXJMYXRlcmFsLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/49966629807/Desktop/Projeto_MusicHub_MVC/Views/_ViewImports.cshtml]
+[C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/49966629807/Desktop/Projeto_MusicHub_MVC/Views/_ViewStart.cshtml]
+[C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
