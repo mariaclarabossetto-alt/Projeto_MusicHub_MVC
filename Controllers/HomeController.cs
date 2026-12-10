@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Projeto_MusicHub.Data;
 using Projeto_MusicHub.Models;
 using Projeto_MusicHub.ViewModels;
@@ -84,45 +85,46 @@ public class HomeController : Controller
 
         return nome is string ? nome : "null";
     }
-    [HttpPost]
-    public void PlayerRetardar()
+
+    public JsonResult GetMediaInfo(int id, string tipo)
     {
-        Musicas? musicaAtual = _context.Musicas.FirstOrDefault(m => m.IdMusica == 1);
-        if(musicaAtual != null)
+        if (tipo != null)
         {
-            MidiaViewModel model = new()
+            if (tipo == "Album")
             {
-                Autor = _context.Artistas.FirstOrDefault(u => musicaAtual.IdArtista.Any(m => m.IdArtista == u.IdArtista))!.NomeAutor,
-                CaminhoImagem = musicaAtual.CaminhoAudio,
-                Id = musicaAtual.IdMusica,
-                Nome = musicaAtual.NomeMusica,
-                Tipo = "Album"
+                MidiaViewModel model = new()
+                {
+                    Tipo = tipo,
+                    Id = id,
+                    Nome = _context.Albuns.Where(a => a.IdAlbuns == id).FirstOrDefault().Nome,
+                    Autor = GetArtists(id),
+                    CaminhoImagem = _context.Albuns.Where(a => a.IdAlbuns == id).FirstOrDefault().CaminhoImagem,
+                };
+                return Json(new
+                {
+                    Tipo = model.Tipo,
+                    Id = model.Id,
+                    Nome = model.Nome,
+                    Autor = model.Autor,
+                    CaminhoImagem = model.CaminhoImagem
+                });
 
-            };
+            }
+            if (tipo == "Artista")
+            {
+
+            }
+            if (tipo == "Podcast")
+            {
+
+            }
         }
-        else
+
+        return Json(new
         {
-            musicaAtual = new();
-        }
-        ViewBag.MusicaAtualPlayer = musicaAtual;
-        ViewBag.LetraMusicaPlayerLateral = "opcao1";
-    }
-    [HttpPost]
-    public void PlayerPlayPause()
-    {
-        var musicaAtual = _context.Musicas.Where(m => m.IdMusica == 2);
-        ViewBag.MusicaAtualPlayer = musicaAtual;
-        ViewBag.LetraMusicaPlayerLateral = "opcao2";
-    }
 
-    [HttpPost]
-    public void PlayerAvancar()
-    {
-        var musicaAtual = _context.Musicas.Where(m => m.IdMusica == 3);
-        ViewBag.MusicaAtualPlayer = musicaAtual;
-        ViewBag.LetraMusicaPlayerLateral = "opcao3";
+        });
     }
-
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()

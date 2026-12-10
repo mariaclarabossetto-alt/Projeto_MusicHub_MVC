@@ -1,6 +1,10 @@
+// CONTROLE 
+
 botaoEsconder = document.getElementById("botao-minimizar");
 aside = document.getElementById("player");
 botaoMostrar = document.getElementById("botao-mostrar")
+
+
 
 botaoEsconder.addEventListener("click", function () {
     aside.classList.add("oculto");
@@ -12,19 +16,33 @@ botaoMostrar.addEventListener("click", function () {
     aside.classList.remove("oculto");
 })
 
-function retardar(){
-    console.log("Retardado");
-    fetch("/Home/PlayerRetardar").then(
-        
-    )
-}
+async function AlternarOculto(_id, _tipo) {
 
-function playpause(){
-    console.log("PlayPause");
-    fetch("/Home/PlayerPlayPause");
-}
+    console.log(_id);
+    console.log(_tipo);
 
-function avancar(){
-    console.log("Avançado");
-    fetch("/Home/PlayerAvancar");
+    botaoMostrar.classList.add("oculto");
+    aside.classList.remove("oculto");
+
+    if (_tipo == "Album") {
+
+        const request = await fetch("/home/GetMediaInfo", {
+            method: 'Post',
+            headers:
+            {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: new URLSearchParams(
+                {
+                    id: _id,
+                    tipo: _tipo
+                }
+            )
+        });
+
+        var data = request.json();
+        console.log(data);
+    }
+
+
 }

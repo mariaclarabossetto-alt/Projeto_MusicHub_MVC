@@ -2,13 +2,11 @@
 @{
     string? controllerAtual = ViewContext.RouteData.Values["controller"]?.ToString();
     string? actionAtual = ViewContext.RouteData.Values["action"]?.ToString();
-    string? letras = ViewBag.LetraMusicaPlayerLateral;
-    MidiaViewModel? MusicaAtual = ViewBag.MusicaAtualPlayer ?? new MidiaViewModel{};
 }
 
 
 
-<aside class="music-player-lateral" id="player">
+<aside class="music-player-lateral oculto" id="player">
     <div class="icones-player">
         <i class="fa-solid fa-angle-down clicavel" id="botao-minimizar"></i>
         <div>
@@ -17,12 +15,11 @@
         </div>
 
     </div>
-    <img src="@(MusicaAtual.CaminhoImagem)"
-         alt="" class="capa-album">
+    <img src="" alt="" class="capa-album">
     <div class="sub-cover">
         <div class="textos-player">
-            <h2 style="font-size: 20px;">@(MusicaAtual.Autor)</h2>
-            <h3 style="font-size: 10px;">@(MusicaAtual.Nome)</h3>
+            <h2 style="font-size: 20px;"></h2>
+            <h3 style="font-size: 10px;"></h3>
         </div>
         <div class="icones-player">
             <i class="fa fa-download"></i>
@@ -35,13 +32,13 @@
         <i class="fa-regular fa-circle-pause" onclick="playpause()"></i>
         <i class="fa-solid fa-forward" onclick="avancar()"></i>
     </div>
-@if(MusicaAtual.Tipo == "Album"){
+
     <div class="letras-player">
         <p>
-            @letras
+    
         </p>
     </div>
-}
+    
 </aside>
 
 <aside class="oculto" id="botao-mostrar">
