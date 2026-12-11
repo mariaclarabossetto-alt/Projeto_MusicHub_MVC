@@ -9,13 +9,13 @@ namespace Projeto_MusicHub_MVC.Controllers
     [Authorize(Roles = "Administrador")]
     public class UsuariosController : Controller
     {
-       private readonly AppDbContext _context;
-       public UsuariosController(AppDbContext context)
-       {
-           _context = context;
-       }
-       [HttpGet]
-       public async Task<IActionResult> Index(string? busca)
+        private readonly AppDbContext _context;
+        public UsuariosController(AppDbContext context)
+        {
+            _context = context;
+        }
+        [HttpGet]
+        public async Task<IActionResult> Index(string? busca)
         {
             var query = _context.Usuario.AsNoTracking().Where(u => u.Excluido != true);
             if (!string.IsNullOrWhiteSpace(busca))
@@ -30,13 +30,27 @@ namespace Projeto_MusicHub_MVC.Controllers
                     Nome = u.Nome,
                     Email = u.Email,
                     Celular = u.Celular,
-                    CaminhoFoto =u.CaminhoFoto,
+                    CaminhoFoto = u.CaminhoFoto,
                     DataCadastro = u.DataCadastro,
                     Perfil = u.Administrador != null ? "Administrador" :
                         u.Cliente != null ? "Cliente" : "Usuário"
                 })
                 .ToListAsync();
+            ViewBag.Busca = busca;
             return View(usuarios);
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Excluir(int id)
+        {
+            var usuario = await _context.Usuario.FindAsync(id);
+            if (usuario != null)
+            {
+                usuario.Excluido = true;
+                await _context.SaveChangesAsync();
+            }
+
+            return RedirectToAction(nameof(Index));
         }
     }
 }

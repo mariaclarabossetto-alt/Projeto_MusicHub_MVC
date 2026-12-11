@@ -55,6 +55,14 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTXVzaWNhc1xDcmlhci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/Musicas/Editar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTXVzaWNhc1xFZGl0YXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/Musicas/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTXVzaWNhc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/Podcast/AdicionarPodcast.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUG9kY2FzdFxBZGljaW9uYXJQb2RjYXN0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
@@ -77,6 +85,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/Shared/_PlayerLateral.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9QbGF5ZXJMYXRlcmFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/Usuarios/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXN1YXJpb3NcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/22575165830/Documents/Music Hub MVC/Projeto_MusicHub_MVC/Views/_ViewImports.cshtml]

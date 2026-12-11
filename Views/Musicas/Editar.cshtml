@@ -1,0 +1,144 @@
+@model Projeto_MusicHub.ViewModels.EditarMusicaViewModel
+
+@{
+    ViewData["Title"] = "Editar Música";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/adicionar-musica.css" asp-append-version="true" />
+}
+
+<main class="musica">
+    <div class="musica__cabecalho">
+        <a class="musica__voltar" asp-controller="Home" asp-action="Index" aria-label="Voltar para a lista de músicas">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m14 5-7 7 7 7" />
+            </svg>
+        </a>
+        <h1 class="musica__titulo">Editar Música</h1>
+    </div>
+
+    <form class="musica__formulario" asp-controller="Musicas" asp-action="Editar" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="IdMusica" />
+        <input type="hidden" asp-for="CaminhoAudioAtual" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="musica__campos">
+            <div class="musica__campo">
+                <label asp-for="NomeMusica">Título da Música</label>
+                <input asp-for="NomeMusica" type="text" placeholder="Ex.: Aquarela" required />
+                <span asp-validation-for="NomeMusica"></span>
+            </div>
+
+            <div class="musica__campo">
+                <label asp-for="Versao">Versão</label>
+                <input asp-for="Versao" type="text" placeholder="Ex.: Ao Vivo ou Remix" />
+            </div>
+
+            <div class="musica__campo">
+                <label asp-for="IdArtistaPrincipal">Artista Principal</label>
+                <select asp-for="IdArtistaPrincipal" asp-items="Model.Artistas" required>
+                    <option value="" disabled>Selecione o perfil do artista primário</option>
+                </select>
+                <span asp-validation-for="IdArtistaPrincipal"></span>
+            </div>
+
+            <div class="musica__campo">
+                <label asp-for="ArtistasParticipantes">Artistas Participantes</label>
+                <input asp-for="ArtistasParticipantes" type="text" placeholder="Ex.: João Bosco, Ana Castela" />
+            </div>
+
+            <div class="musica__campo">
+                <label asp-for="IdAlbum">Álbum / EP</label>
+                <select asp-for="IdAlbum" asp-items="Model.Albuns">
+                    <option value="">Single (Sem álbum)</option>
+                </select>
+            </div>
+
+            <div class="musica__campo">
+                <label asp-for="Genero">Gênero</label>
+                <input asp-for="Genero" type="text" placeholder="Ex.: MPB" />
+            </div>
+
+            <div class="musica__campo">
+                <label asp-for="Compositor">Compositor(es) / Letrista(s)</label>
+                <input asp-for="Compositor" type="text" placeholder="Ex.: Toquinho" />
+            </div>
+
+            <div class="musica__campo">
+                <label asp-for="Produtora">Produtor(es)</label>
+                <input asp-for="Produtora" type="text" placeholder="Ex.: Toquinho" />
+            </div>
+
+            <div class="musica__campo">
+                <label asp-for="Gravadora">Selo / Gravadora</label>
+                <input asp-for="Gravadora" type="text" placeholder="Ex.: MGM MUSIC" aria-describedby="gravadora-ajuda" />
+                <small class="musica__ajuda" id="gravadora-ajuda">Não obrigatório</small>
+            </div>
+
+            <div class="musica__campo">
+                <label asp-for="DataLancamento">Data e Hora de Lançamento</label>
+                <input asp-for="DataLancamento" type="datetime-local" />
+            </div>
+
+            <div class="musica__campo">
+                <label asp-for="Visibilidade">Visibilidade</label>
+                <select asp-for="Visibilidade">
+                    <option value="">Selecione o status da faixa</option>
+                    <option value="Publica">Pública</option>
+                    <option value="Privada">Privada</option>
+                </select>
+            </div>
+
+            <div class="musica__campo musica__campo--explicito">
+                <label asp-for="ConteudoExplicito" class="musica__alternador">
+                    <span>Conteúdo Explícito</span>
+                    <input asp-for="ConteudoExplicito" type="checkbox" class="musica__checkbox" />
+                    <span class="musica__interruptor" aria-hidden="true"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="musica__arquivo">
+            <label asp-for="ArquivoAudio" class="musica__arquivo-titulo">Arquivo de Áudio:</label>
+
+            @if (!string.IsNullOrWhiteSpace(Model.CaminhoAudioAtual))
+            {
+                <div style="margin-bottom: 10px;">
+                    <small style="display: block; margin-bottom: 6px;">Áudio atual: @Model.CaminhoAudioAtual</small>
+                    <audio controls src="@Model.CaminhoAudioAtual" style="width: 100%; max-width: 480px;"></audio>
+                </div>
+            }
+
+            <div class="musica__upload">
+                <input asp-for="ArquivoAudio" type="file" class="musica__upload-input"
+                       accept="audio/*" aria-describedby="audio-ajuda" />
+                <label asp-for="ArquivoAudio" class="musica__upload-area">
+                    <svg class="musica__upload-icone" xmlns="http://www.w3.org/2000/svg" width="40" height="40"
+                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="2" width="6" height="12" rx="3" />
+                        <path d="M5 10v2a7 7 0 0 0 14 0v-2" />
+                        <path d="M12 19v3" />
+                        <path d="M8 22h8" />
+                    </svg>
+                    <span class="musica__upload-textos">
+                        <strong>Substituir áudio (opcional)</strong>
+                        <span id="audio-ajuda">Deixe em branco para manter o arquivo atual</span>
+                    </span>
+                </label>
+            </div>
+            <span asp-validation-for="ArquivoAudio"></span>
+        </div>
+
+        <div class="musica__acoes">
+            <a class="musica__botao musica__botao--descartar" asp-controller="Musicas" asp-action="Index" style="text-decoration: none;">
+                Cancelar
+            </a>
+            <button class="musica__botao musica__botao--salvar" type="submit">Salvar</button>
+        </div>
+    </form>
+</main>
