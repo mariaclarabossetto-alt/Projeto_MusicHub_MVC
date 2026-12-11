@@ -23,7 +23,7 @@ public partial class Musicas
 
     public bool? ConteudoExplicito { get; set; }
 
-    public bool? Excluido { get; set; }
+    public bool Excluido { get; set; }
 
     public int IdFeat { get; set; }
 

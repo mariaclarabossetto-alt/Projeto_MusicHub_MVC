@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Home Page";
+    var capaPadrao = Url.Content("~/imgs/capas/aceofspades.webp");
 }
 
 @section Styles {
@@ -15,33 +16,38 @@
             <section class="caroussel caroussel-musicas">
                 @foreach (MidiaViewModel album in ViewBag.AlbunsIndex)
                 {
-                    <article class="capas" onclick="AlternarOculto(@album.Id, 'Album')">
-                        <img src="~/imgs/capas/aceofspades.webp" alt="">
+                    var capaAlbum = string.IsNullOrEmpty(album.CaminhoImagem) ? capaPadrao : album.CaminhoImagem;
+                    <article class="capas clicavel" onclick="AlternarOculto(@album.Id, 'Album')">
+                        <img src="@capaAlbum" alt="@album.Nome">
                         <h3>@album.Nome</h3>
                         <p>@album.Autor</p>
                     </article>
                 }
             </section>
         </section>
+
         <section class="secundario-artistas">
             <h2>Artistas populares</h2>
             <section class="caroussel caroussel-artistas">
                 @foreach (MidiaViewModel artista in ViewBag.ArtistasIndex)
                 {
+                    var capaArtista = string.IsNullOrEmpty(artista.CaminhoImagem) ? capaPadrao : artista.CaminhoImagem;
                     <article class="capas">
-                        <img src="@artista.CaminhoImagem" alt="">
+                        <img src="@capaArtista" alt="@artista.Nome">
                         <h3>@artista.Nome</h3>
                     </article>
                 }
             </section>
         </section>
+
         <section class="secundario-podcasts">
             <h2>Novos episodios</h2>
             <section class="caroussel caroussel-podcasts">
                 @foreach (MidiaViewModel podcast in ViewBag.PodcastsIndex)
                 {
-                    <article class="capas">
-                        <img src="@podcast.CaminhoImagem" alt="">
+                    var capaPodcast = string.IsNullOrEmpty(podcast.CaminhoImagem) ? capaPadrao : podcast.CaminhoImagem;
+                    <article class="capas clicavel" onclick="AlternarOculto(@podcast.Id, 'Podcast')">
+                        <img src="@capaPodcast" alt="@podcast.Nome">
                         <h3>@podcast.Nome</h3>
                     </article>
                 }
@@ -49,8 +55,9 @@
         </section>
     </section>
 
-<partial name="_PlayerLateral"/>
+    <partial name="_PlayerLateral" />
 </main>
-@section Scripts{
+
+@section Scripts {
     <script src="~/js/home-aside.js"></script>
 }
