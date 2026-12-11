@@ -1,10 +1,17 @@
 @model Projeto_MusicHub_MVC.ViewModels.AdicionarMusicaViewModel
 @{
     ViewData["Title"] = "Adicionar Música";
+
+    var opcoesVisibilidade = new[]
+    {
+        new { Valor = "Publica", Nome = "Pública", Descricao = "Disponível para todos os ouvintes na plataforma" },
+        new { Valor = "Privada", Nome = "Privada", Descricao = "Visível apenas para administradores e equipe" }
+    };
 }
 
 @section Styles {
     <link rel="stylesheet" href="~/css/adicionar-musica.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/global.css" asp-append-version="true" />
 }
 
 <main class="musica">
@@ -35,11 +42,22 @@
                 <span asp-validation-for="Versao"></span>
             </div>
 
+            <!-- SELETOR MODAL 1: ARTISTA PRINCIPAL -->
             <div class="musica__campo">
                 <label asp-for="IdArtistaPrincipal">Artista Principal</label>
-                <select asp-for="IdArtistaPrincipal" asp-items="Model.Artistas" required>
-                    <option value="" disabled selected>Selecione o perfil do artista primário</option>
-                </select>
+                <input type="text" asp-for="IdArtistaPrincipal" id="id-artista-selecionado"
+                       value="@(Model?.IdArtistaPrincipal > 0 ? Model.IdArtistaPrincipal.ToString() : "")"
+                       class="input-validacao-oculta" tabindex="-1" required />
+
+                <button type="button" class="seletor-podcast-gatilho" id="btn-abrir-modal-artista">
+                    <span id="texto-artista-selecionado" class="seletor-podcast-gatilho__texto--placeholder">
+                        Selecione o perfil do artista primário
+                    </span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </button>
                 <span asp-validation-for="IdArtistaPrincipal"></span>
             </div>
 
@@ -48,11 +66,22 @@
                 <input asp-for="ArtistasParticipantes" type="text" placeholder="Ex.: João Bosco, Ana Castela" />
             </div>
 
+            <!-- SELETOR MODAL 2: ÁLBUM / EP -->
             <div class="musica__campo">
                 <label asp-for="IdAlbum">Álbum / EP</label>
-                <select asp-for="IdAlbum" asp-items="Model.Albuns">
-                    <option value="">Single (Sem álbum)</option>
-                </select>
+                <input type="text" asp-for="IdAlbum" id="id-album-selecionado"
+                       value="@(Model?.IdAlbum > 0 ? Model.IdAlbum.ToString() : "")"
+                       class="input-validacao-oculta" tabindex="-1" />
+
+                <button type="button" class="seletor-podcast-gatilho" id="btn-abrir-modal-album">
+                    <span id="texto-album-selecionado">
+                        Single (Sem álbum)
+                    </span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </button>
             </div>
 
             <div class="musica__campo">
@@ -81,13 +110,22 @@
                 <input asp-for="DataLancamento" type="datetime-local" />
             </div>
 
+            <!-- SELETOR MODAL 3: VISIBILIDADE -->
             <div class="musica__campo">
                 <label asp-for="Visibilidade">Visibilidade</label>
-                <select asp-for="Visibilidade">
-                    <option value="" disabled selected>Selecione o status da faixa</option>
-                    <option value="Publica">Pública</option>
-                    <option value="Privada">Privada</option>
-                </select>
+                <input type="text" asp-for="Visibilidade" id="visibilidade-selecionada"
+                       class="input-validacao-oculta" tabindex="-1" required />
+
+                <button type="button" class="seletor-podcast-gatilho" id="btn-abrir-modal-visibilidade">
+                    <span id="texto-visibilidade-selecionada" class="seletor-podcast-gatilho__texto--placeholder">
+                        Selecione o status da faixa
+                    </span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
+                </button>
+                <span asp-validation-for="Visibilidade"></span>
             </div>
 
             <div class="musica__campo musica__campo--explicito">
@@ -99,15 +137,18 @@
             </div>
         </div>
 
+        <!-- ARQUIVO DE ÁUDIO COM PREVIEW -->
         <div class="musica__arquivo">
             <label asp-for="ArquivoAudio" class="musica__arquivo-titulo">Arquivo de Áudio:</label>
-            <div class="musica__upload">
-                <input asp-for="ArquivoAudio" type="file" class="musica__upload-input"
-                       accept="audio/*" aria-describedby="audio-ajuda" required />
-                <label asp-for="ArquivoAudio" class="musica__upload-area">
+            <div class="musica__upload" id="seletor-audio-musica">
+                <input asp-for="ArquivoAudio" id="ArquivoAudio" type="file" class="musica__upload-input"
+                    accept="audio/*" aria-describedby="audio-ajuda" required />
+
+                <!-- Estado inicial (antes de selecionar) -->
+                <label for="ArquivoAudio" class="musica__upload-area" id="area-audio-musica">
                     <svg class="musica__upload-icone" xmlns="http://www.w3.org/2000/svg" width="40" height="40"
-                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="9" y="2" width="6" height="12" rx="3" />
                         <path d="M5 10v2a7 7 0 0 0 14 0v-2" />
                         <path d="M12 19v3" />
@@ -118,6 +159,61 @@
                         <span id="audio-ajuda">Clique para adicionar o áudio da sua música</span>
                     </span>
                 </label>
+
+                <!-- Player customizado (após selecionar) -->
+                <div id="preview-audio-musica" class="audio-custom">
+                    <div class="audio-custom__badge" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 18V5l12-2v13" />
+                            <circle cx="6" cy="18" r="3" />
+                            <circle cx="18" cy="16" r="3" />
+                        </svg>
+                    </div>
+
+                    <div class="audio-custom__conteudo">
+                        <div class="audio-custom__topo">
+                            <span id="nome-audio-musica" class="audio-custom__nome"></span>
+                            <label for="ArquivoAudio" class="audio-custom__trocar">Trocar áudio</label>
+                        </div>
+
+                        <div class="audio-custom__controles">
+                            <button type="button" id="btn-play-audio" class="audio-custom__play" aria-label="Reproduzir ou pausar">
+                                <svg id="icone-play-audio" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="6 4 20 12 6 20 6 4" />
+                                </svg>
+                                <svg id="icone-pause-audio" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                                    <rect x="6" y="4" width="4" height="16" rx="1" />
+                                    <rect x="14" y="4" width="4" height="16" rx="1" />
+                                </svg>
+                            </button>
+
+                            <span id="tempo-atual-audio" class="audio-custom__tempo">0:00</span>
+
+                            <input type="range" id="barra-progresso-audio" class="audio-custom__progresso"
+                                min="0" max="100" value="0" step="0.1" aria-label="Progresso do áudio" />
+
+                            <span id="tempo-total-audio" class="audio-custom__tempo">0:00</span>
+
+                            <button type="button" id="btn-mute-audio" class="audio-custom__mute" aria-label="Silenciar ou ativar som">
+                                <svg id="icone-som-ativo" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                                </svg>
+                                <svg id="icone-som-mudo" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                    <line x1="23" y1="9" x2="17" y2="15" />
+                                    <line x1="17" y1="9" x2="23" y2="15" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <audio id="player-audio-musica" preload="metadata"></audio>
+                </div>
             </div>
             <span asp-validation-for="ArquivoAudio"></span>
         </div>
@@ -127,4 +223,511 @@
             <button class="musica__botao musica__botao--salvar" type="submit">Salvar</button>
         </div>
     </form>
+
+    <!-- MODAL 1: ARTISTA PRINCIPAL -->
+    <div class="modal-podcast-overlay" id="modal-artista-overlay" aria-hidden="true">
+        <div class="modal-podcast" role="dialog" aria-modal="true" aria-label="Selecionar artista principal">
+            <div class="modal-podcast__cabecalho">
+                <button type="button" class="modal-podcast__voltar" id="btn-fechar-modal-artista" aria-label="Voltar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <div class="modal-podcast__busca">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="search" id="busca-modal-artista" placeholder="Selecionar artista..." autocomplete="off" />
+                </div>
+
+                <button type="button" class="modal-podcast__filtro" aria-label="Filtros">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" y1="6" x2="20" y2="6" />
+                        <circle cx="9" cy="6" r="2" fill="#a864c4" />
+                        <line x1="4" y1="12" x2="20" y2="12" />
+                        <circle cx="15" cy="12" r="2" fill="#a864c4" />
+                        <line x1="4" y1="18" x2="20" y2="18" />
+                        <circle cx="11" cy="18" r="2" fill="#a864c4" />
+                    </svg>
+                </button>
+
+                <span class="modal-podcast__perfil">ADMINISTRADOR</span>
+            </div>
+
+            <div class="modal-podcast__lista" id="lista-cards-artistas">
+                @if (ViewBag.ListaArtistas != null)
+                {
+                    foreach (var art in ViewBag.ListaArtistas)
+                    {
+                        var subtituloArtista = !string.IsNullOrWhiteSpace(art.Genero)
+                            ? art.Genero
+                            : (!string.IsNullOrWhiteSpace(art.Descricao) ? art.Descricao : "Artista");
+
+                        <button type="button"
+                                class="podcast-item-card @(Model?.IdArtistaPrincipal == art.IdArtista ? "podcast-item-card--selecionado" : "")"
+                                data-id="@art.IdArtista"
+                                data-nome="@art.NomeAutor">
+                            <span class="podcast-item-card__icone" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
+                            </span>
+                            <div class="podcast-item-card__info">
+                                <span class="podcast-item-card__titulo">@art.NomeAutor</span>
+                                <span class="podcast-item-card__subtitulo">@subtituloArtista</span>
+                            </div>
+                            <span class="podcast-item-card__acao" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
+                            </span>
+                        </button>
+                    }
+                }
+                <p class="modal-podcast__vazio" id="msg-nenhum-artista" style="display: none;">
+                    Nenhum artista encontrado.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: ÁLBUM / EP -->
+    <div class="modal-podcast-overlay" id="modal-album-overlay" aria-hidden="true">
+        <div class="modal-podcast" role="dialog" aria-modal="true" aria-label="Selecionar álbum ou EP">
+            <div class="modal-podcast__cabecalho">
+                <button type="button" class="modal-podcast__voltar" id="btn-fechar-modal-album" aria-label="Voltar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <div class="modal-podcast__busca">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="search" id="busca-modal-album" placeholder="Selecionar álbum ou EP..." autocomplete="off" />
+                </div>
+
+                <button type="button" class="modal-podcast__filtro" aria-label="Filtros">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" y1="6" x2="20" y2="6" />
+                        <circle cx="9" cy="6" r="2" fill="#a864c4" />
+                        <line x1="4" y1="12" x2="20" y2="12" />
+                        <circle cx="15" cy="12" r="2" fill="#a864c4" />
+                        <line x1="4" y1="18" x2="20" y2="18" />
+                        <circle cx="11" cy="18" r="2" fill="#a864c4" />
+                    </svg>
+                </button>
+
+                <span class="modal-podcast__perfil">ADMINISTRADOR</span>
+            </div>
+
+            <div class="modal-podcast__lista" id="lista-cards-albuns">
+                <!-- Opção padrão Single -->
+                <button type="button"
+                        class="podcast-item-card @(Model?.IdAlbum == null ? "podcast-item-card--selecionado" : "")"
+                        data-id=""
+                        data-nome="Single (Sem álbum)">
+                    <span class="podcast-item-card__icone" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 18V5l12-2v13" />
+                            <circle cx="6" cy="18" r="3" />
+                            <circle cx="18" cy="16" r="3" />
+                        </svg>
+                    </span>
+                    <div class="podcast-item-card__info">
+                        <span class="podcast-item-card__titulo">Single (Sem álbum)</span>
+                        <span class="podcast-item-card__subtitulo">Lançamento avulso sem vínculo com álbum</span>
+                    </div>
+                    <span class="podcast-item-card__acao" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                    </span>
+                </button>
+
+                @if (ViewBag.ListaAlbuns != null)
+                {
+                    foreach (var alb in ViewBag.ListaAlbuns)
+                    {
+                        <button type="button"
+                                class="podcast-item-card @(Model?.IdAlbum == alb.IdAlbuns ? "podcast-item-card--selecionado" : "")"
+                                data-id="@alb.IdAlbuns"
+                                data-nome="@alb.Nome">
+                            <span class="podcast-item-card__icone" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <circle cx="12" cy="12" r="2" />
+                                </svg>
+                            </span>
+                            <div class="podcast-item-card__info">
+                                <span class="podcast-item-card__titulo">@alb.Nome</span>
+                                <span class="podcast-item-card__subtitulo">Álbum / EP</span>
+                            </div>
+                            <span class="podcast-item-card__acao" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
+                            </span>
+                        </button>
+                    }
+                }
+                <p class="modal-podcast__vazio" id="msg-nenhum-album" style="display: none;">
+                    Nenhum álbum encontrado.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: VISIBILIDADE -->
+    <div class="modal-podcast-overlay" id="modal-visibilidade-overlay" aria-hidden="true">
+        <div class="modal-podcast" role="dialog" aria-modal="true" aria-label="Selecionar visibilidade">
+            <div class="modal-podcast__cabecalho">
+                <button type="button" class="modal-podcast__voltar" id="btn-fechar-modal-visibilidade" aria-label="Voltar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <div class="modal-podcast__busca">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="search" id="busca-modal-visibilidade" placeholder="Selecionar visibilidade..." autocomplete="off" />
+                </div>
+
+                <button type="button" class="modal-podcast__filtro" aria-label="Filtros">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" y1="6" x2="20" y2="6" />
+                        <circle cx="9" cy="6" r="2" fill="#a864c4" />
+                        <line x1="4" y1="12" x2="20" y2="12" />
+                        <circle cx="15" cy="12" r="2" fill="#a864c4" />
+                        <line x1="4" y1="18" x2="20" y2="18" />
+                        <circle cx="11" cy="18" r="2" fill="#a864c4" />
+                    </svg>
+                </button>
+
+                <span class="modal-podcast__perfil">ADMINISTRADOR</span>
+            </div>
+
+            <div class="modal-podcast__lista" id="lista-cards-visibilidade">
+                @foreach (var vis in opcoesVisibilidade)
+                {
+                    <button type="button"
+                            class="podcast-item-card @(Model?.Visibilidade == vis.Valor ? "podcast-item-card--selecionado" : "")"
+                            data-id="@vis.Valor"
+                            data-nome="@vis.Nome">
+                        <span class="podcast-item-card__icone" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                        </span>
+                        <div class="podcast-item-card__info">
+                            <span class="podcast-item-card__titulo">@vis.Nome</span>
+                            <span class="podcast-item-card__subtitulo">@vis.Descricao</span>
+                        </div>
+                        <span class="podcast-item-card__acao" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19" />
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                            </svg>
+                        </span>
+                    </button>
+                }
+                <p class="modal-podcast__vazio" id="msg-nenhuma-visibilidade" style="display: none;">
+                    Nenhuma opção encontrada.
+                </p>
+            </div>
+        </div>
+    </div>
 </main>
+
+@section Scripts {
+    <script>
+        // ==========================================
+        // 1. PLAYER CUSTOMIZADO DE ÁUDIO
+        // ==========================================
+        const inputAudioMusica = document.getElementById('ArquivoAudio');
+        const seletorAudioMusica = document.getElementById('seletor-audio-musica');
+        const areaAudioMusica = document.getElementById('area-audio-musica');
+        const previewAudioMusica = document.getElementById('preview-audio-musica');
+        const nomeAudioMusica = document.getElementById('nome-audio-musica');
+        const playerAudioMusica = document.getElementById('player-audio-musica');
+
+        const btnPlayAudio = document.getElementById('btn-play-audio');
+        const iconePlayAudio = document.getElementById('icone-play-audio');
+        const iconePauseAudio = document.getElementById('icone-pause-audio');
+        const tempoAtualAudio = document.getElementById('tempo-atual-audio');
+        const tempoTotalAudio = document.getElementById('tempo-total-audio');
+        const barraProgressoAudio = document.getElementById('barra-progresso-audio');
+        const btnMuteAudio = document.getElementById('btn-mute-audio');
+        const iconeSomAtivo = document.getElementById('icone-som-ativo');
+        const iconeSomMudo = document.getElementById('icone-som-mudo');
+
+        function formatarTempo(segundos) {
+            if (!isFinite(segundos) || isNaN(segundos) || segundos < 0) return '0:00';
+            const min = Math.floor(segundos / 60);
+            const seg = Math.floor(segundos % 60);
+            return `${min}:${seg.toString().padStart(2, '0')}`;
+        }
+
+        function atualizarBotaoPlay(tocando) {
+            iconePlayAudio.style.display = tocando ? 'none' : 'block';
+            iconePauseAudio.style.display = tocando ? 'block' : 'none';
+        }
+
+        function atualizarBarraProgresso(percentual) {
+            barraProgressoAudio.value = percentual;
+            barraProgressoAudio.style.setProperty('--progresso', `${percentual}%`);
+        }
+
+        inputAudioMusica?.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            areaAudioMusica.style.setProperty('display', 'none', 'important');
+            seletorAudioMusica.classList.add('upload-audio--preenchido');
+            inputAudioMusica.style.pointerEvents = 'none';
+
+            nomeAudioMusica.textContent = file.name;
+            playerAudioMusica.src = URL.createObjectURL(file);
+            atualizarBotaoPlay(false);
+            atualizarBarraProgresso(0);
+            tempoAtualAudio.textContent = '0:00';
+            tempoTotalAudio.textContent = '0:00';
+
+            previewAudioMusica.classList.add('audio-custom--ativo');
+        });
+
+        playerAudioMusica?.addEventListener('loadedmetadata', () => {
+            tempoTotalAudio.textContent = formatarTempo(playerAudioMusica.duration);
+        });
+
+        playerAudioMusica?.addEventListener('durationchange', () => {
+            tempoTotalAudio.textContent = formatarTempo(playerAudioMusica.duration);
+        });
+
+        playerAudioMusica?.addEventListener('timeupdate', () => {
+            tempoAtualAudio.textContent = formatarTempo(playerAudioMusica.currentTime);
+            if (isFinite(playerAudioMusica.duration) && playerAudioMusica.duration > 0) {
+                const pct = (playerAudioMusica.currentTime / playerAudioMusica.duration) * 100;
+                atualizarBarraProgresso(pct);
+            }
+        });
+
+        playerAudioMusica?.addEventListener('ended', () => {
+            atualizarBotaoPlay(false);
+            atualizarBarraProgresso(0);
+        });
+
+        btnPlayAudio?.addEventListener('click', () => {
+            if (playerAudioMusica.paused) {
+                playerAudioMusica.play();
+                atualizarBotaoPlay(true);
+            } else {
+                playerAudioMusica.pause();
+                atualizarBotaoPlay(false);
+            }
+        });
+
+        barraProgressoAudio?.addEventListener('input', (e) => {
+            const pct = parseFloat(e.target.value);
+            atualizarBarraProgresso(pct);
+            if (isFinite(playerAudioMusica.duration) && playerAudioMusica.duration > 0) {
+                playerAudioMusica.currentTime = (pct / 100) * playerAudioMusica.duration;
+            }
+        });
+
+        btnMuteAudio?.addEventListener('click', () => {
+            playerAudioMusica.muted = !playerAudioMusica.muted;
+            iconeSomAtivo.style.display = playerAudioMusica.muted ? 'none' : 'block';
+            iconeSomMudo.style.display = playerAudioMusica.muted ? 'block' : 'none';
+        });
+
+        // ==========================================
+        // 2. MODAIS DE SELEÇÃO (ARTISTA, ÁLBUM, VISIBILIDADE)
+        // ==========================================
+        function configurarModalSelecao(config) {
+            const overlay = document.getElementById(config.overlayId);
+            const btnAbrir = document.getElementById(config.btnAbrirId);
+            const btnFechar = document.getElementById(config.btnFecharId);
+            const inputBusca = document.getElementById(config.inputBuscaId);
+            const inputValor = document.getElementById(config.inputValorId);
+            const textoExibido = document.getElementById(config.textoId);
+            const cards = document.querySelectorAll(`#${config.listaId} .podcast-item-card`);
+            const msgVazio = document.getElementById(config.msgVazioId);
+
+            // Preenche o texto caso já exista um card pré-selecionado
+            const cardInicial = document.querySelector(`#${config.listaId} .podcast-item-card--selecionado`);
+            if (cardInicial) {
+                textoExibido.textContent = cardInicial.dataset.nome;
+                if (!config.manterEstiloAtivoNoReset || cardInicial.dataset.id !== '') {
+                    textoExibido.classList.remove('seletor-podcast-gatilho__texto--placeholder');
+                }
+            }
+
+            function abrirModal() {
+                overlay.classList.add('modal-podcast-overlay--aberto');
+                inputBusca.value = '';
+                filtrar('');
+                inputBusca.focus();
+            }
+
+            function fecharModal() {
+                overlay.classList.remove('modal-podcast-overlay--aberto');
+            }
+
+            function filtrar(termo) {
+                const busca = termo.toLowerCase().trim();
+                let visiveis = 0;
+
+                cards.forEach(card => {
+                    const nome = card.dataset.nome.toLowerCase();
+                    const corresponde = nome.includes(busca);
+                    card.style.display = corresponde ? 'flex' : 'none';
+                    if (corresponde) visiveis++;
+                });
+
+                if (msgVazio) {
+                    msgVazio.style.display = visiveis === 0 ? 'block' : 'none';
+                }
+            }
+
+            btnAbrir?.addEventListener('click', abrirModal);
+            btnFechar?.addEventListener('click', fecharModal);
+            overlay?.addEventListener('click', (e) => {
+                if (e.target === overlay) fecharModal();
+            });
+            inputBusca?.addEventListener('input', (e) => filtrar(e.target.value));
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    cards.forEach(c => c.classList.remove('podcast-item-card--selecionado'));
+                    card.classList.add('podcast-item-card--selecionado');
+
+                    inputValor.value = card.dataset.id;
+                    textoExibido.textContent = card.dataset.nome;
+                    textoExibido.classList.remove('seletor-podcast-gatilho__texto--placeholder');
+
+                    fecharModal();
+                });
+            });
+
+            return {
+                fecharSeAberto: () => {
+                    if (overlay?.classList.contains('modal-podcast-overlay--aberto')) {
+                        fecharModal();
+                    }
+                },
+                resetar: () => {
+                    inputValor.value = '';
+                    textoExibido.textContent = config.placeholderPadrao;
+                    cards.forEach(c => c.classList.remove('podcast-item-card--selecionado'));
+
+                    if (config.manterEstiloAtivoNoReset) {
+                        const cardPadrao = document.querySelector(`#${config.listaId} .podcast-item-card[data-id=""]`);
+                        cardPadrao?.classList.add('podcast-item-card--selecionado');
+                    } else {
+                        textoExibido.classList.add('seletor-podcast-gatilho__texto--placeholder');
+                    }
+                }
+            };
+        }
+
+        const modalArtista = configurarModalSelecao({
+            overlayId: 'modal-artista-overlay',
+            btnAbrirId: 'btn-abrir-modal-artista',
+            btnFecharId: 'btn-fechar-modal-artista',
+            inputBuscaId: 'busca-modal-artista',
+            inputValorId: 'id-artista-selecionado',
+            textoId: 'texto-artista-selecionado',
+            listaId: 'lista-cards-artistas',
+            msgVazioId: 'msg-nenhum-artista',
+            placeholderPadrao: 'Selecione o perfil do artista primário'
+        });
+
+        const modalAlbum = configurarModalSelecao({
+            overlayId: 'modal-album-overlay',
+            btnAbrirId: 'btn-abrir-modal-album',
+            btnFecharId: 'btn-fechar-modal-album',
+            inputBuscaId: 'busca-modal-album',
+            inputValorId: 'id-album-selecionado',
+            textoId: 'texto-album-selecionado',
+            listaId: 'lista-cards-albuns',
+            msgVazioId: 'msg-nenhum-album',
+            placeholderPadrao: 'Single (Sem álbum)',
+            manterEstiloAtivoNoReset: true
+        });
+
+        const modalVisibilidade = configurarModalSelecao({
+            overlayId: 'modal-visibilidade-overlay',
+            btnAbrirId: 'btn-abrir-modal-visibilidade',
+            btnFecharId: 'btn-fechar-modal-visibilidade',
+            inputBuscaId: 'busca-modal-visibilidade',
+            inputValorId: 'visibilidade-selecionada',
+            textoId: 'texto-visibilidade-selecionada',
+            listaId: 'lista-cards-visibilidade',
+            msgVazioId: 'msg-nenhuma-visibilidade',
+            placeholderPadrao: 'Selecione o status da faixa'
+        });
+
+        // Fecha qualquer modal aberto com Esc
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                modalArtista.fecharSeAberto();
+                modalAlbum.fecharSeAberto();
+                modalVisibilidade.fecharSeAberto();
+            }
+        });
+
+        // ==========================================
+        // 3. BOTÃO DESCARTAR (RESET COMPLETO)
+        // ==========================================
+        document.querySelector('.musica__formulario')?.addEventListener('reset', () => {
+            // Restaura o player customizado de áudio
+            playerAudioMusica.pause();
+            playerAudioMusica.removeAttribute('src');
+            playerAudioMusica.muted = false;
+            iconeSomAtivo.style.display = 'block';
+            iconeSomMudo.style.display = 'none';
+            atualizarBotaoPlay(false);
+            atualizarBarraProgresso(0);
+
+            previewAudioMusica.classList.remove('audio-custom--ativo');
+            seletorAudioMusica.classList.remove('upload-audio--preenchido');
+            areaAudioMusica.style.removeProperty('display');
+            inputAudioMusica.style.pointerEvents = '';
+
+            // Restaura os 3 seletores modais
+            modalArtista.resetar();
+            modalAlbum.resetar();
+            modalVisibilidade.resetar();
+        });
+    </script>
+}

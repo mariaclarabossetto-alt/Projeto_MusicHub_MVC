@@ -102,6 +102,15 @@ body>main {
     outline: none;
 }
 
+input[type="search"]::-webkit-search-cancel-button {
+    cursor: pointer;
+}
+
+/* Opcional: leve destaque ao passar o mouse */
+input[type="search"]::-webkit-search-cancel-button:hover {
+    opacity: 0.75;
+}
+
 .cabecalho__pesquisa input::placeholder {
     color: var(--cor-barra);
     opacity: 1;
@@ -201,6 +210,14 @@ body>main {
     flex-wrap: wrap;
     gap: 32px;
     list-style: none;
+}
+
+.rodape__lista .rodape__acionador {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    padding: 0;
 }
 
 .rodape__link,
@@ -518,4 +535,183 @@ body>main {
     .rodape__opcoes a {
         font-size: var(--fonte-base);
     }
+}
+
+/* Para deixar os áudios bonitinhos da tela de podcast e episódio */
+/* Remove a borda tracejada quando o áudio já foi carregado */
+.upload-audio--preenchido {
+    border-style: solid !important;
+    border-color: rgba(86, 184, 230, 0.55) !important;
+    background: linear-gradient(135deg, #141a42 0%, #0b0f2b 100%) !important;
+    padding: 0 !important;
+}
+
+/* Container principal do player */
+.audio-custom {
+    position: relative;
+    z-index: 4;
+    display: none;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 14px 20px;
+    box-sizing: border-box;
+}
+
+.audio-custom--ativo {
+    display: flex;
+}
+
+/* Ícone à esquerda */
+.audio-custom__badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(168, 100, 196, 0.25) 0%, rgba(86, 184, 230, 0.2) 100%);
+    border: 1px solid rgba(168, 100, 196, 0.45);
+    color: #56b8e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.audio-custom__conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Linha superior: nome do arquivo + botão Trocar */
+.audio-custom__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.audio-custom__nome {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.audio-custom__trocar {
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(86, 184, 230, 0.5);
+    background-color: rgba(86, 184, 230, 0.12);
+    color: #56b8e6;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.audio-custom__trocar:hover {
+    background-color: #56b8e6;
+    color: #090d26;
+}
+
+/* Linha inferior: Play + Tempo + Barra de Progresso + Volume */
+.audio-custom__controles {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.audio-custom__play {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #56b8e6 0%, #3b9ac9 100%);
+    color: #090d26;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.audio-custom__play:hover {
+    transform: scale(1.06);
+    filter: brightness(1.08);
+}
+
+.audio-custom__tempo {
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    color: #cbd5e1;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Barra de progresso estilizada */
+.audio-custom__progresso {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 5px;
+    border-radius: 999px;
+    background: linear-gradient(
+        to right,
+        #56b8e6 0%,
+        #a864c4 var(--progresso, 0%),
+        rgba(255, 255, 255, 0.16) var(--progresso, 0%),
+        rgba(255, 255, 255, 0.16) 100%
+    );
+    outline: none;
+    cursor: pointer;
+}
+
+.audio-custom__progresso::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #56b8e6;
+    box-shadow: 0 0 8px rgba(86, 184, 230, 0.7);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.audio-custom__progresso::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.audio-custom__progresso::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #56b8e6;
+    cursor: pointer;
+}
+
+.audio-custom__mute {
+    background: transparent;
+    border: none;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.audio-custom__mute:hover {
+    color: #ffffff;
 }

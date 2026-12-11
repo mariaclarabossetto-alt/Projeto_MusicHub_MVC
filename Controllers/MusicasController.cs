@@ -114,6 +114,14 @@ namespace Projeto_MusicHub_MVC.Controllers
         }
         private async Task CarregarListasAsync(AdicionarMusicaViewModel vm)
         {
+            ViewBag.ListaArtistas = await _context.Artistas
+                .OrderBy(a => a.NomeAutor)
+                .ToListAsync();
+
+            ViewBag.ListaAlbuns = await _context.Albuns
+                .OrderBy(a => a.Nome)
+                .ToListAsync();
+
             vm.Artistas = await _context.Artistas
                 .OrderBy(a => a.NomeAutor)
                 .Select(a => new SelectListItem
@@ -122,6 +130,7 @@ namespace Projeto_MusicHub_MVC.Controllers
                     Text = a.NomeAutor
                 })
                 .ToListAsync();
+
             vm.Albuns = await _context.Albuns
                 .OrderBy(a => a.Nome)
                 .Select(a => new SelectListItem

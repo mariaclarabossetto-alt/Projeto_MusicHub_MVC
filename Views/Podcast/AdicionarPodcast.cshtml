@@ -15,6 +15,7 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/adicionar-podcast.css" />
+    <link rel="stylesheet" href="~/css/global.css" />
 }
 
 <main class="pagina-podcast">
@@ -75,11 +76,13 @@
 
         <div class="formulario-podcast__inferior">
             <div class="formulario-podcast__coluna">
+                <!-- ÁUDIO COM PLAYER CUSTOMIZADO -->
                 <div class="audio-podcast">
                     <p class="audio-podcast__titulo">Áudio:</p>
-                    <div class="audio-podcast__seletor">
+                    <div class="audio-podcast__seletor" id="seletor-audio-podcast">
                         <input type="file" class="audio-podcast__arquivo" id="audio-podcast" asp-for="Audio" accept="audio/*" aria-describedby="ajuda-audio" required>
 
+                        <!-- Estado inicial -->
                         <label for="audio-podcast" class="audio-podcast__area" id="area-audio">
                             <img src="~/imgs/Imagens/Icone_adic_audio_microfone.svg" alt="">
                             <span class="audio-podcast__textos">
@@ -88,12 +91,60 @@
                             </span>
                         </label>
 
-                        <div id="preview-audio-container" class="audio-preview">
-                            <div class="audio-preview__topo">
-                                <span id="nome-audio-selecionado" class="audio-preview__nome"></span>
-                                <label for="audio-podcast" class="audio-preview__trocar">Trocar</label>
+                        <!-- Player customizado -->
+                        <div id="preview-audio-container" class="audio-custom">
+                            <div class="audio-custom__badge" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="2" width="6" height="12" rx="3" />
+                                    <path d="M5 10v2a7 7 0 0 0 14 0v-2" />
+                                    <path d="M12 19v3" />
+                                    <path d="M8 22h8" />
+                                </svg>
                             </div>
-                            <audio id="player-preview-audio" controls class="audio-preview__player"></audio>
+
+                            <div class="audio-custom__conteudo">
+                                <div class="audio-custom__topo">
+                                    <span id="nome-audio-selecionado" class="audio-custom__nome"></span>
+                                    <label for="audio-podcast" class="audio-custom__trocar">Trocar áudio</label>
+                                </div>
+
+                                <div class="audio-custom__controles">
+                                    <button type="button" id="btn-play-audio" class="audio-custom__play" aria-label="Reproduzir ou pausar">
+                                        <svg id="icone-play-audio" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                            <polygon points="6 4 20 12 6 20 6 4" />
+                                        </svg>
+                                        <svg id="icone-pause-audio" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                                            <rect x="6" y="4" width="4" height="16" rx="1" />
+                                            <rect x="14" y="4" width="4" height="16" rx="1" />
+                                        </svg>
+                                    </button>
+
+                                    <span id="tempo-atual-audio" class="audio-custom__tempo">0:00</span>
+
+                                    <input type="range" id="barra-progresso-audio" class="audio-custom__progresso"
+                                           min="0" max="100" value="0" step="0.1" aria-label="Progresso do áudio" />
+
+                                    <span id="tempo-total-audio" class="audio-custom__tempo">0:00</span>
+
+                                    <button type="button" id="btn-mute-audio" class="audio-custom__mute" aria-label="Silenciar ou ativar som">
+                                        <svg id="icone-som-ativo" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                                        </svg>
+                                        <svg id="icone-som-mudo" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                            <line x1="23" y1="9" x2="17" y2="15" />
+                                            <line x1="17" y1="9" x2="23" y2="15" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <audio id="player-preview-audio" preload="metadata"></audio>
                         </div>
                     </div>
                     <span asp-validation-for="Audio" class="text-danger"></span>
@@ -229,7 +280,7 @@
 @section Scripts {
     <script>
         // ==========================================
-        // 1. PRÉ-VISUALIZAÇÃO DA CAPA E DO ÁUDIO
+        // 1. PRÉ-VISUALIZAÇÃO DA CAPA
         // ==========================================
         const inputCapa = document.getElementById('capa-podcast');
         const previewCapa = document.getElementById('preview-capa');
@@ -237,12 +288,6 @@
         const nomeCapa = document.getElementById('nome-capa');
         const ajudaCapa = document.getElementById('ajuda-capa');
         const iconePadraoCapa = '@Url.Content("~/imgs/Imagens/Icone_adic_imagem.svg")';
-
-        const inputAudio = document.getElementById('audio-podcast');
-        const areaAudio = document.getElementById('area-audio');
-        const previewAudioContainer = document.getElementById('preview-audio-container');
-        const nomeAudioSelecionado = document.getElementById('nome-audio-selecionado');
-        const playerPreviewAudio = document.getElementById('player-preview-audio');
 
         inputCapa?.addEventListener('change', function (e) {
             const file = e.target.files[0];
@@ -255,19 +300,108 @@
             }
         });
 
+        // ==========================================
+        // 2. PLAYER CUSTOMIZADO DE ÁUDIO
+        // ==========================================
+        const inputAudio = document.getElementById('audio-podcast');
+        const seletorAudio = document.getElementById('seletor-audio-podcast');
+        const areaAudio = document.getElementById('area-audio');
+        const previewAudioContainer = document.getElementById('preview-audio-container');
+        const nomeAudioSelecionado = document.getElementById('nome-audio-selecionado');
+        const playerPreviewAudio = document.getElementById('player-preview-audio');
+
+        const btnPlayAudio = document.getElementById('btn-play-audio');
+        const iconePlayAudio = document.getElementById('icone-play-audio');
+        const iconePauseAudio = document.getElementById('icone-pause-audio');
+        const tempoAtualAudio = document.getElementById('tempo-atual-audio');
+        const tempoTotalAudio = document.getElementById('tempo-total-audio');
+        const barraProgressoAudio = document.getElementById('barra-progresso-audio');
+        const btnMuteAudio = document.getElementById('btn-mute-audio');
+        const iconeSomAtivo = document.getElementById('icone-som-ativo');
+        const iconeSomMudo = document.getElementById('icone-som-mudo');
+
+        function formatarTempo(segundos) {
+            if (!isFinite(segundos) || isNaN(segundos) || segundos < 0) return '0:00';
+            const min = Math.floor(segundos / 60);
+            const seg = Math.floor(segundos % 60);
+            return `${min}:${seg.toString().padStart(2, '0')}`;
+        }
+
+        function atualizarBotaoPlay(tocando) {
+            iconePlayAudio.style.display = tocando ? 'none' : 'block';
+            iconePauseAudio.style.display = tocando ? 'block' : 'none';
+        }
+
+        function atualizarBarraProgresso(percentual) {
+            barraProgressoAudio.value = percentual;
+            barraProgressoAudio.style.setProperty('--progresso', `${percentual}%`);
+        }
+
         inputAudio?.addEventListener('change', function (e) {
             const file = e.target.files[0];
+            if (!file) return;
 
-            if (file) {
-                areaAudio.style.display = 'none';
-                nomeAudioSelecionado.textContent = file.name;
-                playerPreviewAudio.src = URL.createObjectURL(file);
-                previewAudioContainer.classList.add('audio-preview--ativo');
+            areaAudio.style.setProperty('display', 'none', 'important');
+            seletorAudio.classList.add('upload-audio--preenchido');
+            inputAudio.style.pointerEvents = 'none';
+
+            nomeAudioSelecionado.textContent = file.name;
+            playerPreviewAudio.src = URL.createObjectURL(file);
+            atualizarBotaoPlay(false);
+            atualizarBarraProgresso(0);
+            tempoAtualAudio.textContent = '0:00';
+            tempoTotalAudio.textContent = '0:00';
+
+            previewAudioContainer.classList.add('audio-custom--ativo');
+        });
+
+        playerPreviewAudio?.addEventListener('loadedmetadata', () => {
+            tempoTotalAudio.textContent = formatarTempo(playerPreviewAudio.duration);
+        });
+
+        playerPreviewAudio?.addEventListener('durationchange', () => {
+            tempoTotalAudio.textContent = formatarTempo(playerPreviewAudio.duration);
+        });
+
+        playerPreviewAudio?.addEventListener('timeupdate', () => {
+            tempoAtualAudio.textContent = formatarTempo(playerPreviewAudio.currentTime);
+            if (isFinite(playerPreviewAudio.duration) && playerPreviewAudio.duration > 0) {
+                const pct = (playerPreviewAudio.currentTime / playerPreviewAudio.duration) * 100;
+                atualizarBarraProgresso(pct);
             }
         });
 
+        playerPreviewAudio?.addEventListener('ended', () => {
+            atualizarBotaoPlay(false);
+            atualizarBarraProgresso(0);
+        });
+
+        btnPlayAudio?.addEventListener('click', () => {
+            if (playerPreviewAudio.paused) {
+                playerPreviewAudio.play();
+                atualizarBotaoPlay(true);
+            } else {
+                playerPreviewAudio.pause();
+                atualizarBotaoPlay(false);
+            }
+        });
+
+        barraProgressoAudio?.addEventListener('input', (e) => {
+            const pct = parseFloat(e.target.value);
+            atualizarBarraProgresso(pct);
+            if (isFinite(playerPreviewAudio.duration) && playerPreviewAudio.duration > 0) {
+                playerPreviewAudio.currentTime = (pct / 100) * playerPreviewAudio.duration;
+            }
+        });
+
+        btnMuteAudio?.addEventListener('click', () => {
+            playerPreviewAudio.muted = !playerPreviewAudio.muted;
+            iconeSomAtivo.style.display = playerPreviewAudio.muted ? 'none' : 'block';
+            iconeSomMudo.style.display = playerPreviewAudio.muted ? 'block' : 'none';
+        });
+
         // ==========================================
-        // 2. MODAL DE SELEÇÃO DE CATEGORIA
+        // 3. MODAL DE SELEÇÃO DE CATEGORIA
         // ==========================================
         const overlayCategoria = document.getElementById('modal-categoria-overlay');
         const btnAbrirCategoria = document.getElementById('btn-abrir-modal-categoria');
@@ -339,7 +473,7 @@
         });
 
         // ==========================================
-        // 3. BOTÃO DESCARTAR (RESET COMPLETO)
+        // 4. BOTÃO DESCARTAR (RESET COMPLETO)
         // ==========================================
         document.querySelector('.formulario-podcast')?.addEventListener('reset', function () {
             // Restaura capa
@@ -348,11 +482,19 @@
             nomeCapa.style.display = '';
             ajudaCapa.style.display = '';
 
-            // Restaura áudio
+            // Restaura o player customizado de áudio
             playerPreviewAudio.pause();
             playerPreviewAudio.removeAttribute('src');
-            previewAudioContainer.classList.remove('audio-preview--ativo');
-            areaAudio.style.display = '';
+            playerPreviewAudio.muted = false;
+            iconeSomAtivo.style.display = 'block';
+            iconeSomMudo.style.display = 'none';
+            atualizarBotaoPlay(false);
+            atualizarBarraProgresso(0);
+
+            previewAudioContainer.classList.remove('audio-custom--ativo');
+            seletorAudio.classList.remove('upload-audio--preenchido');
+            areaAudio.style.removeProperty('display');
+            inputAudio.style.pointerEvents = '';
 
             // Restaura categoria selecionada
             inputHiddenCategoria.value = '';
