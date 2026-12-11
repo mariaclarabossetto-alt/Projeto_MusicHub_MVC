@@ -48,6 +48,10 @@ form {
     width: 100%;
 }
 
+.campo input {
+    border-radius: 40px;
+}
+
 label {
     text-transform: uppercase;
     font-size: 1.1em;

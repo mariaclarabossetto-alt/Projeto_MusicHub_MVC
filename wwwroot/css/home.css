@@ -118,6 +118,8 @@ a {
     width: 170px;
 
     border-radius: 5px;
+    cursor: pointer;
+    object-fit: cover;
 }
 
 .music-player-lateral {

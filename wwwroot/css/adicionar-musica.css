@@ -639,6 +639,11 @@
     font-size: 0.95rem;
 }
 
+.mensagem-sucesso {
+    color: #6dd69a;
+    margin-top: 20px;
+}
+
 /* CELULARES */
 
 @media (max-width: 600px) {
@@ -668,10 +673,6 @@
     .musica__campo > input,
     .musica__campo > select {
         font-size: var(--fonte-base);
-    }
-    
-    .musica__formulario {
-        gap: 28px;
     }
     
     .musica__upload-area {

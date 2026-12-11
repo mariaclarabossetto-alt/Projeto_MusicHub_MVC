@@ -26,8 +26,13 @@
         <h1 class="musica__titulo">Adicionar Música</h1>
     </div>
 
+    @if (TempData["Sucesso"] is string sucesso)
+    {
+        <p class="mensagem-sucesso" role="status">@sucesso</p>
+    }
+
     <form class="musica__formulario" asp-controller="Musicas" asp-action="Criar" method="post" enctype="multipart/form-data">
-        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div asp-validation-summary="ModelOnly" class="text-danger" style="color: #ff6b6b; font-weight: 600; margin-bottom: 16px;"></div>
 
         <div class="musica__campos">
             <div class="musica__campo">

@@ -40,37 +40,48 @@ namespace Projeto_MusicHub_MVC.Controllers
         {
             if (!ModelState.IsValid)
             {
+                var erros = ModelState
+                    .Where(x => x.Value?.Errors.Count > 0)
+                    .Select(x => $"{x.Key}: {string.Join(", ", x.Value!.Errors.Select(e => e.ErrorMessage))}");
+
+                ModelState.AddModelError(string.Empty, "Falha na validação: " + string.Join(" | ", erros));
                 await CarregarListasAsync(vm);
                 return View(vm);
             }
-            string? caminhoAudio = null;
-            if (vm.ArquivoAudio is { Length: > 0 })
-            {
-                var pastaAudio = Path.Combine(_environment.WebRootPath, "audio", "musicas");
-                Directory.CreateDirectory(pastaAudio);
-                var nomeArquivo = $"{Guid.NewGuid()}{Path.GetExtension(vm.ArquivoAudio.FileName)}";
-                var caminhoCompleto = Path.Combine(pastaAudio, nomeArquivo);
-                await using var stream = new FileStream(caminhoCompleto, FileMode.Create);
-                await vm.ArquivoAudio.CopyToAsync(stream);
-                caminhoAudio = $"audio/musicas/{nomeArquivo}";
-            }
+
+            string? caminhoCompleto = null;
             await using var transaction = await _context.Database.BeginTransactionAsync();
+
             try
             {
-                //IdMusica não é IDENTITY no BD por isso a linha abaixo
-                int proximoIdMusica = (await _context.Musicas.MaxAsync(m => (int?)m.IdMusica) ?? 0) +1;
+                string? caminhoAudio = null;
+                if (vm.ArquivoAudio is { Length: > 0 })
+                {
+                    var pastaAudio = Path.Combine(_environment.WebRootPath, "audio", "musicas");
+                    Directory.CreateDirectory(pastaAudio);
+                    var nomeArquivo = $"{Guid.NewGuid()}{Path.GetExtension(vm.ArquivoAudio.FileName)}";
+                    caminhoCompleto = Path.Combine(pastaAudio, nomeArquivo);
+                    await using var stream = new FileStream(caminhoCompleto, FileMode.Create);
+                    await vm.ArquivoAudio.CopyToAsync(stream);
+                    caminhoAudio = $"audio/musicas/{nomeArquivo}";
+                }
+
+                // IgnoreQueryFilters() evita ID duplicado caso existam músicas com Excluido = true
+                int proximoIdMusica = (await _context.Musicas.IgnoreQueryFilters().MaxAsync(m => (int?)m.IdMusica) ?? 0) + 1;
+
                 var feat = await _context.Feat.FirstOrDefaultAsync(f => f.IdArtista == vm.IdArtistaPrincipal);
                 if (feat == null)
                 {
-                    int proximoIdFeat = (await _context.Feat.MaxAsync(f => (int?)f.IdFeat) ?? 0) +1;
+                    int proximoIdFeat = (await _context.Feat.MaxAsync(f => (int?)f.IdFeat) ?? 0) + 1;
                     feat = new Feat
                     {
-                      IdFeat = proximoIdFeat,
-                      IdArtista = vm.IdArtistaPrincipal
+                        IdFeat = proximoIdFeat,
+                        IdArtista = vm.IdArtistaPrincipal
                     };
                     _context.Feat.Add(feat);
                     await _context.SaveChangesAsync();
                 }
+
                 var musica = new Musicas
                 {
                     IdMusica = proximoIdMusica,
@@ -82,15 +93,16 @@ namespace Projeto_MusicHub_MVC.Controllers
                     CaminhoAudio = caminhoAudio,
                     Gravadora = vm.Gravadora,
                     ConteudoExplicito = vm.ConteudoExplicito,
-                    
                     Excluido = false,
                     IdFeat = feat.IdFeat
                 };
+
                 var artistaPrincipal = await _context.Artistas.FindAsync(vm.IdArtistaPrincipal);
                 if (artistaPrincipal != null)
                 {
                     musica.IdArtista.Add(artistaPrincipal);
                 }
+
                 if (vm.IdAlbum.HasValue)
                 {
                     var album = await _context.Albuns.FindAsync(vm.IdAlbum.Value);
@@ -99,15 +111,25 @@ namespace Projeto_MusicHub_MVC.Controllers
                         musica.IdAlbuns.Add(album);
                     }
                 }
+
                 _context.Musicas.Add(musica);
                 await _context.SaveChangesAsync();
                 await transaction.CommitAsync();
-                return RedirectToAction("Index","Home");
+
+                TempData["Sucesso"] = "Música adicionada com sucesso!";
+                return RedirectToAction("Criar");
             }
-            catch
+            catch (Exception ex)
             {
                 await transaction.RollbackAsync();
-                ModelState.AddModelError(string.Empty, "Ocorreu um erro ao salvar a música.");
+
+                if (!string.IsNullOrEmpty(caminhoCompleto) && System.IO.File.Exists(caminhoCompleto))
+                {
+                    System.IO.File.Delete(caminhoCompleto);
+                }
+
+                var detalheErro = ex.InnerException?.Message ?? ex.Message;
+                ModelState.AddModelError(string.Empty, $"Erro ao salvar no banco: {detalheErro}");
                 await CarregarListasAsync(vm);
                 return View(vm);
             }

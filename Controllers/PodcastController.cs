@@ -144,7 +144,7 @@ namespace Projeto_MusicHub_MVC.Controllers
 
             TempData["Sucesso"] = "Podcast cadastrado com sucesso";
 
-            return RedirectToAction("Index");
+            return RedirectToAction("AdicionarPodcast");
         }
     }
 }
