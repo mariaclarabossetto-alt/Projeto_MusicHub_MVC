@@ -1,8 +1,16 @@
-// CONTROLE 
+//
+
+var ListaExecucao = [];
+var PosExecucao = 0;
+var TipoAtual;
+
+// CONTROLE VISUALIDADE
 
 botaoEsconder = document.getElementById("botao-minimizar");
 aside = document.getElementById("player");
-botaoMostrar = document.getElementById("botao-mostrar")
+botaoMostrar = document.getElementById("botao-mostrar");
+capaPlayer = document.getElementById("capa-player");
+campoLetras = document.getElementById("campo-letras");
 
 
 
@@ -17,32 +25,79 @@ botaoMostrar.addEventListener("click", function () {
 })
 
 async function AlternarOculto(_id, _tipo) {
-
-    console.log(_id);
-    console.log(_tipo);
-
+    ListaExecucao.push(_id);
+    PosExecucao = ListaExecucao.length;
     botaoMostrar.classList.add("oculto");
     aside.classList.remove("oculto");
 
-    if (_tipo == "Album") {
+    MudarCapaPlayer(_id, _tipo);
+}
 
-        const request = await fetch("/home/GetMediaInfo", {
-            method: 'Post',
-            headers:
+async function MudarCapaPlayer(_id, _tipo) {
+    let data = await GetMediaInfo(_id, _tipo);
+
+    TipoAtual = _tipo;
+
+    console.log(data);
+
+    capaPlayer.setAttribute("src", data.caminhoImagem);
+    AtualizarLetras(_id, _tipo);
+}
+
+async function GetMediaInfo(_id, _tipo) {
+
+    const response = await fetch("/home/GetMediaInfo", {
+        method: 'Post',
+        headers:
+        {
+            'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: new URLSearchParams(
             {
-                'Content-Type': 'application/x-www-form-urlencoded'
-            },
-            body: new URLSearchParams(
-                {
-                    id: _id,
-                    tipo: _tipo
-                }
-            )
-        });
+                id: _id,
+                tipo: _tipo
+            }
+        )
+    });
 
-        var data = request.json();
-        console.log(data);
+    return await response.json()
+}
+
+
+//CONTROLE MIDIA
+
+async function AdicionarLista(_id, _tipo) {
+    let data = await GetMediaInfo(_id, _tipo);
+    ListaExecucao.push(data.id);
+    console.log(ListaExecucao);
+}
+
+async function Avancar() {
+    if (PosExecucao + 1 <= ListaExecucao.length - 1) {
+        PosExecucao++;
+        console.log(PosExecucao);
+        await MudarCapaPlayer(ListaExecucao[PosExecucao], TipoAtual);
+    }
+}
+async function Retardar() {
+    if (PosExecucao - 1 >= 0) {
+        PosExecucao--;
+        console.log(PosExecucao);
+        await MudarCapaPlayer(ListaExecucao[PosExecucao], TipoAtual);
     }
 
+}
 
+function PausarRetomar() { }
+
+// LETRAS
+
+async function AtualizarLetras(_id, _tipo) {
+    const request = await fetch(`/letras/${_tipo}/${_id}`);
+    const file = await request.text();
+    console.log(request);
+    console.log(file);
+    if (_tipo == "Album") {
+        campoLetras.innerHTML = file;
+    }
 }

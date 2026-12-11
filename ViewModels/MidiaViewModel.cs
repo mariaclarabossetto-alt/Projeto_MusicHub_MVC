@@ -7,5 +7,6 @@ namespace Projeto_MusicHub.ViewModels
         public string? Nome {get; set;} = null;
         public string? Autor {get; set;} = null;
         public string? CaminhoImagem {get; set;} = null;
+        public string? CaminhoAudio {get; set;} = null;
     }
 }

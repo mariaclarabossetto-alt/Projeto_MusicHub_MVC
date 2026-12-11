@@ -27,17 +27,21 @@ public class HomeController : Controller
 
         List<MidiaViewModel> albumList = new();
 
-        foreach (Albuns a in _context.Albuns.ToList())
+        var musList = _context.Musicas.ToList();
+
+        for (int i = 0; i < 10; i++)
         {
+            Random rand = new Random();
+
+            Musicas m = musList.ElementAt(rand.Next(0, musList.Count));
 
             MidiaViewModel model = new MidiaViewModel
             {
-                Tipo = "Album",
-                Id = a.IdAlbuns,
-                Nome = a.Nome,
-                Autor = GetArtists(a.IdAlbuns),
-                CaminhoImagem = a.CaminhoImagem
-
+                Tipo = "Musica",
+                Id = m.IdMusica,
+                Nome = m.NomeMusica,
+                Autor = GetArtists(_context.Albuns.First(a => a.IdMusica.Contains(m)).IdAlbuns),
+                CaminhoImagem = _context.Albuns.First(a => a.IdMusica.Contains(m)).CaminhoImagem
             };
             albumList.Add(model);
         }
@@ -110,13 +114,45 @@ public class HomeController : Controller
                 });
 
             }
-            if (tipo == "Artista")
+            if (tipo == "Musica")
             {
-
+                MidiaViewModel model = new()
+                {
+                    Tipo = tipo,
+                    Id = id,
+                    Nome = _context.Musicas.First(a => a.IdMusica == id).NomeMusica,
+                    Autor = GetArtists(id),
+                    CaminhoImagem = _context.Albuns.FirstOrDefault(a => a.IdMusica.Any(m => m.IdMusica == id)).CaminhoImagem,
+                    CaminhoAudio = _context.Musicas.First(a => a.IdMusica == id).CaminhoAudio
+                };
+                return Json(new
+                {
+                    Tipo = model.Tipo,
+                    Id = model.Id,
+                    Nome = model.Nome,
+                    Autor = model.Autor,
+                    CaminhoImagem = model.CaminhoImagem,
+                    CaminhoAudio = model.CaminhoAudio
+                });
             }
             if (tipo == "Podcast")
             {
-
+                MidiaViewModel model = new()
+                {
+                    Tipo = tipo,
+                    Id = id,
+                    Nome = _context.Albuns.Where(a => a.IdAlbuns == id).FirstOrDefault().Nome,
+                    Autor = GetArtists(id),
+                    CaminhoImagem = _context.Albuns.Where(a => a.IdAlbuns == id).FirstOrDefault().CaminhoImagem,
+                };
+                return Json(new
+                {
+                    Tipo = model.Tipo,
+                    Id = model.Id,
+                    Nome = model.Nome,
+                    Autor = model.Autor,
+                    CaminhoImagem = model.CaminhoImagem
+                });
             }
         }
 
