@@ -253,3 +253,8 @@ section {
 .add-imagem:hover{
     border-color: var(--cor-destaque);;
 }
+
+.mensagem-sucesso {
+    color: #6dd69a;
+    margin-top: 20px;
+}
