@@ -1,0 +1,106 @@
+@model IEnumerable<Projeto_MusicHub_MVC.ViewModels.UsuarioListaViewModel>
+
+@{
+    ViewData["Title"] = "Usuários";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/usuarios-lista.css" asp-append-version="true" />
+}
+
+<main class="usuarios">
+    <div class="usuarios__topo">
+        <div class="usuarios__titulo-grupo">
+            <a class="usuarios__voltar" asp-controller="Home" asp-action="Index" aria-label="Voltar para o início">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="m14 5-7 7 7 7" />
+                </svg>
+            </a>
+            <h1 class="usuarios__titulo">Usuários Cadastrados</h1>
+        </div>
+
+        <a class="usuarios__botao-novo" asp-controller="Usuarios" asp-action="Criar">
+            + Novo Usuário
+        </a>
+    </div>
+
+    <form class="usuarios__filtro" asp-controller="Usuarios" asp-action="Index" method="get">
+        <input class="usuarios__filtro-input" type="search" name="busca" value="@ViewBag.Busca"
+               placeholder="Buscar por nome ou e-mail..." />
+        <button class="usuarios__filtro-botao" type="submit">Buscar</button>
+    </form>
+
+    <div class="usuarios__tabela-container">
+        @if (!Model.Any())
+        {
+            <p class="usuarios__vazio">Nenhum usuário encontrado.</p>
+        }
+        else
+        {
+            <table class="usuarios__tabela">
+                <thead>
+                    <tr>
+                        <th>Usuário</th>
+                        <th>E-mail</th>
+                        <th>Celular</th>
+                        <th>Perfil</th>
+                        <th>Cadastro</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var inicial = string.IsNullOrWhiteSpace(item.Nome)
+                            ? "?"
+                            : item.Nome.Substring(0, 1).ToUpper();
+
+                        var classeBadge = item.Perfil == "Administrador"
+                            ? "usuarios__badge--admin"
+                            : "usuarios__badge--cliente";
+
+                        <tr>
+                            <td>
+                                <div class="usuarios__identidade">
+                                    @if (!string.IsNullOrWhiteSpace(item.CaminhoFoto))
+                                    {
+                                        <img class="usuarios__avatar" src="@item.CaminhoFoto" alt="Foto de @item.Nome"
+                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+                                        <span class="usuarios__avatar-iniciais" style="display:none;">@inicial</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="usuarios__avatar-iniciais">@inicial</span>
+                                    }
+                                    <span class="usuarios__nome">@item.Nome</span>
+                                </div>
+                            </td>
+                            <td>@item.Email</td>
+                            <td>@item.Celular</td>
+                            <td>
+                                <span class="usuarios__badge @classeBadge">@item.Perfil</span>
+                            </td>
+                            <td>@(item.DataCadastro?.ToString("dd/MM/yyyy") ?? "-")</td>
+                            <td>
+                                <div class="usuarios__acoes">
+                                    <a class="usuarios__acao usuarios__acao--editar"
+                                       asp-controller="Usuarios" asp-action="Editar" asp-route-id="@item.IdUsuario">
+                                        Editar
+                                    </a>
+                                    <form asp-controller="Usuarios" asp-action="Excluir" asp-route-id="@item.IdUsuario"
+                                          method="post" onsubmit="return confirm('Deseja realmente excluir @item.Nome?');">
+                                        <button type="submit" class="usuarios__acao usuarios__acao--excluir">
+                                            Excluir
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</main>
