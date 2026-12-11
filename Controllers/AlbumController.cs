@@ -27,16 +27,24 @@ public class AlbumController : Controller
             .ToListAsync();
     }
 
+    private async Task CarregarArtistas()
+    {
+        ViewBag.Musicas = await _context.Artistas
+            .OrderBy(u => u.NomeAutor)
+            .ToListAsync();
+    }
+
     [HttpGet]
     public async Task<IActionResult> Adicionar()
     {
+        await CarregarArtistas();
         await CarregarMusicas();
         return View(new AdicionarAlbumViewModel());
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Cadastrar(AdicionarAlbumViewModel model)
+    public async Task<IActionResult> Adicionar(AdicionarAlbumViewModel model)
     {
         if (model.Foto != null)
         {
@@ -51,6 +59,7 @@ public class AlbumController : Controller
 
         if (!ModelState.IsValid)
         {
+            await CarregarArtistas();
             await CarregarMusicas();
             return View(nameof(Adicionar), model);
         }

@@ -46,7 +46,7 @@
 
 /* ORGANIZAÇÃO DO FORMULÁRIO */
 
-.album__formulario {
+.form {
     display: grid;
     grid-template-columns: 350px minmax(0, 1fr);
     align-items: start;
@@ -70,13 +70,11 @@
     justify-content: center;
     gap: 16px;
     width: 100%;
-    max-width: 350px;
-    min-height: 350px;
-    padding: 32px 24px;
     border: 2px dashed var(--cor-borda);
     border-radius: var(--raio-campo);
     text-align: center;
     cursor: pointer;
+    height: 350px;
 }
 
 .icone-imagem {
@@ -116,13 +114,13 @@
     outline-offset: 4px;
 }
 
-/* .preview-imagem {
+.preview-imagem {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 50%;
     display: none;
-} */
+    border-radius: var(--raio-campo);
+}
 
 #conteudo-imagem {
     display: flex;
@@ -139,80 +137,6 @@
 .add-imagem:hover{
     border-color: var(--cor-destaque);;
 }
-
-/* INPUT ADICIONAR FOTO */
-
-/* .receber-imagem {
-    padding: 10px 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.selecionar-foto {
-    display: none;
-}
-
-.add-imagem {
-    align-items: center;
-    width: 300px;
-    height: 300px;
-    border: 3px dashed #ffffff; */
-    /* Espessura, estilo tracejado e cor branca */
-    /* border-radius: 50%;
-    background-color: transparent;
-
-    display: flex;
-    align-items: center;
-    text-align: center;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    box-sizing: border-box;
-    cursor: pointer;
-
-    position: relative;
-    overflow: hidden;
-}
-
-.add-imagem label{
-    font-weight: 700;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    box-sizing: border-box;
-    align-items: center;
-
-    width: 100%;
-    height: 100%;
-    justify-content: center;
-    cursor: pointer;
-} */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 /* CAMPOS DO FORMULÁRIO */
@@ -372,7 +296,7 @@
 /* ADAPTAÇÃO PARA TELAS MENORES */
 
 @media (max-width: 900px) {
-    .album__formulario {
+    .form {
         grid-template-columns: minmax(0, 1fr);
         gap: 32px;
     }

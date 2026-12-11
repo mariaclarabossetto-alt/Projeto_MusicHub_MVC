@@ -25,9 +25,9 @@
                     <path d="m14 5-7 7 7 7" />
                 </svg>
             </a>
-            <h1 class="album__titulo">Adicionar Novo Álbum</h1>
+            <h1 class="album__titulo" id="form-album">Adicionar Novo Álbum</h1>
         </div>
-        <form class="album__formulario">
+        <form asp-controller="Album" asp-action="Adicionar" method="post" enctype="multipart/form-data" class="form" id="form-album">
             @* <div class="album__capa">
                 <label class="album__capa-seletor" for="capa-album">
                     <img src="../../Imagens/Icone_adic_imagem.svg" alt="">
@@ -60,11 +60,12 @@
         </article>
 
 
-
+            <!-- NOME -->
             <div class="album__dados">
                 <div class="album__campo">
-                    <label for="nome-album">Nome do álbum:</label>
-                    <input type="text" id="nome-album" name="nome" placeholder="Adicione o nome do seu álbum" required>
+                    <label asp-for="Nome">Nome do álbum:</label>
+                    <input type="text" id="nome-album" asp-for="Nome" name="nome" placeholder="Adicione o nome do seu álbum" required>
+                    <span asp-validation-for="Nome" class="mensagem-erro"></span>
                 </div>
                 <div class="album__campo">
                     <label for="artistas-album">Nome do(s) artista(s):</label>
@@ -76,11 +77,18 @@
                     <small id="artistas-ajuda">
                         No Windows, segure Ctrl para selecionar mais de um artista.
                     </small>
+
+                    @* <span asp-validation-for="" class="mensagem-erro"></span> *@
                 </div>
+
+
+                <!-- GÊNERO -->
                 <div class="album__campo">
-                    <label for="genero-album">Gênero musical:</label>
-                    <input type="text" id="genero-album" name="genero" placeholder="Ex.: Reggae, Rock, MPB" required>
+                    <label asp-for="Genero"">Gênero musical:</label>
+                    <input type="text" id="genero-album" asp-for="Genero" name="genero" placeholder="Ex.: Reggae, Rock, MPB" required>
+                    <span asp-validation-for="Genero" class="mensagem-erro"></span>
                 </div>
+
                 <details class="album__faixa">
                     <summary class="album__faixa-acionador">
                         <span class="album__faixa-texto">+ Adicionar faixa</span>
@@ -92,6 +100,8 @@
                             </svg>
                         </span>
                     </summary>
+
+                    <!-- MÚSICAS -->
                     <div class="album__faixa-conteudo">
                         <div class="album__campo">
                             <label for="musicas-album">
@@ -110,11 +120,16 @@
                         </div>
                     </div>
                 </details>
+
+
+                <!-- AÇÕES -->
                 <div class="album__acoes">
-                    <button class="album__salvar" type="button">Salvar e postar</button>
+                    <button class="album__salvar" type="submit">Salvar e postar</button>
                     <button class="album__cancelar" type="reset">Cancelar</button>
                 </div>
             </div>
+
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
         </form>
     </main>
 
