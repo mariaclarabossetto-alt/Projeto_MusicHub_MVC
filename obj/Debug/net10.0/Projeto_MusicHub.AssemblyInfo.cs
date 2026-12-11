@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Projeto_MusicHub")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6ce539e3d1ee5ba9877a846bca596f40319800cc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e657dd36970df4eec5576ef42dac4a8cf8ee33ff")]
 [assembly: System.Reflection.AssemblyProductAttribute("Projeto_MusicHub")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Projeto_MusicHub")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

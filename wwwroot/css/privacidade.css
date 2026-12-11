@@ -1,0 +1,76 @@
+.conteudo {
+    width: 82%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 50px 80px;
+    background-color: #A861C4;
+    border-radius: 7px;
+    color: #ffffff;
+}
+
+
+.conteudo h1 {
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+    margin-bottom: 8px;
+}
+
+
+.data {
+    font-size: 10px;
+    margin-bottom: 12px;
+}
+
+
+.conteudo p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    text-align: justify;
+}
+
+.conteudo h2 {
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 12px;
+}
+
+.conteudo h3 {
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 12px;
+    margin-bottom: 10px;
+}
+
+.conteudo ul {
+    padding-left: 18px;
+    margin-bottom: 12px;
+}
+
+.conteudo li {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.conteudo section {
+    margin-bottom: 12px;
+}
+
+.cabecalho{
+    display: none;
+}
+
+.rodape{
+    display: none;
+}
+
+.voltar{
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 12px;
+}

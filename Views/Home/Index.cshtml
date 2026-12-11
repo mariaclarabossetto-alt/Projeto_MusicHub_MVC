@@ -1,8 +1,56 @@
-﻿@{
+﻿@using Projeto_MusicHub.ViewModels
+
+@{
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css">
+}
+
+<main>
+    <section class="primario">
+        <section class="secundario-albuns">
+            <h2>Musicas em alta</h2>
+            <section class="caroussel caroussel-musicas">
+                @foreach (MidiaViewModel album in ViewBag.AlbunsIndex)
+                {
+                    <article class="capas" onclick="AlternarOculto(@album.Id, 'Album')">
+                        <img src="~/imgs/capas/aceofspades.webp" alt="">
+                        <h3>@album.Nome</h3>
+                        <p>@album.Autor</p>
+                    </article>
+                }
+            </section>
+        </section>
+        <section class="secundario-artistas">
+            <h2>Artistas populares</h2>
+            <section class="caroussel caroussel-artistas">
+                @foreach (MidiaViewModel artista in ViewBag.ArtistasIndex)
+                {
+                    <article class="capas">
+                        <img src="@artista.CaminhoImagem" alt="">
+                        <h3>@artista.Nome</h3>
+                    </article>
+                }
+            </section>
+        </section>
+        <section class="secundario-podcasts">
+            <h2>Novos episodios</h2>
+            <section class="caroussel caroussel-podcasts">
+                @foreach (MidiaViewModel podcast in ViewBag.PodcastsIndex)
+                {
+                    <article class="capas">
+                        <img src="@podcast.CaminhoImagem" alt="">
+                        <h3>@podcast.Nome</h3>
+                    </article>
+                }
+            </section>
+        </section>
+    </section>
+
+<partial name="_PlayerLateral"/>
+</main>
+@section Scripts{
+    <script src="~/js/home-aside.js"></script>
+}

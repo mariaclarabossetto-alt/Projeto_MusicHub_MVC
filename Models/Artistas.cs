@@ -14,7 +14,7 @@ public partial class Artistas
     public string? Descricao { get; set; }
 
     public string? Genero { get; set; }
-
+    
     public string? CaminhoImagem { get; set; }
 
     public virtual ICollection<Feat> Feat { get; set; } = new List<Feat>();
