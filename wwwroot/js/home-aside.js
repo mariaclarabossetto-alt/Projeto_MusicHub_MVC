@@ -9,8 +9,13 @@ var TipoAtual;
 botaoEsconder = document.getElementById("botao-minimizar");
 aside = document.getElementById("player");
 botaoMostrar = document.getElementById("botao-mostrar");
+
 capaPlayer = document.getElementById("capa-player");
 campoLetras = document.getElementById("campo-letras");
+
+campoNomeAutor
+campoNomeMusica
+campoNomeAlbum
 
 
 
@@ -100,4 +105,10 @@ async function AtualizarLetras(_id, _tipo) {
     if (_tipo == "Album") {
         campoLetras.innerHTML = file;
     }
+}
+
+async function AtualizarInfoPlayer(_id, _tipo){
+    let data = await GetMediaInfo;
+
+
 }
