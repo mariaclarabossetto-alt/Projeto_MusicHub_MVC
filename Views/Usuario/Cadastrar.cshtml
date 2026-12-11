@@ -1,0 +1,113 @@
+@using Projeto_MusicHub.ViewModels
+
+@model CadastrarUsuarioViewModel
+
+@{
+    ViewData["Title"] = "Cadastrar Usuário";
+    ViewData["BodyClass"] = "pagina-listagem";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/cadastro-usuario.css">
+}
+
+<main class="conteudo-principal">
+
+    <div class="titulo">
+        <a href="s/Icone_seta_esquerda.svg" alt=""></a>
+        <h1>Cadastrar Usuário</h1>
+    </div>
+
+    @if (TempData["Sucesso"] is string sucesso)
+    {
+        <p class="mensagem-sucesso" role="status">@sucesso</p>
+    }
+
+    <section class="agrupar">
+
+        <!-- FORMS -->
+        <article>
+            <span class="add-imagem">
+
+                <input asp-for="Foto" class="selecionar-foto" type="file" id="foto" form="form-usuario" accept=".jpg,.jpeg,.png,.webp">
+
+                <label for="foto" class="campo-foto" id="campo-foto">
+                        <img id="preview" class="preview-imagem" alt="Foto selecionada">
+                    <div id="conteudo-imagem">
+                        <img class="icone-imagem" src="~/imgs/Imagens/Icone_adicionar_usuario.svg" alt="Icone de foto">
+                        <p>Adicionar Foto</p>
+                        <p class="clique">Clique para selecionar uma foto</p>
+                    </div>
+                </label>
+
+            </span>
+
+            <span asp-validation-for="Foto" class="mensagem-erro"></span>
+
+        </article>
+
+        <form asp-controller="Usuario" asp-action="Cadastrar" method="post" enctype="multipart/form-data" class="form" id="form-usuario">
+
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
+
+            <!-- NOME -->
+            <div class="dados campo-nome">
+
+                <label asp-for="Nome">Nome completo</label>
+                <input asp-for="Nome" placeholder="Ex: Márcio Oliveira">
+                <span asp-validation-for="Nome" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- EMAIL -->
+            <div class="dados">
+
+                <label asp-for="Email">E-mail</label>
+                <input asp-for="Email" type="email" id="nome" placeholder="Ex.: marcio.oliveira@email.com">
+                <span asp-validation-for="Email" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- SENHA -->
+            <div class="dados">
+
+                <label asp-for="Senha">Senha</label>
+                <input asp-for="Senha" type="password" placeholder="***********">
+                <span asp-validation-for="Senha" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- CELULAR -->
+            <div class="dados">
+
+                <label asp-for="Celular">Celular</label>
+                <input asp-for="Celular" type="tel" placeholder="Ex.: (11) 90000-0000">
+                <span asp-validation-for="Celular" class="mensagem-erro"></span>
+
+            </div>
+
+            <div class="dados">
+
+                <label asp-for="TipoUsuario">Tipo de usuário</label>
+
+                <select asp-for="TipoUsuario" id="tipo-usuario">
+                    <option value="">Selecione o tipo de usuário</option>
+                    <option value="Cliente">Cliente</option>
+                    <option value="Administrador">Administrador</option>
+                </select>
+
+                <span asp-validation-for="TipoUsuario" class="mensagem-erro"></span>
+
+            </div>
+
+            <button class="botao" type="submit">Salvar</button>
+
+        </form>
+
+    </section>
+        
+</main>
+
+@section Scripts {
+    <script src="~/js/cadastro-usuario.js" asp-append-version="true"></script>
+}
