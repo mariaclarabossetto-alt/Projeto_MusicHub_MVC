@@ -78,6 +78,8 @@ public class UsuarioController : Controller
             Excluido = false
         };
 
+        usuario.Senha = _passwordHasher.HashPassword(usuario, model.Senha);
+
         if (model.Foto != null)
         {
             var pasta = Path.Combine(_environment.WebRootPath, "imgs", "usuarios");
@@ -110,8 +112,10 @@ public class UsuarioController : Controller
         {
             Administrador administrador = new Administrador
             {
-              IdAdminNavigation = usuario
+                IdAdminNavigation = usuario
             };
+
+            _context.Administrador.Add(administrador);
         }
 
         _context.Usuario.Add(usuario);

@@ -30,4 +30,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
     });
+
+    // Mostra apenas músicas que pertencem aos artistas selecionados.
+    const artistas = document.getElementById("artistas-album");
+    const musicas = document.getElementById("musicas-album");
+
+    if (artistas && musicas) {
+        function filtrarMusicas() {
+            const artistasSelecionados = Array.from(artistas.selectedOptions)
+                .map(opcao => opcao.value);
+
+            Array.from(musicas.options).forEach(opcao => {
+                const artistasDaMusica = opcao.dataset.artistas
+                    ? opcao.dataset.artistas.split(",")
+                    : [];
+
+                const pertenceAoArtista = artistasSelecionados.length > 0 &&
+                    artistasDaMusica.some(id => artistasSelecionados.includes(id));
+
+                opcao.hidden = !pertenceAoArtista;
+                opcao.disabled = !pertenceAoArtista;
+
+                if (!pertenceAoArtista)
+                    opcao.selected = false;
+            });
+        }
+
+        artistas.addEventListener("change", filtrarMusicas);
+        filtrarMusicas();
+    }
 });

@@ -1,4 +1,5 @@
 @using Projeto_MusicHub_MVC.ViewModels
+@using Projeto_MusicHub.Models
 
 @model AdicionarAlbumViewModel
 
@@ -16,6 +17,7 @@
 
 
 <main class="album">
+<<<<<<< HEAD
         <div class="album__cabecalho">
             <a class="album__voltar" href="../TelaInicialAdm/Albuns/Albuns.html"
                 aria-label="Voltar para a lista de álbuns">
@@ -29,6 +31,22 @@
         </div>
         <form asp-controller="Album" asp-action="Adicionar" method="post" enctype="multipart/form-data" class="form" id="form-album">
             @* <div class="album__capa">
+=======
+    <div class="album__cabecalho">
+        <a class="album__voltar" href="../TelaInicialAdm/Albuns/Albuns.html" aria-label="Voltar para a lista de álbuns">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m14 5-7 7 7 7" />
+            </svg>
+        </a>
+        <h1 class="album__titulo">Adicionar Novo Álbum</h1>
+    </div>
+    <form asp-controller="Album" asp-action="Cadastrar" method="post" enctype="multipart/form-data"
+          class="album__formulario" id="form-album">
+        <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
+        @* <div class="album__capa">
+>>>>>>> 5542c0c (:sparkles: Finalizada tela de cadastro de álbum)
                 <label class="album__capa-seletor" for="capa-album">
                     <img src="../../Imagens/Icone_adic_imagem.svg" alt="">
                     <span class="album__capa-titulo">Adicionar capa ao álbum</span>
@@ -42,10 +60,11 @@
         <article>
             <span class="add-imagem">
 
-                <input asp-for="Foto" class="selecionar-foto" type="file" id="foto" form="form-usuario" accept=".jpg,.jpeg,.png,.webp">
+                <input asp-for="Foto" class="selecionar-foto" type="file" id="foto" form="form-album"
+                       accept=".jpg,.jpeg,.png,.webp">
 
                 <label for="foto" class="campo-foto" id="campo-foto">
-                        <img id="preview" class="preview-imagem">
+                    <img id="preview" class="preview-imagem">
                     <div id="conteudo-imagem">
                         <img class="icone-imagem" src="~/imgs/Imagens/Icone_adic_imagem.svg" alt="Icone de foto">
                         <p>Adicionar capa ao álbum</p>
@@ -60,79 +79,92 @@
         </article>
 
 
-            <!-- NOME -->
-            <div class="album__dados">
-                <div class="album__campo">
-                    <label asp-for="Nome">Nome do álbum:</label>
-                    <input type="text" id="nome-album" asp-for="Nome" name="nome" placeholder="Adicione o nome do seu álbum" required>
-                    <span asp-validation-for="Nome" class="mensagem-erro"></span>
-                </div>
-                <div class="album__campo">
-                    <label for="artistas-album">Nome do(s) artista(s):</label>
-                    <select id="artistas-album" name="artistas" multiple required aria-describedby="artistas-ajuda">
-                        <option value="1">Artista de exemplo 1</option>
-                        <option value="2">Artista de exemplo 2</option>
-                        <option value="3">Artista de exemplo 3</option>
-                    </select>
-                    <small id="artistas-ajuda">
-                        No Windows, segure Ctrl para selecionar mais de um artista.
-                    </small>
 
-                    @* <span asp-validation-for="" class="mensagem-erro"></span> *@
-                </div>
-
-
-                <!-- GÊNERO -->
-                <div class="album__campo">
-                    <label asp-for="Genero"">Gênero musical:</label>
-                    <input type="text" id="genero-album" asp-for="Genero" name="genero" placeholder="Ex.: Reggae, Rock, MPB" required>
-                    <span asp-validation-for="Genero" class="mensagem-erro"></span>
-                </div>
-
-                <details class="album__faixa">
-                    <summary class="album__faixa-acionador">
-                        <span class="album__faixa-texto">+ Adicionar faixa</span>
-                        <span class="album__faixa-icone" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="m5 9 7 7 7-7" />
-                            </svg>
-                        </span>
-                    </summary>
-
-                    <!-- MÚSICAS -->
-                    <div class="album__faixa-conteudo">
-                        <div class="album__campo">
-                            <label for="musicas-album">
-                                Selecione as músicas:
-                            </label>
-
-                            <select id="musicas-album" name="musicas" multiple aria-describedby="musicas-ajuda">
-                                <option value="1">Música de exemplo 1</option>
-                                <option value="2">Música de exemplo 2</option>
-                                <option value="3">Música de exemplo 3</option>
-                            </select>
-
-                            <small id="musicas-ajuda">
-                                No Windows, segure Ctrl para selecionar mais de uma música.
-                            </small>
-                        </div>
-                    </div>
-                </details>
-
-
-                <!-- AÇÕES -->
-                <div class="album__acoes">
-                    <button class="album__salvar" type="submit">Salvar e postar</button>
-                    <button class="album__cancelar" type="reset">Cancelar</button>
-                </div>
+        <div class="album__dados">
+            <div class="album__campo">
+                <label for="nome-album">Nome do álbum:</label>
+                <input asp-for="Nome" type="text" id="nome-album" placeholder="Adicione o nome do seu álbum">
+                <span asp-validation-for="Nome" class="mensagem-erro"></span>
             </div>
 
-            <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
-        </form>
-    </main>
+            <details class="album__faixa">
+                <summary class="album__faixa-acionador">
+                    <span class="album__faixa-texto">+ Adicionar artista(s)</span>
+                    <span class="album__faixa-icone" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m5 9 7 7 7-7" />
+                        </svg>
+                    </span>
+                </summary>
+                <div class="album__faixa-conteudo">
+                    <div class="album__campo">
+                        <label for="artistas-album">Nome do(s) artista(s):</label>
+                        <select asp-for="IdArtistas" id="artistas-album" multiple required
+                                aria-describedby="artistas-ajuda">
+                            @foreach (Artistas artista in (IEnumerable<Artistas>)ViewBag.Artistas)
+                            {
+                                <option value="@artista.IdArtista"
+                                        selected="@(Model.IdArtistas.Contains(artista.IdArtista))">@artista.NomeAutor</option>
+                            }
+                        </select>
+                        <span asp-validation-for="IdArtistas" class="mensagem-erro"></span>
+                        <small id="artistas-ajuda">
+                            No Windows, segure Ctrl para selecionar mais de um artista.
+                        </small>
+                    </div>
+                </div>
+            </details>
 
-    @section Scripts {
+            <div class="album__campo">
+                <label for="genero-album">Gênero musical:</label>
+                <input asp-for="Genero" type="text" id="genero-album" placeholder="Ex.: Reggae, Rock, MPB">
+                <span asp-validation-for="Genero" class="mensagem-erro"></span>
+            </div>
+
+            <details class="album__faixa">
+                <summary class="album__faixa-acionador">
+                    <span class="album__faixa-texto">+ Adicionar faixa</span>
+                    <span class="album__faixa-icone" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m5 9 7 7 7-7" />
+                        </svg>
+                    </span>
+                </summary>
+
+                <div class="album__faixa-conteudo">
+                    <div class="album__campo">
+                        <label for="musicas-album">
+                            Selecione as músicas:
+                        </label>
+                        <select asp-for="IdMusicas" id="musicas-album" multiple aria-describedby="musicas-ajuda">
+                            @foreach (Musicas musica in (IEnumerable<Musicas>)ViewBag.Musicas)
+                            {
+                                var artistasDaMusica = string.Join(",", musica.IdArtista.Select(a => a.IdArtista));
+                                <option value="@musica.IdMusica" data-artistas="@artistasDaMusica"
+                                        selected="@(Model.IdMusicas.Contains(musica.IdMusica))">
+                                    @musica.NomeMusica
+                                </option>
+                            }
+                        </select>
+                        <span asp-validation-for="IdMusicas" class="mensagem-erro"></span>
+
+                        <small id="musicas-ajuda">
+                            No Windows, segure Ctrl para selecionar mais de uma música.
+                        </small>
+                    </div>
+                </div>
+            </details>
+
+            <div class="album__acoes">
+                <button class="album__salvar" type="submit">Salvar e postar</button>
+                <button class="album__cancelar" type="reset">Cancelar</button>
+            </div>
+        </div>
+    </form>
+</main>
+
+@section Scripts {
     <script src="~/js/adicionar-album.js" asp-append-version="true"></script>
 }

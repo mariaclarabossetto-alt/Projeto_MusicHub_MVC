@@ -21,7 +21,7 @@ public class PesquisaController : Controller
         var resultados = new List<MidiaViewModel>();
 
         if (busca == "" && tipo == "")
-            return PartialView("_Resultados", resultados);
+            return PartialView("_Resultado", resultados);
 
         if (tipo == "" || tipo == "Musica")
             resultados.AddRange(_context.Musicas
@@ -66,13 +66,8 @@ public class PesquisaController : Controller
                 .OrderBy(a => a.NomeAutor).Take(15)
                 .Select(a => new MidiaViewModel { Nome = a.NomeAutor, Tipo = "Autor" }));
 
-        if (tipo == "" || tipo == "Playlist")
-            resultados.AddRange(_context.Playlists
-                .Where(p => p.Visibilidade == true && p.Excluido != true
-                    && (p.Nome.Contains(busca) || (p.Descricao ?? "").Contains(busca)))
-                .OrderBy(p => p.Nome).Take(15)
-                .Select(p => new MidiaViewModel { Nome = p.Nome, Tipo = "Playlist" }));
 
-        return PartialView("_Resultados", resultados);
+
+        return PartialView("_Resultado", resultados);
     }
 }
