@@ -1,9 +1,9 @@
 //
-
+var audio = new Audio();
 var ListaExecucao = [];
 var PosExecucao = 0;
 var TipoAtual;
-
+let Pausado = true;
 // CONTROLE VISUALIDADE
 
 botaoEsconder = document.getElementById("botao-minimizar");
@@ -16,7 +16,11 @@ campoLetras = document.getElementById("campo-letras");
 campoNomeAutor = document.getElementById("titulo-autor");
 campoNomeMusica = document.getElementById("titulo-musica");
 
+inpPorcentagem = document.getElementById("inpPorcento");
 
+audio.addEventListener('timeupdate', () => {
+  inpPorcentagem.value = (audio.currentTime / audio.duration) * 100;
+})
 
 botaoEsconder.addEventListener("click", function () {
     aside.classList.add("oculto");
@@ -30,7 +34,7 @@ botaoMostrar.addEventListener("click", function () {
 
 async function AlternarOculto(_id, _tipo) {
     ListaExecucao.push(_id);
-    PosExecucao = ListaExecucao.length;
+    PosExecucao = ListaExecucao.length -1;
     botaoMostrar.classList.add("oculto");
     aside.classList.remove("oculto");
 
@@ -47,6 +51,7 @@ async function MudarCapaPlayer(_id, _tipo) {
     capaPlayer.setAttribute("src", data.caminhoImagem);
   AtualizarLetras(_id, _tipo);
   AtualizarInfoPlayer(_id, _tipo);
+  CarregarMusica(_id);
 }
 
 async function GetMediaInfo(_id, _tipo) {
@@ -68,6 +73,12 @@ async function GetMediaInfo(_id, _tipo) {
     return await response.json()
 }
 
+function CarregarMusica(_id) {
+  console.log(`/audio/${_id}.mp3`);
+  audio.src = `/audio/21.mp3`;
+  audio.play();
+  Pausado = false;
+}
 
 //CONTROLE MIDIA
 
@@ -93,7 +104,25 @@ async function Retardar() {
 
 }
 
-function PausarRetomar() { }
+function PausarRetomar() {
+  if (!Pausado) {
+    audio.pause();
+    console.log("Pausando");
+    Pausado = true;
+  }
+  else
+  {
+    console.log("Tocndo");
+    audio.play();
+    Pausado = false;
+  }
+}
+
+function PorcentagemSom() {
+  porcento = inpPorcentagem.value;
+  console.log(porcento);
+  audio.currentTime = (porcento / 100) * audio.duration;
+}
 
 // LETRAS
 
