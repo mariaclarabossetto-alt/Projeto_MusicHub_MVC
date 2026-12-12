@@ -121,7 +121,7 @@ public class HomeController : Controller
                     Tipo = tipo,
                     Id = id,
                     Nome = _context.Musicas.First(a => a.IdMusica == id).NomeMusica,
-                    Autor = GetArtists(id),
+                    Autor = GetArtists(_context.Albuns.FirstOrDefault(a => a.IdMusica.Any(m => m.IdMusica == id)).IdAlbuns),
                     CaminhoImagem = _context.Albuns.FirstOrDefault(a => a.IdMusica.Any(m => m.IdMusica == id)).CaminhoImagem,
                     CaminhoAudio = _context.Musicas.First(a => a.IdMusica == id).CaminhoAudio
                 };

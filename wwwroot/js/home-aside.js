@@ -13,9 +13,8 @@ botaoMostrar = document.getElementById("botao-mostrar");
 capaPlayer = document.getElementById("capa-player");
 campoLetras = document.getElementById("campo-letras");
 
-campoNomeAutor
-campoNomeMusica
-campoNomeAlbum
+campoNomeAutor = document.getElementById("titulo-autor");
+campoNomeMusica = document.getElementById("titulo-musica");
 
 
 
@@ -46,7 +45,8 @@ async function MudarCapaPlayer(_id, _tipo) {
     console.log(data);
 
     capaPlayer.setAttribute("src", data.caminhoImagem);
-    AtualizarLetras(_id, _tipo);
+  AtualizarLetras(_id, _tipo);
+  AtualizarInfoPlayer(_id, _tipo);
 }
 
 async function GetMediaInfo(_id, _tipo) {
@@ -98,17 +98,17 @@ function PausarRetomar() { }
 // LETRAS
 
 async function AtualizarLetras(_id, _tipo) {
-    const request = await fetch(`/letras/${_tipo}/${_id}`);
+    const request = await fetch(`/letras/${_id}.txt`);
     const file = await request.text();
     console.log(request);
     console.log(file);
-    if (_tipo == "Album") {
+    if (_tipo == "Musica") {
         campoLetras.innerHTML = file;
     }
 }
 
 async function AtualizarInfoPlayer(_id, _tipo){
-    let data = await GetMediaInfo;
-
-
+  let data = await GetMediaInfo(_id, _tipo);
+  campoNomeAutor.innerHTML = data.autor;
+  campoNomeMusica.innerHTML = data.nome;
 }
