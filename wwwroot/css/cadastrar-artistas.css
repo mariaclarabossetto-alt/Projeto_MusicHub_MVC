@@ -177,23 +177,3 @@ section {
     filter: brightness(1.1);
 }
 
-/* MENSAGENS DE VALIDAÇÃO */
-.mensagem-erro {
-    color: #ff5252;
-    font-size: 0.85rem;
-    margin-top: 5px;
-}
-
-.dados input.input-validation-error {
-    border: 1px solid #ff5252;
-}
-
-.field-validation-valid,
-.validation-summary-valid {
-    display: none;
-}
-
-.mensagem-sucesso {
-    color: #6dd69a;
-    margin-top: 20px;
-}

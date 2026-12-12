@@ -278,7 +278,6 @@ body>main {
     color: var(--cor-texto);
     font-size: 25px;
     line-height: 0;
-    padding-bottom: 4px;
     list-style: none;
     cursor: pointer;
     transition: color 0.2s;
@@ -568,4 +567,41 @@ body>main {
     .filtros-pesquisa { grid-column: 2; grid-row: 2; }
     .cabecalho__perfil { grid-column: 1 / -1; }
     .cabecalho__pesquisa input { min-width: 0; padding-left: 4px; }
+}
+
+/* MENSAGENS DE VALIDAÇÃO */
+.mensagem-erro {
+    color: #ff5252;
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+.dados input.input-validation-error {
+    border: 1px solid #ff5252;
+}
+
+.field-validation-valid,
+.validation-summary-valid {
+    display: none;
+}
+
+.mensagem-sucesso {
+    color: #6dd69a;
+    margin-top: 20px;
+}
+
+.titulo a{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    border: 2px solid currentColor;
+    border-radius: var(--raio-campo);
+
+    color: var(--cor-texto);
+    text-decoration: none;
 }
