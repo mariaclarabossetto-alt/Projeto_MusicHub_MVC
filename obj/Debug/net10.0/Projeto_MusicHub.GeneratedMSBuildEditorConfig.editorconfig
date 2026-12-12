@@ -35,8 +35,24 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5pc3RyYWRvckNBXENhZGFzdHJhckFydGlzdGFzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/michael/Documents/code/Projeto_MusicHub_MVC/Views/Home/Albuns.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxBbGJ1bnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/michael/Documents/code/Projeto_MusicHub_MVC/Views/Home/Artistas.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxBcnRpc3Rhcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/michael/Documents/code/Projeto_MusicHub_MVC/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/michael/Documents/code/Projeto_MusicHub_MVC/Views/Home/Playlists.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQbGF5bGlzdHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/michael/Documents/code/Projeto_MusicHub_MVC/Views/Home/Podcasts.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQb2RjYXN0cy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/michael/Documents/code/Projeto_MusicHub_MVC/Views/Login/Index.cshtml]

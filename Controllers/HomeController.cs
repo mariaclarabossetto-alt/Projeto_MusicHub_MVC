@@ -56,7 +56,7 @@ public class HomeController : Controller
                 Id = a.IdArtista,
                 Nome = a.NomeAutor,
                 Autor = null,
-                CaminhoImagem = null // TROCAR APOS ATUALIZAO PQ TA FALTANDO
+                CaminhoImagem = a.CaminhoImagem
             };
             artistaList.Add(model);
         }
@@ -76,6 +76,84 @@ public class HomeController : Controller
         }
         ViewBag.PodcastsIndex = podcastList;
         return View();
+    }
+
+    public async Task<IActionResult> Albuns()
+    {
+
+        List<MidiaViewModel> albumList = new();
+
+        List <Albuns> protoAlbuns = _context.Albuns.ToList();
+
+
+        foreach(Albuns a in protoAlbuns){
+            MidiaViewModel model = new MidiaViewModel
+            {
+                Tipo = "Album",
+                Id = a.IdAlbuns,
+                Nome = a.Nome,
+                Autor = GetArtists(a.IdAlbuns),
+                CaminhoImagem = a.CaminhoImagem,
+                Genero = a.Genero
+            };
+            albumList.Add(model);
+        }
+
+        return View(albumList);
+    }
+
+    public async Task<IActionResult> Artistas()
+    {
+
+
+        List<MidiaViewModel> artistaList = new();
+        foreach (Artistas a in _context.Artistas.ToList())
+        {
+            MidiaViewModel model = new MidiaViewModel
+            {
+                Tipo = "Artista",
+                Id = a.IdArtista,
+                Nome = a.NomeAutor,
+                Autor = null,
+                CaminhoImagem = a.CaminhoImagem
+            };
+            artistaList.Add(model);
+        }
+
+
+            List<MidiaViewModel> recomendados = new();
+            for (int i = 0; i < 5; i++){
+                var rand = new Random();
+                int pos = rand.Next(0, 10);
+                recomendados.Add(artistaList.ElementAt(pos));
+            }
+            ViewBag.ArtistasRecomendados = recomendados;
+            return View(artistaList);
+    }
+
+    public async Task<IActionResult> Playlists()
+    {
+        return View();
+    }
+
+    public async Task<IActionResult> Podcasts()
+    {
+
+        List<MidiaViewModel> podcastList = new();
+        foreach (Podcasts p in _context.Podcasts.ToList())
+        {
+            MidiaViewModel model = new MidiaViewModel
+            {
+                Tipo = "Podcast",
+                Id = p.IdPodcast,
+                Nome = p.Nome,
+                CaminhoImagem = p.CaminhoImagem
+            };
+            podcastList.Add(model);
+        }
+        ViewBag.PodcastsIndex = podcastList;
+
+        return View(podcastList);
     }
 
     private string GetArtists(int idAlbum)
