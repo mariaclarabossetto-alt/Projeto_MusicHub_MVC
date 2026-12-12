@@ -18,7 +18,7 @@
 
 <main class="album">
     <div class="album__cabecalho titulo">
-        <a href="../TelaInicialAdm/Artistas/Artistas.html">
+        <a asp-controller="Home" asp-action="Index">
 
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -29,10 +29,8 @@
         </a>
         <h1 class="album__titulo">Adicionar Novo Álbum</h1>
     </div>
-    <form asp-controller="Album" asp-action="Cadastrar" method="post" enctype="multipart/form-data"
+    <form asp-controller="Album" asp-action="Adicionar" method="post" enctype="multipart/form-data"
           class="album__formulario" id="form-album">
-        <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
-
         <article>
             <span class="add-imagem">
 
@@ -57,6 +55,8 @@
 
 
         <div class="album__dados">
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro" role="alert"></div>
+
             <div class="album__campo">
                 <label for="nome-album">Nome do álbum:</label>
                 <input asp-for="Nome" type="text" id="nome-album" placeholder="Adicione o nome do seu álbum">
@@ -76,7 +76,7 @@
                 <div class="album__faixa-conteudo">
                     <div class="album__campo">
                         <label for="artistas-album">Nome do(s) artista(s):</label>
-                        <select asp-for="IdArtistas" id="artistas-album" multiple required
+                        <select asp-for="IdArtistas" id="artistas-album" multiple
                                 aria-describedby="artistas-ajuda">
                             @foreach (Artistas artista in (IEnumerable<Artistas>)ViewBag.Artistas)
                             {
