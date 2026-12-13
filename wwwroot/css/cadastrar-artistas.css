@@ -120,6 +120,57 @@ section {
     gap: 25px;
 }
 
+.formulario-artista__acoes {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+    width: 100%;
+}
+
+.botao-artista {
+    flex: 1;
+    min-height: 52px;
+    padding: 12px 24px;
+    border: 1px solid var(--cor-destaque);
+    border-radius: var(--raio-campo);
+    font: inherit;
+    font-size: var(--fonte-subtitulo);
+    font-weight: var(--peso-negrito);
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.botao-artista:active {
+    transform: scale(0.98);
+}
+
+.botao-artista--descartar {
+    background-color: transparent;
+    color: var(--cor-destaque);
+}
+
+.botao-artista--salvar {
+    background-color: var(--cor-destaque);
+    color: #fff;
+}
+
+.botao-artista:hover {
+    filter: brightness(1.1);
+}
+
+.botao-artista:focus-visible {
+    outline: 2px solid var(--cor-texto);
+    outline-offset: 4px;
+}
 .dados {
     display: flex;
     flex-direction: column;
