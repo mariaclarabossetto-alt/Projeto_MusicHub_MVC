@@ -13,12 +13,15 @@
         <section class="secundario-albuns">
             <h2>Musicas em alta</h2>
             <section class="caroussel caroussel-musicas">
-                @foreach (MidiaViewModel album in ViewBag.AlbunsIndex)
+                @foreach (MidiaViewModel musica in ViewBag.AlbunsIndex)
                 {
-                    <article class="capas" onclick="AlternarOculto(@album.Id, 'Album')">
-                        <img src="~/imgs/capas/aceofspades.webp" alt="">
-                        <h3>@album.Nome</h3>
-                        <p>@album.Autor</p>
+                    <article class="capas">
+                        <img src="@(musica.CaminhoImagem)" alt="" onclick="AlternarOculto(@musica.Id, 'Musica')">
+                        <h3>@musica.Nome</h3>
+                        <div class="">
+                            <p>@musica.Autor</p>
+                            <p onclick="AdicionarLista(@musica.Id, 'Musica')"><b><i class="fa-solid fa-circle-plus"></i></b></p>
+                        </div>
                     </article>
                 }
             </section>
@@ -49,8 +52,8 @@
         </section>
     </section>
 
-<partial name="_PlayerLateral"/>
+    <partial name="_PlayerLateral" />
 </main>
-@section Scripts{
+@section Scripts {
     <script src="~/js/home-aside.js"></script>
 }

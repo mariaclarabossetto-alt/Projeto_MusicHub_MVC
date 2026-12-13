@@ -15,33 +15,32 @@
         </div>
 
     </div>
-    <img src="" alt="" class="capa-album">
+    <img src="" alt="" class="capa-album" id="capa-player">
     <div class="sub-cover">
         <div class="textos-player">
-            <h2 style="font-size: 20px;"></h2>
-            <h3 style="font-size: 10px;"></h3>
+            <h2 style="font-size: 20px;" id="titulo-autor"></h2>
+            <h3 style="font-size: 10px;" id="titulo-musica"></h3>
         </div>
         <div class="icones-player">
             <i class="fa fa-download"></i>
             <i class="fa fa-circle-plus"></i>
         </div>
     </div>
-    <input type="range">
+    <input type="range" id="inpPorcento" min="0" max="100" value="0" onclick="PorcentagemSom()">
     <div class="controles-player">
-        <i class="fa-solid fa-backward" onclick="retardar()"></i>
-        <i class="fa-regular fa-circle-pause" onclick="playpause()"></i>
-        <i class="fa-solid fa-forward" onclick="avancar()"></i>
+        <i class="fa-solid fa-backward" onclick="Retardar()"></i>
+        <i class="fa-regular fa-circle-pause" onclick="PausarRetomar()"></i>
+        <i class="fa-solid fa-forward" onclick="Avancar()"></i>
     </div>
 
     <div class="letras-player">
-        <p>
-    
+        <p id="campo-letras">
+
         </p>
     </div>
-    
+
 </aside>
 
 <aside class="oculto" id="botao-mostrar">
     <i class="fa-solid fa-angle-down clicavel"></i>
 </aside>
-

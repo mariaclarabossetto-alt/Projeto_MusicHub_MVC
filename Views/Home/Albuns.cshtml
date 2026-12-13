@@ -1,0 +1,58 @@
+@using Projeto_MusicHub.ViewModels
+@model List<MidiaViewModel>
+
+@{
+    ViewData["Title"] = "Albuns";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/albuns.css">
+}
+
+    <main>
+        <section class="primario gap">
+            <section class="secundario-albuns">
+                <h2>Ultímos álbuns escutados</h2>
+                <section class="caroussel caroussel-musicas">
+                    @foreach(MidiaViewModel album in Model){
+                    <article class="capas">
+                        <img src="@album.CaminhoImagem" alt="" />
+                        <h3>@album.Nome</h3>
+                        <p>@album.Autor</p>
+                    </article>
+                    }
+                </section>
+            </section>
+        </section>
+        <section class="primario">
+            <section class="secundario-albuns">
+                <h2>Rock</h2>
+                <section class="caroussel caroussel-musicas">
+                    @foreach(MidiaViewModel album in Model ){
+                        @if(album.Genero == "Rock" || album.Genero == "Rock Progressivo" || album.Genero == "Rock Psicodélico") {
+                        <article class="capas">
+                            <img src="@album.CaminhoImagem" alt="" />
+                            <h3>@album.Nome</h3>
+                            <p>@album.Autor</p>
+                        </article>
+                        }
+                    }
+                </section>
+            </section>
+        </section>
+        <section class="primario">
+            <section class="secundario-albuns">
+                <h2>Favoritos</h2>
+                <section class="caroussel caroussel-musicas">
+                    @foreach(MidiaViewModel album in Model){
+                    <article class="capas">
+                        <img src="@album.CaminhoImagem" alt="" />
+                        <h3>@album.Nome</h3>
+                        <p>@album.Autor</p>
+                    </article>
+                    }
+                </section>
+            </section>
+        </section>
+    </main>
+</MidiaViewModel>
