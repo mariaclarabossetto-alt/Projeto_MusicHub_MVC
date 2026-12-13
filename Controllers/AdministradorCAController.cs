@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Projeto_MusicHub.Data;
 using Projeto_MusicHub.Models;
-using Microsoft.EntityFrameworkCore;
 using Projeto_MusicHub.ViewModel;
 
 namespace Projeto_MusicHub.Controllers;
@@ -15,119 +15,274 @@ public class AdministradorCAController : Controller
 
     public AdministradorCAController(
         AppDbContext context,
-        IWebHostEnvironment environment
-    )
+        IWebHostEnvironment environment)
     {
         _context = context;
         _environment = environment;
     }
 
-    //carega os artistas cadastrados no banco de dados
-    //ViewBag -> utiliza tipagem dinamica, permitindo criar e acessar as propriedades 
-
     private async Task CarregarArtistas()
     {
         ViewBag.Artistas = await _context.Artistas
-        .OrderBy(c => c.NomeAutor)
-        .ToListAsync();
+            .OrderBy(c => c.NomeAutor)
+            .ToListAsync();
     }
 
+    private static bool ExtensaoImagemValida(string fileName)
+    {
+        var extensao = Path.GetExtension(fileName).ToLowerInvariant();
+        string[] extensoesPermitidas = { ".jpg", ".jpeg", ".png", ".webp" };
+        return extensoesPermitidas.Contains(extensao);
+    }
+
+    // =====================================================================
+    // LISTAR (GET: /AdministradorCA)
+    // =====================================================================
+    [HttpGet]
+    public async Task<IActionResult> Index(string? busca)
+    {
+        var query = _context.Artistas
+            .AsNoTracking()
+            .Include(a => a.IdMusica)
+            .AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(busca))
+        {
+            query = query.Where(a =>
+                a.NomeAutor.Contains(busca) ||
+                (a.Genero != null && a.Genero.Contains(busca)) ||
+                (a.Descricao != null && a.Descricao.Contains(busca)));
+        }
+
+        var artistas = await query
+            .OrderByDescending(a => a.IdArtista)
+            .Select(a => new ArtistaListaViewModel
+            {
+                IdArtista = a.IdArtista,
+                NomeAutor = a.NomeAutor,
+                CaminhoImagem = a.CaminhoImagem,
+                Genero = a.Genero,
+                Descricao = a.Descricao,
+                QuantidadeMusicas = a.IdMusica.Count(m => m.Excluido != true)
+            })
+            .ToListAsync();
+
+        ViewBag.Busca = busca;
+        return View(artistas);
+    }
+
+    // =====================================================================
+    // CADASTRAR (GET: /AdministradorCA/CadastrarArtistas)
+    // =====================================================================
     [HttpGet]
     public async Task<IActionResult> CadastrarArtistas()
     {
-        //carrega os artistas cadastrados
         await CarregarArtistas();
-
-        //retorna a view como uma view model vazia
-        //por boas praticas é legal retornar a view model para garantir que o model seja inicializado
-        //instanciando o objeto CadastrarArtistaViewModel
         return View(new CadastrarArtistaViewModel());
     }
 
+    // =====================================================================
+    // CADASTRAR (POST: /AdministradorCA/Cadastrar)
+    // =====================================================================
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Cadastrar(CadastrarArtistaViewModel model)
     {
-        // Os campos obrigatórios são validados pelos atributos do ViewModel.
-
-        //Verifica a extenção da imagem
-        if (model.Foto != null)
+        if (model.Foto is { Length: > 0 } && !ExtensaoImagemValida(model.Foto.FileName))
         {
-            //Obtem a extenção do arquivo e converte para letras minusculas
-            var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
-
-            string[] extensoesPermitidas = { ".jpg", ".jpeg", ".png", ".webp" };
-
-            //Verifica se não existe a extensão no caminho da foto incluida
-            if (!extensoesPermitidas.Contains(extensao))
-            {
-                ModelState.AddModelError(nameof(model.Foto), "Formato de imagem inválido. Use JPG, JPEG, PNG ou WEBP.");
-
-            }
+            ModelState.AddModelError(nameof(model.Foto), "Formato de imagem inválido. Use JPG, JPEG, PNG ou WEBP.");
         }
 
-        // Verifica se existem erros de validação
         if (!ModelState.IsValid)
         {
-            //Temos que carregar os artistas novamente, pois o viewbag não mantém os dados entre as requisições
-            // Recarrega os artistas antes de retornar à página.
             await CarregarArtistas();
             return View(nameof(CadastrarArtistas), model);
         }
 
-        Artistas artista = new Artistas
+        string? caminhoImagemSalva = null;
+
+        try
         {
-            NomeAutor = model.NomeAutor!,
-            Descricao = model.Descricao,
-            Genero = model.Genero
-        };
-
-        if (model.Foto != null)
-        {
-            //Define a pasta onde as fotos seram armazenadas.
-            //_environment.WebRootPath -> retorna o caminho físico da pasta wwwrooot.
-            // Path.Combine -> combina as partes do caminho, utilizando separadores do sistema operacional.
-            //"imgs","usuarios" -> são as subpastas onde as imagens serão armazenadas.
-            // wwwroot/imgs/usuarios
-            var pasta = Path.Combine(_environment.WebRootPath, "imgs", "usuarios");
-
-            //Cria a pasta caso ela não exista
-            Directory.CreateDirectory(pasta);
-
-            // Obtem a extensão da imagem (que já validamos antes)
-            var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
-
-            // ex: 123456.png
-            var nomeArquivo = Guid.NewGuid().ToString() + extensao;
-
-            // monta o caminho completo do arquio
-            var caminho = Path.Combine(pasta, nomeArquivo);
-
-            //Salva a imagem
-            // FileStream: Classe utilizada para realizar operações de leitura e escrita em arquivos
-            // FileMode.Create: cria um novo arquivo sobreescreve um arquivo existente
-            using (var stream = new FileStream(caminho, FileMode.Create))
+            Artistas artista = new Artistas
             {
-                // CopyToAsync(stream): copia o conteudo da foto que o usuario enviou (model.Foto) enviando para o arquivo.
+                NomeAutor = model.NomeAutor!,
+                Descricao = model.Descricao,
+                Genero = model.Genero
+            };
+
+            if (model.Foto is { Length: > 0 })
+            {
+                var pasta = Path.Combine(_environment.WebRootPath, "imgs", "usuarios");
+                Directory.CreateDirectory(pasta);
+
+                var extensao = Path.GetExtension(model.Foto.FileName).ToLowerInvariant();
+                var nomeArquivo = Guid.NewGuid().ToString() + extensao;
+                var caminho = Path.Combine(pasta, nomeArquivo);
+
+                await using var stream = new FileStream(caminho, FileMode.Create);
                 await model.Foto.CopyToAsync(stream);
+
+                caminhoImagemSalva = "/imgs/usuarios/" + nomeArquivo;
+                artista.CaminhoImagem = caminhoImagemSalva;
             }
 
-            //Define o caminho da foto no banco de dados
-            artista.CaminhoImagem = "/imgs/usuarios/" + nomeArquivo;
+            _context.Artistas.Add(artista);
+            await _context.SaveChangesAsync();
 
+            TempData["Sucesso"] = "Artista cadastrado com sucesso";
+            return RedirectToAction(nameof(Index));
+        }
+        catch
+        {
+            if (!string.IsNullOrWhiteSpace(caminhoImagemSalva))
+            {
+                var arquivoOrfao = Path.Combine(_environment.WebRootPath, caminhoImagemSalva.TrimStart('/'));
+                if (System.IO.File.Exists(arquivoOrfao))
+                    System.IO.File.Delete(arquivoOrfao);
+            }
+
+            ModelState.AddModelError(string.Empty, "Erro ao salvar o artista. Tente novamente.");
+            await CarregarArtistas();
+            return View(nameof(CadastrarArtistas), model);
+        }
+    }
+
+    // =====================================================================
+    // EDITAR (GET: /AdministradorCA/Editar/5)
+    // =====================================================================
+    [HttpGet]
+    public async Task<IActionResult> Editar(int id)
+    {
+        var artista = await _context.Artistas
+            .FirstOrDefaultAsync(a => a.IdArtista == id);
+
+        if (artista == null)
+            return NotFound();
+
+        var vm = new EditarArtistaViewModel
+        {
+            IdArtista = artista.IdArtista,
+            NomeAutor = artista.NomeAutor,
+            CaminhoImagemAtual = artista.CaminhoImagem,
+            Genero = artista.Genero ?? string.Empty,
+            Descricao = artista.Descricao ?? string.Empty
+        };
+
+        return View(vm);
+    }
+
+    // =====================================================================
+    // EDITAR (POST: /AdministradorCA/Editar)
+    // =====================================================================
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Editar(EditarArtistaViewModel model)
+    {
+        var artista = await _context.Artistas
+            .FirstOrDefaultAsync(a => a.IdArtista == model.IdArtista);
+
+        if (artista == null)
+            return NotFound();
+
+        if (model.Foto is { Length: > 0 } && !ExtensaoImagemValida(model.Foto.FileName))
+        {
+            ModelState.AddModelError(nameof(model.Foto), "Formato de imagem inválido. Use JPG, JPEG, PNG ou WEBP.");
         }
 
-        //Adiciona o artista ao contexto
-        _context.Artistas.Add(artista);
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
 
-        //Salva o artista no banco de dados
-        await _context.SaveChangesAsync();
+        string? novaImagemSalva = null;
 
-        //Armazena uma mensagem temporaria de sucesso
-        //Podemos estilizar depois
-        TempData["Sucesso"] = "Artista cadastrado com sucesso";
+        try
+        {
+            artista.NomeAutor = model.NomeAutor;
+            artista.Genero = model.Genero;
+            artista.Descricao = model.Descricao;
 
-        return RedirectToAction(nameof(CadastrarArtistas));
+            if (model.Foto is { Length: > 0 })
+            {
+                var pasta = Path.Combine(_environment.WebRootPath, "imgs", "usuarios");
+                Directory.CreateDirectory(pasta);
 
+                var extensao = Path.GetExtension(model.Foto.FileName).ToLowerInvariant();
+                var nomeArquivo = Guid.NewGuid().ToString() + extensao;
+                var caminho = Path.Combine(pasta, nomeArquivo);
+
+                await using var stream = new FileStream(caminho, FileMode.Create);
+                await model.Foto.CopyToAsync(stream);
+
+                novaImagemSalva = "/imgs/usuarios/" + nomeArquivo;
+
+                if (!string.IsNullOrWhiteSpace(artista.CaminhoImagem) && artista.CaminhoImagem.StartsWith("/"))
+                {
+                    var caminhoAntigo = Path.Combine(_environment.WebRootPath, artista.CaminhoImagem.TrimStart('/'));
+                    if (System.IO.File.Exists(caminhoAntigo))
+                        System.IO.File.Delete(caminhoAntigo);
+                }
+
+                artista.CaminhoImagem = novaImagemSalva;
+            }
+
+            await _context.SaveChangesAsync();
+
+            TempData["Sucesso"] = "Artista atualizado com sucesso";
+            return RedirectToAction(nameof(Index));
+        }
+        catch
+        {
+            if (!string.IsNullOrWhiteSpace(novaImagemSalva))
+            {
+                var arquivoOrfao = Path.Combine(_environment.WebRootPath, novaImagemSalva.TrimStart('/'));
+                if (System.IO.File.Exists(arquivoOrfao))
+                    System.IO.File.Delete(arquivoOrfao);
+            }
+
+            ModelState.AddModelError(string.Empty, "Erro ao atualizar o artista. Tente novamente.");
+            return View(model);
+        }
+    }
+
+    // =====================================================================
+    // EXCLUIR (POST: /AdministradorCA/Excluir/5)
+    // =====================================================================
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Excluir(int id)
+    {
+        var artista = await _context.Artistas
+            .Include(a => a.IdMusica)
+            .FirstOrDefaultAsync(a => a.IdArtista == id);
+
+        if (artista != null)
+        {
+            // Impede excluir artista que ainda possui músicas ativas vinculadas
+            if (artista.IdMusica.Any(m => m.Excluido != true))
+            {
+                TempData["Erro"] = "Não é possível excluir um artista que possui músicas ativas vinculadas.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            artista.IdMusica.Clear();
+
+            var feats = await _context.Feat
+                .Where(f => f.IdArtista == id)
+                .ToListAsync();
+
+            if (!string.IsNullOrWhiteSpace(artista.CaminhoImagem) && artista.CaminhoImagem.StartsWith("/"))
+            {
+                var caminhoFoto = Path.Combine(_environment.WebRootPath, artista.CaminhoImagem.TrimStart('/'));
+                if (System.IO.File.Exists(caminhoFoto))
+                    System.IO.File.Delete(caminhoFoto);
+            }
+
+            _context.Artistas.Remove(artista);
+            await _context.SaveChangesAsync();
+            TempData["Sucesso"] = "Artista excluído com sucesso";
+        }
+
+        return RedirectToAction(nameof(Index));
     }
 }

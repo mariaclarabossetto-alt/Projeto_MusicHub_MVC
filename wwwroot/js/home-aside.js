@@ -4,6 +4,7 @@ var ListaExecucao = [];
 var PosExecucao = 0;
 var TipoAtual;
 let Pausado = true;
+const iconePausa = document.getElementById("icone-pause");
 // CONTROLE VISUALIDADE
 
 botaoEsconder = document.getElementById("botao-minimizar");
@@ -105,16 +106,29 @@ async function Retardar() {
 }
 
 function PausarRetomar() {
+  const botao = document.getElementById("botao-pausar");
+  // Busca a tag <img> dentro do botão (ou usa a variável global iconePausa, se preferir)
+  const icone = botao?.querySelector("img") || iconePausa;
+
   if (!Pausado) {
     audio.pause();
-    console.log("Pausando");
     Pausado = true;
+    if (icone) icone.src = "/imgs/Imagens/Icone_play.svg"; // <-- Ajuste o nome do arquivo de play se for diferente
+    if (botao) botao.setAttribute("aria-label", "Retomar música");
+  } else {
+    audio.play().then(() => {
+      Pausado = false;
+      if (icone) icone.src = "/imgs/Imagens/Icone_pausa.svg";
+      if (botao) botao.setAttribute("aria-label", "Pausar música");
+    }).catch(() => {
+      Pausado = true;
+    });
   }
-  else
-  {
-    console.log("Tocndo");
-    audio.play();
-    Pausado = false;
+
+  botao?.classList.remove("animacao-pausa");
+  if (botao) {
+    void botao.offsetWidth;
+    botao.classList.add("animacao-pausa");
   }
 }
 

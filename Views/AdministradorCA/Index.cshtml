@@ -1,0 +1,102 @@
+@model IEnumerable<Projeto_MusicHub.ViewModel.ArtistaListaViewModel>
+
+@{
+    ViewData["Title"] = "Artistas";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/musicas-lista.css" asp-append-version="true" />
+}
+
+<main class="musicas-lista">
+    <div class="musicas-lista__topo">
+        <div class="musicas-lista__titulo-grupo">
+            <a class="musicas-lista__voltar" asp-controller="Home" asp-action="Index" aria-label="Voltar para o início">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="m14 5-7 7 7 7" />
+                </svg>
+            </a>
+            <h1 class="musicas-lista__titulo">Artistas Cadastrados</h1>
+        </div>
+
+        <a class="musicas-lista__botao-novo" asp-controller="AdministradorCA" asp-action="CadastrarArtistas">
+            + Novo Artista
+        </a>
+    </div>
+
+    @if (TempData["Erro"] is string erro)
+    {
+        <p class="musicas-lista__vazio" role="alert">@erro</p>
+    }
+
+    <form class="musicas-lista__filtro" asp-controller="AdministradorCA" asp-action="Index" method="get">
+        <input class="musicas-lista__filtro-input" type="search" name="busca" value="@ViewBag.Busca"
+               placeholder="Buscar por nome do artista, gênero ou descrição..." />
+        <button class="musicas-lista__filtro-botao" type="submit">Buscar</button>
+    </form>
+
+    <div class="musicas-lista__tabela-container">
+        @if (!Model.Any())
+        {
+            <p class="musicas-lista__vazio">Nenhum artista encontrado.</p>
+        }
+        else
+        {
+            <table class="musicas-lista__tabela">
+                <thead>
+                    <tr>
+                        <th>Foto</th>
+                        <th>Artista</th>
+                        <th>Gênero</th>
+                        <th>Descrição</th>
+                        <th>Músicas</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @if (!string.IsNullOrWhiteSpace(item.CaminhoImagem))
+                                {
+                                    <img src="@item.CaminhoImagem" alt="Foto de @item.NomeAutor"
+                                         style="width: 48px; height: 48px; object-fit: cover; border-radius: 50%;" />
+                                }
+                                else
+                                {
+                                    <span>Sem foto</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="musicas-lista__nome-grupo">
+                                    <span class="musicas-lista__nome">@item.NomeAutor</span>
+                                </div>
+                            </td>
+                            <td>@(item.Genero ?? "-")</td>
+                            <td>@(string.IsNullOrWhiteSpace(item.Descricao) ? "-" : item.Descricao)</td>
+                            <td>@item.QuantidadeMusicas</td>
+                            <td>
+                                <div class="musicas-lista__acoes">
+                                    <a class="musicas-lista__acao musicas-lista__acao--editar"
+                                       asp-controller="AdministradorCA" asp-action="Editar" asp-route-id="@item.IdArtista">
+                                        Editar
+                                    </a>
+                                    <form asp-controller="AdministradorCA" asp-action="Excluir" asp-route-id="@item.IdArtista"
+                                          method="post" data-nome="@item.NomeAutor"
+                                          onsubmit="return confirm('Deseja realmente excluir ' + this.dataset.nome + '?');">
+                                        <button type="submit" class="musicas-lista__acao musicas-lista__acao--excluir">
+                                            Excluir
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</main>
