@@ -36,10 +36,8 @@
                        accept=".jpg,.jpeg,.png,.webp">
 
                 <label for="foto" class="campo-foto" id="campo-foto">
-                    <img id="preview" class="preview-imagem"
-                         src="@(temCapaAtual ? Model.CaminhoImagemAtual : "")"
-                         style="@(temCapaAtual ? "display: block;" : "")"
-                         alt="Capa atual do álbum">
+                    <img id="preview" class="preview-imagem" src="@(temCapaAtual ? Model.CaminhoImagemAtual : "")"
+                         style="@(temCapaAtual ? "display: block;" : "")" alt="Capa atual do álbum">
 
                     <div id="conteudo-imagem" style="@(temCapaAtual ? "display: none;" : "")">
                         <img class="icone-imagem" src="~/imgs/Imagens/Icone_adic_imagem.svg" alt="Ícone de foto">
@@ -74,8 +72,7 @@
                 <div class="album__faixa-conteudo">
                     <div class="album__campo">
                         <label for="artistas-album">Nome do(s) artista(s):</label>
-                        <select asp-for="IdArtistas" id="artistas-album" multiple
-                                aria-describedby="artistas-ajuda">
+                        <select asp-for="IdArtistas" id="artistas-album" multiple aria-describedby="artistas-ajuda">
                             @foreach (Artistas artista in (IEnumerable<Artistas>)ViewBag.Artistas)
                             {
                                 <option value="@artista.IdArtista"
@@ -131,12 +128,14 @@
                 </div>
             </details>
 
-            <div class="album__acoes">
-                <button class="album__salvar" type="submit">Salvar alterações</button>
-                <a class="album__cancelar" asp-controller="Album" asp-action="Index"
-                   style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
-                    Cancelar
+            <div class="formulario-podcast__acoes">
+                <a class="botao-podcast botao-podcast--descartar" asp-controller="Album"
+                   asp-action="Index">
+                    Descartar
                 </a>
+                <button type="submit" class="botao-podcast botao-podcast--salvar">
+                    Salvar
+                </button>
             </div>
         </div>
     </form>

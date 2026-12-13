@@ -31,13 +31,12 @@
         <article>
             <span class="add-imagem">
 
-                <input asp-for="Foto" class="selecionar-foto" type="file" id="foto" form="form-usuario" accept=".jpg,.jpeg,.png,.webp">
+                <input asp-for="Foto" class="selecionar-foto" type="file" id="foto" form="form-usuario"
+                       accept=".jpg,.jpeg,.png,.webp">
 
                 <label for="foto" class="campo-foto" id="campo-foto">
-                    <img id="preview" class="preview-imagem"
-                         src="@(temFotoAtual ? Model.CaminhoFotoAtual : "")"
-                         style="@(temFotoAtual ? "display: block;" : "")"
-                         alt="Foto atual do usuário">
+                    <img id="preview" class="preview-imagem" src="@(temFotoAtual ? Model.CaminhoFotoAtual : "")"
+                         style="@(temFotoAtual ? "display: block;" : "")" alt="Foto atual do usuário">
                     <div id="conteudo-imagem" style="@(temFotoAtual ? "display: none;" : "")">
                         <img class="icone-imagem" src="~/imgs/Imagens/Icone_adicionar_usuario.svg" alt="Icone de foto">
                         <p>Alterar Foto</p>
@@ -51,7 +50,8 @@
 
         </article>
 
-        <form asp-controller="Usuario" asp-action="Editar" method="post" enctype="multipart/form-data" class="form" id="form-usuario">
+        <form asp-controller="Usuario" asp-action="Editar" method="post" enctype="multipart/form-data" class="form"
+              id="form-usuario">
             <input asp-for="IdUsuario" type="hidden" />
             <input asp-for="CaminhoFotoAtual" type="hidden" />
 
@@ -107,7 +107,15 @@
 
             </div>
 
-            <button class="botao" type="submit">Salvar alterações</button>
+            <div class="formulario-podcast__acoes">
+                <a class="botao-podcast botao-podcast--descartar" asp-controller="Usuario"
+                   asp-action="Index">
+                    Descartar
+                </a>
+                <button type="submit" class="botao-podcast botao-podcast--salvar">
+                    Salvar
+                </button>
+            </div>
 
         </form>
 

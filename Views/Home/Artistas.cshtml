@@ -8,31 +8,34 @@
     <link rel="stylesheet" href="~/css/artistas.css">
 }
 
-    <main>
-        <section class="primario gap">
-            <section class="secundario-albuns">
-                <h2>Artistas Populares</h2>
-                <section class="caroussel caroussel-musicas">
-                    @foreach(MidiaViewModel album in Model){
+   <main>
+    <section class="primario gap">
+        <section class="secundario-albuns">
+            <h2>Artistas Populares</h2>
+            <section class="caroussel caroussel-artistas">
+                @foreach (MidiaViewModel album in Model)
+                {
                     <article class="capas">
-                        <img src="@album.CaminhoImagem" alt="" />
+                        <img src="@album.CaminhoImagem" alt="@album.Nome" />
                         <h3>@album.Nome</h3>
                     </article>
-                    }
-                </section>
+                }
             </section>
         </section>
-        <section class="primario">
-            <section class="secundario-albuns">
-                <h2>Recomendações</h2>
-                <section class="caroussel caroussel-musicas">
-                    @foreach(MidiaViewModel album in ViewBag.ArtistasRecomendados){
+    </section>
+
+    <section class="primario">
+        <section class="secundario-albuns">
+            <h2>Recomendações</h2>
+            <section class="caroussel caroussel-artistas">
+                @foreach (MidiaViewModel album in ViewBag.ArtistasRecomendados)
+                {
                     <article class="capas">
-                        <img src="@album.CaminhoImagem" alt="" />
+                        <img src="@album.CaminhoImagem" alt="@album.Nome" />
                         <h3>@album.Nome</h3>
                     </article>
-                    }
-                </section>
+                }
             </section>
-    </main>
-</MidiaViewModel>
+        </section>
+    </section>
+</main>

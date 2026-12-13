@@ -8,12 +8,12 @@ using Projeto_MusicHub.ViewModel;
 namespace Projeto_MusicHub.Controllers;
 
 [Authorize(Roles = "Administrador")]
-public class AdministradorCAController : Controller
+public class ArtistaController : Controller
 {
     private readonly AppDbContext _context;
     private readonly IWebHostEnvironment _environment;
 
-    public AdministradorCAController(
+    public ArtistaController(
         AppDbContext context,
         IWebHostEnvironment environment)
     {

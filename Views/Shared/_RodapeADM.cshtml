@@ -3,17 +3,20 @@
     <nav class="rodape__navegacao" aria-label="Navegação principal">
         <ul class="rodape__lista">
           <li>
-                <a class="rodape__link" href="/Home/Albuns">Álbuns</a>
+                <a class="rodape__link" asp-controller="Album" asp-action="Index">Álbuns</a>
             </li>
 
             <li>
-                <a class="rodape__link" href="/Home/Artistas">Artistas</a>
+                <a class="rodape__link" asp-controller="Artista" asp-action="Index">Artistas</a>
             </li>
 
             <li>
-                <a class="rodape__link" href="/home/Podcasts">Podcasts</a>
+                <a class="rodape__link" asp-controller="Podcast" asp-action="Index">Podcasts</a>
             </li>
 
+            <li>
+                <a class="rodape__link" asp-controller="Musicas" asp-action="Index">Músicas</a>
+            </li>
 
             <li>
                 <details class="rodape__cadastros">
@@ -24,7 +27,7 @@
                     <div class="rodape__painel">
                         <ul class="rodape__opcoes">
                             <li>
-                                  <a asp-controller="AdministradorCA" asp-action="CadastrarArtistas">Adicionar Artista</a>
+                                  <a asp-controller="Artista" asp-action="CadastrarArtistas">Adicionar Artista</a>
                             </li>
 
                             <li>
@@ -36,7 +39,7 @@
                             </li>
 
                             <li>
-                                <a href="~/~/Tela Adicionar Podcast/adicionar-podcast.html">Adicionar Podcast</a>
+                                <a asp-controller="Podcast" asp-action="AdicionarPodcast">Adicionar Podcast</a>
                             </li>
 
                             <li>

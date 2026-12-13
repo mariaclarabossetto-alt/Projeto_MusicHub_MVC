@@ -40,64 +40,65 @@
                 <div class="capa-podcast__seletor">
                     <input type="file" class="capa-podcast__arquivo" id="capa-podcast" asp-for="Capa" accept="image/*"
                            aria-describedby="ajuda-capa">
-                    <label for="capa-podcast" class="capa-podcast__area @(temCapaAtual ? "capa-podcast__area--preenchida" : "")" id="area-capa">
+                    <label for="capa-podcast"
+                           class="capa-podcast__area @(temCapaAtual ? "capa-podcast__area--preenchida" : "")"
+                           id="area-capa">
                         <img id="preview-capa" src="@srcCapaAtual" alt="Pré-visualização da capa">
                         <span class="capa-podcast__chamada" id="nome-capa"
                               style="@(temCapaAtual ? "display: none;" : "")">Alterar imagem</span>
-                        <span id="ajuda-capa" class="ajuda-capa"
-                              style="@(temCapaAtual ? "display: none;" : "")">Clique para selecionar uma nova foto</span>
-                    </label>
+                        <span id="ajuda-capa" class="ajuda-capa" style="@(temCapaAtual ? "display: none;" : "")">Clique
+                            para selecionar uma nova foto</span>
+                        </label>
+                    </div>
+                    <span asp-validation-for="Capa" class="text-danger"></span>
                 </div>
-                <span asp-validation-for="Capa" class="text-danger"></span>
+
+                <div class="formulario-podcast__dados">
+                    <div class="campo">
+                        <label asp-for="Nome">Nome do podcast</label>
+                        <input type="text" id="nome-podcast" asp-for="Nome" placeholder="Adicione o nome do seu podcast"
+                               required>
+                        <span asp-validation-for="Nome" class="text-danger"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label asp-for="Descricao">Descrição:</label>
+                        <textarea asp-for="Descricao" id="descricao-podcast" aria-describedby="ajuda-descricao"
+                                  placeholder="Adicione uma descrição para seu podcast." rows="4" maxlength="70"></textarea>
+                        <small class="campo__ajuda" id="ajuda-descricao">Máximo de 70 caracteres</small>
+                        <span asp-validation-for="Descricao" class="text-danger"></span>
+                    </div>
+                </div>
             </div>
 
-            <div class="formulario-podcast__dados">
-                <div class="campo">
-                    <label asp-for="Nome">Nome do podcast</label>
-                    <input type="text" id="nome-podcast" asp-for="Nome" placeholder="Adicione o nome do seu podcast"
-                           required>
-                    <span asp-validation-for="Nome" class="text-danger"></span>
-                </div>
-
-                <div class="campo">
-                    <label asp-for="Descricao">Descrição:</label>
-                    <textarea asp-for="Descricao" id="descricao-podcast" aria-describedby="ajuda-descricao"
-                              placeholder="Adicione uma descrição para seu podcast." rows="4" maxlength="70"></textarea>
-                    <small class="campo__ajuda" id="ajuda-descricao">Máximo de 70 caracteres</small>
-                    <span asp-validation-for="Descricao" class="text-danger"></span>
-                </div>
+            <div class="formulario-podcast__acoes">
+                <a class="botao-podcast botao-podcast--descartar" asp-controller="Podcast" asp-action="Index">
+                    Descartar
+                </a>
+                <button type="submit" class="botao-podcast botao-podcast--salvar">
+                    Salvar
+                </button>
             </div>
-        </div>
+        </form>
+    </main>
 
-        <div class="formulario-podcast__acoes">
-            <a class="botao-podcast botao-podcast--descartar" asp-controller="Podcast" asp-action="Index"
-               style="text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
-                Cancelar
-            </a>
-            <button type="submit" class="botao-podcast botao-podcast--salvar">
-                Salvar alterações
-            </button>
-        </div>
-    </form>
-</main>
+    @section Scripts {
+        <script>
+            const inputCapa = document.getElementById('capa-podcast');
+            const previewCapa = document.getElementById('preview-capa');
+            const areaCapa = document.getElementById('area-capa');
+            const nomeCapa = document.getElementById('nome-capa');
+            const ajudaCapa = document.getElementById('ajuda-capa');
 
-@section Scripts {
-    <script>
-        const inputCapa = document.getElementById('capa-podcast');
-        const previewCapa = document.getElementById('preview-capa');
-        const areaCapa = document.getElementById('area-capa');
-        const nomeCapa = document.getElementById('nome-capa');
-        const ajudaCapa = document.getElementById('ajuda-capa');
+            inputCapa?.addEventListener('change', function (e) {
+                const file = e.target.files[0];
 
-        inputCapa?.addEventListener('change', function (e) {
-            const file = e.target.files[0];
-
-            if (file && file.type.startsWith('image/')) {
-                previewCapa.src = URL.createObjectURL(file);
-                areaCapa.classList.add('capa-podcast__area--preenchida');
-                nomeCapa.style.display = 'none';
-                ajudaCapa.style.display = 'none';
-            }
-        });
-    </script>
-}
+                if (file && file.type.startsWith('image/')) {
+                    previewCapa.src = URL.createObjectURL(file);
+                    areaCapa.classList.add('capa-podcast__area--preenchida');
+                    nomeCapa.style.display = 'none';
+                    ajudaCapa.style.display = 'none';
+                }
+            });
+        </script>
+    }

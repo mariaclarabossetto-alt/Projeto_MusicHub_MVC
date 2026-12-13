@@ -605,3 +605,208 @@ body>main {
     color: var(--cor-texto);
     text-decoration: none;
 }
+
+/* ==========================================================================
+   BOTÕES PADRONIZADOS DE FORMULÁRIO (DESCARTAR / SALVAR) - GLOBAL
+   ========================================================================== */
+
+.formulario-podcast__acoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 24px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.botao-podcast {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    height: 44px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    box-sizing: border-box;
+}
+
+.botao-podcast:active {
+    transform: scale(0.98);
+}
+
+/* Botão Descartar / Cancelar */
+.botao-podcast--descartar {
+    background-color: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+}
+
+.botao-podcast--descartar:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+/* Botão Salvar */
+.botao-podcast--salvar {
+    background-color: #1db954; /* Cor principal de destaque (ajuste se usar azul/roxo do seu tema) */
+    border: 1.5px solid #1db954;
+    color: #ffffff;
+}
+
+.botao-podcast--salvar:hover {
+    filter: brightness(1.08);
+    color: #ffffff;
+}
+
+/* CARROSSEL */
+
+.primario {
+    min-width: 0;
+    overflow-x: hidden !important;
+}
+
+.caroussel {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.caroussel:hover {
+    scrollbar-color: var(--cor-texto) transparent;
+}
+
+.caroussel::-webkit-scrollbar {
+    height: 6px;
+}
+
+.caroussel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.caroussel::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 10px;
+}
+
+.caroussel:hover::-webkit-scrollbar-thumb {
+    background: var(--cor-texto);
+}
+
+.caroussel::-webkit-scrollbar-corner {
+    display: none;
+}
+
+.letras-player {
+    overflow-x: hidden !important;
+    overflow-y: auto;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.letras-player:hover {
+    scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
+}
+
+.letras-player::-webkit-scrollbar {
+    width: 5px;
+    height: 0;
+}
+
+.letras-player::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.letras-player::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 10px;
+}
+
+.letras-player:hover::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.45);
+}
+
+.letras-player::-webkit-scrollbar-corner {
+    display: none;
+}
+
+#campo-letras {
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+}
+
+
+main:has(.music-player-lateral) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: stretch !important;
+}
+
+aside.music-player-lateral,
+.music-player-lateral {
+    width: 300px !important;
+    min-width: 300px !important;
+    max-width: 300px !important;
+    box-sizing: border-box !important;
+    padding: 20px 40px !important;
+    margin: 10px 10px 10px 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+aside.music-player-lateral.oculto,
+.music-player-lateral.oculto {
+    display: none !important;
+}
+
+.music-player-lateral > * {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.music-player-lateral img.capa-album,
+.music-player-lateral img {
+    width: 220px !important;
+    max-width: 100% !important;
+    height: auto !important;
+}
+
+.letras-player {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+#campo-letras {
+    width: 100% !important;
+    max-width: 100% !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+}
+
+.caroussel-artistas .capas img,
+.capas img[src*="artista" i],
+.capas img[src*="Artista" i],
+img.foto-artista {
+    border-radius: 50% !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+}
