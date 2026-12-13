@@ -1,3 +1,4 @@
+
 @model EditarPerfilViewModel
 @{
     ViewData["Title"] = "Seu Perfil";
@@ -10,26 +11,34 @@
 <main class="conteudo-principal">
     <form asp-controller="Perfil" asp-action="Index" method="post" enctype="multipart/form-data" class="profile-container">
         
-            
         <!-- Foto de Perfil -->
         <div class="foto-perfil">
-            <label for="foto-input" class="botao-editar" title="Alterar foto">
-                @if (!string.IsNullOrEmpty(Model.CaminhoFoto))
-                    {
-                        <i class="fa-solid fa-pencil"></i>
-                        <img src="@Url.Content(Model.CaminhoFoto)" class="foto-atual" alt="Foto do usuário">
-                    }
-                    else
-                    {
-                        <i class="fa-solid fa-pencil"></i>
-                        <p>Adicionar foto</p>
-                        <span>Clique para selecionar uma imagem</span>
-                    }
+            @{
+                bool temFoto = !string.IsNullOrEmpty(Model.CaminhoFoto);
+            }
 
+            <!-- Imagem (sempre existe no HTML para o JS poder preencher) -->
+            <img id="foto-preview" 
+                 src="@(temFoto ? Url.Content(Model.CaminhoFoto) : "")" 
+                 class="foto-avatar @(temFoto ? "" : "oculto")" 
+                 alt="Foto do usuário" />
+
+            <!-- Placeholder caso ainda não tenha foto -->
+            <div id="foto-placeholder" class="foto-placeholder @(temFoto ? "oculto" : "")">
+                <i class="fa-solid fa-user"></i>
+                <span>Adicionar foto</span>
+            </div>
+
+            <!-- Botão do Lápis -->
+            <label for="foto-input" class="botao-editar" title="Alterar foto">
+                <i class="fa-solid fa-pencil"></i>
             </label>
+
             <input type="file" asp-for="CaminhoFoto" id="foto-input" accept=".jpg,.jpeg,.png,.webp" />
         </div>
+
         <div class="mensagem-erro" asp-validation-summary="All"></div>
+
         <!-- Campos em 2 Colunas -->
         <div class="formulario-usuario">
             <!-- Coluna Esquerda: Dados Pessoais -->
@@ -83,3 +92,7 @@
 
     </form>
 </main>
+
+@section Scripts {
+    <script src="~/js/tela-perfil.js"></script>
+}
