@@ -1,9 +1,11 @@
 //
 var audio = new Audio();
 var ListaExecucao = [];
+var TiposExecucao = [];
 var PosExecucao = 0;
 var TipoAtual;
 let Pausado = true;
+let musicaAtualId = null;
 // CONTROLE VISUALIDADE
 
 botaoEsconder = document.getElementById("botao-minimizar");
@@ -19,39 +21,41 @@ campoNomeMusica = document.getElementById("titulo-musica");
 inpPorcentagem = document.getElementById("inpPorcento");
 
 audio.addEventListener('timeupdate', () => {
-  inpPorcentagem.value = (audio.currentTime / audio.duration) * 100;
-})
+  if (inpPorcentagem && Number.isFinite(audio.duration) && audio.duration > 0) inpPorcentagem.value = (audio.currentTime / audio.duration) * 100;
+});
 
-botaoEsconder.addEventListener("click", function () {
+botaoEsconder?.addEventListener("click", function () {
     aside.classList.add("oculto");
     botaoMostrar.classList.remove("oculto");
 })
 
-botaoMostrar.addEventListener("click", function () {
+botaoMostrar?.addEventListener("click", function () {
     botaoMostrar.classList.add("oculto");
     aside.classList.remove("oculto");
 })
 
 async function AlternarOculto(_id, _tipo) {
     ListaExecucao.push(_id);
-    PosExecucao = ListaExecucao.length -1;
+    TiposExecucao.push(_tipo);
+    PosExecucao = ListaExecucao.length - 1;
     botaoMostrar.classList.add("oculto");
     aside.classList.remove("oculto");
 
-    MudarCapaPlayer(_id, _tipo);
+    await MudarCapaPlayer(_id, _tipo);
 }
 
 async function MudarCapaPlayer(_id, _tipo) {
     let data = await GetMediaInfo(_id, _tipo);
 
     TipoAtual = _tipo;
+    musicaAtualId = _id;
 
     console.log(data);
 
     capaPlayer.setAttribute("src", data.caminhoImagem);
   AtualizarLetras(_id, _tipo);
   AtualizarInfoPlayer(_id, _tipo);
-  CarregarMusica(_id);
+  CarregarMusica(data.caminhoAudio);
 }
 
 async function GetMediaInfo(_id, _tipo) {
@@ -73,66 +77,96 @@ async function GetMediaInfo(_id, _tipo) {
     return await response.json()
 }
 
-function CarregarMusica(_id) {
-  console.log(`/audio/${_id}.mp3`);
-  audio.src = `/audio/21.mp3`;
-  audio.play();
-  Pausado = false;
+function CarregarMusica(caminhoAudio) {
+  if (!caminhoAudio) {
+    Pausado = true;
+    return;
+  }
+  const caminho = caminhoAudio.startsWith("/") ? caminhoAudio : `/${caminhoAudio}`;
+  const url = new URL(caminho, window.location.origin).href;
+  if (audio.src !== url) { audio.src = url; audio.load(); }
+  audio.play().then(() => { Pausado = false; }).catch(() => { Pausado = true; });
 }
 
 //CONTROLE MIDIA
 
-async function AdicionarLista(_id, _tipo) {
+async function AdicionarLista(_id, _tipo, botao) {
+    if (!_id || !_tipo) return;
     let data = await GetMediaInfo(_id, _tipo);
-    ListaExecucao.push(data.id);
-    console.log(ListaExecucao);
+    ListaExecucao.push(_id);
+    TiposExecucao.push(_tipo);
+    if (botao) {
+        botao.classList.remove("animacao-salvo");
+        void botao.offsetWidth;
+        botao.classList.add("animacao-salvo");
+        const icone = botao.querySelector("i");
+        if (icone) {
+            icone.classList.remove("fa-circle-plus");
+            icone.classList.add("fa-check");
+            setTimeout(() => {
+                icone.classList.remove("fa-check");
+                icone.classList.add("fa-circle-plus");
+            }, 1100);
+        }
+        setTimeout(() => botao.classList.remove("animacao-salvo"), 900);
+    }
 }
 
 async function Avancar() {
     if (PosExecucao + 1 <= ListaExecucao.length - 1) {
         PosExecucao++;
         console.log(PosExecucao);
-        await MudarCapaPlayer(ListaExecucao[PosExecucao], TipoAtual);
+        await MudarCapaPlayer(ListaExecucao[PosExecucao], TiposExecucao[PosExecucao] || TipoAtual);
     }
 }
 async function Retardar() {
     if (PosExecucao - 1 >= 0) {
         PosExecucao--;
         console.log(PosExecucao);
-        await MudarCapaPlayer(ListaExecucao[PosExecucao], TipoAtual);
+        await MudarCapaPlayer(ListaExecucao[PosExecucao], TiposExecucao[PosExecucao] || TipoAtual);
     }
 
 }
 
 function PausarRetomar() {
+  const botao = document.getElementById("botao-pausar");
+  const icone = botao?.querySelector("i");
   if (!Pausado) {
     audio.pause();
-    console.log("Pausando");
     Pausado = true;
+    if (icone) { icone.classList.remove("fa-pause"); icone.classList.add("fa-play"); }
+    if (botao) botao.setAttribute("aria-label", "Retomar música");
+  } else {
+    audio.play().then(() => {
+      Pausado = false;
+      if (icone) { icone.classList.remove("fa-play"); icone.classList.add("fa-pause"); }
+      if (botao) botao.setAttribute("aria-label", "Pausar música");
+    }).catch(() => { Pausado = true; });
   }
-  else
-  {
-    console.log("Tocndo");
-    audio.play();
-    Pausado = false;
-  }
+  botao?.classList.remove("animacao-pausa");
+  if (botao) { void botao.offsetWidth; botao.classList.add("animacao-pausa"); }
 }
 
 function PorcentagemSom() {
   porcento = inpPorcentagem.value;
   console.log(porcento);
-  audio.currentTime = (porcento / 100) * audio.duration;
+  if (Number.isFinite(audio.duration)) audio.currentTime = (porcento / 100) * audio.duration;
 }
 
 // LETRAS
 
 async function AtualizarLetras(_id, _tipo) {
-    const request = await fetch(`/letras/${_id}.txt`);
-    const file = await request.text();
-    console.log(request);
-    console.log(file);
-    if (_tipo == "Musica") {
-        campoLetras.innerHTML = file;
+    if (!campoLetras) return;
+    if (_tipo !== "Musica") {
+        campoLetras.textContent = "Letras não disponíveis para este conteúdo.";
+        return;
+    }
+    try {
+        const request = await fetch(`/letras/${_id}.txt`);
+        if (!request.ok) throw new Error("Arquivo de letra não encontrado.");
+        campoLetras.textContent = await request.text();
+    } catch {
+        campoLetras.textContent = "Letra não disponível.";
     }
 }
 
@@ -141,3 +175,18 @@ async function AtualizarInfoPlayer(_id, _tipo){
   campoNomeAutor.innerHTML = data.autor;
   campoNomeMusica.innerHTML = data.nome;
 }
+
+
+// Mantém o ícone sincronizado quando o áudio termina ou é pausado por outra ação.
+audio.addEventListener("pause", () => {
+    const botao = document.getElementById("botao-pausar");
+    const icone = botao?.querySelector("i");
+    if (icone) { icone.classList.remove("fa-pause"); icone.classList.add("fa-play"); }
+    if (botao) botao.setAttribute("aria-label", "Retomar música");
+});
+audio.addEventListener("play", () => {
+    const botao = document.getElementById("botao-pausar");
+    const icone = botao?.querySelector("i");
+    if (icone) { icone.classList.remove("fa-play"); icone.classList.add("fa-pause"); }
+    if (botao) botao.setAttribute("aria-label", "Pausar música");
+});

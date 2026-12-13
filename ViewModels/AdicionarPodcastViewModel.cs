@@ -4,6 +4,8 @@ namespace Projeto_MusicHub_MVC.ViewModels;
 
 public class AdicionarPodcastViewModel
 {
+    public int IdPodcast { get; set; }
+    public string? CaminhoImagemAtual { get; set; }
     [Required(ErrorMessage = "Informe o nome do podcast.")]
     [StringLength(150)]
     public string Nome { get; set; } = string.Empty;

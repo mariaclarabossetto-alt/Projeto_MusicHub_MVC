@@ -8,7 +8,7 @@
 
 <aside class="music-player-lateral oculto" id="player">
     <div class="icones-player">
-        <i class="fa-solid fa-angle-down clicavel" id="botao-minimizar"></i>
+        <button type="button" class="player-fechar" id="botao-minimizar" aria-label="Fechar player"><i class="fa-solid fa-angle-down"></i></button>
         <div>
             <i class="fa-solid fa-link"></i>
             <i class="fa-solid fa-share-nodes"></i>
@@ -23,13 +23,13 @@
         </div>
         <div class="icones-player">
             <i class="fa fa-download"></i>
-            <i class="fa fa-circle-plus"></i>
+            <button type="button" class="botao-adicionar-musica" id="adicionar-player" aria-label="Adicionar música à fila" onclick="AdicionarLista(musicaAtualId, TipoAtual, this)"><i class="fa fa-circle-plus"></i></button>
         </div>
     </div>
     <input type="range" id="inpPorcento" min="0" max="100" value="0" onclick="PorcentagemSom()">
     <div class="controles-player">
         <i class="fa-solid fa-backward" onclick="Retardar()"></i>
-        <i class="fa-regular fa-circle-pause" onclick="PausarRetomar()"></i>
+        <button type="button" class="controle-play-pause" id="botao-pausar" aria-label="Pausar música" onclick="PausarRetomar()"><i class="fa-solid fa-pause"></i></button>
         <i class="fa-solid fa-forward" onclick="Avancar()"></i>
     </div>
 
@@ -41,6 +41,4 @@
 
 </aside>
 
-<aside class="oculto" id="botao-mostrar">
-    <i class="fa-solid fa-angle-down clicavel"></i>
-</aside>
+<button type="button" class="oculto" id="botao-mostrar" aria-label="Abrir player"><i class="fa-solid fa-music"></i></button>

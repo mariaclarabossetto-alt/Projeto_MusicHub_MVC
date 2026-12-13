@@ -361,3 +361,6 @@
         padding-top: 0;
     }
 }
+.lista-cadastros, .lista-artistas-cadastrados, .albuns-cadastrados { margin: 28px 0; padding: 18px; border-radius: 12px; background: #ffffff08; }
+.lista-cadastros article, .linha-artista, .albuns-cadastrados p { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #ffffff20; }
+.lista-cadastros a, .linha-artista a, .albuns-cadastrados a { color: inherit; text-decoration: underline; }

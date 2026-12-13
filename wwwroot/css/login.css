@@ -4,6 +4,10 @@ body {
     background-size: 100% 130%;
 }
 
+.campo input {
+    border-radius: 20px;
+}
+
 section {
     display: flex;
     align-items: center;
@@ -56,7 +60,7 @@ label {
 input {
     background: linear-gradient(to right, var(--cor-barra), #4e2968);
     color: #fff;
-    border-radius: 5px;
+    border-radius: 20px;
     width: 100%;
     padding: 22px 26px;
     border: none;
@@ -87,7 +91,7 @@ input {
 
 .entrar {
     margin: 40px auto 15px auto;
-    border-radius: 5px;
+    border-radius: 20px;
     width: 350px;
     padding: 16px 22px;
     border: none;
@@ -127,7 +131,7 @@ input {
     align-items: center;
     justify-content: flex-start;
     gap: 50px;
-    border-radius: 5px;
+    border-radius: 20px;
     padding: 16px 22px;
     border: none;
     font-size: 0.9em;
@@ -145,7 +149,7 @@ input {
 .politica {
     color: var(--cor-texto);
     font-size: 0.5em;
-    margin-top: 5px;
+    margin: px;
 }
 
 ::placeholder {

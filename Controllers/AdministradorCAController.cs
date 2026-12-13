@@ -33,6 +33,16 @@ public class AdministradorCAController : Controller
     }
 
     [HttpGet]
+    public async Task<IActionResult> Index(string? busca)
+    {
+        var consulta = _context.Artistas.AsNoTracking().AsQueryable();
+        if (!string.IsNullOrWhiteSpace(busca))
+            consulta = consulta.Where(a => a.NomeAutor.Contains(busca) || (a.Genero != null && a.Genero.Contains(busca)));
+        ViewBag.Busca = busca;
+        return View(await consulta.OrderBy(a => a.NomeAutor).ToListAsync());
+    }
+
+    [HttpGet]
     public async Task<IActionResult> CadastrarArtistas()
     {
         //carrega os artistas cadastrados
@@ -42,6 +52,20 @@ public class AdministradorCAController : Controller
         //por boas praticas é legal retornar a view model para garantir que o model seja inicializado
         //instanciando o objeto CadastrarArtistaViewModel
         return View(new CadastrarArtistaViewModel());
+    }
+
+
+    [HttpGet]
+    public async Task<IActionResult> Editar(int id)
+    {
+        var artista = await _context.Artistas.FindAsync(id);
+        if (artista == null) return NotFound();
+        await CarregarArtistas();
+        return View("CadastrarArtistas", new CadastrarArtistaViewModel {
+            IdArtista = artista.IdArtista, NomeAutor = artista.NomeAutor,
+            Descricao = artista.Descricao ?? string.Empty, Genero = artista.Genero ?? string.Empty,
+            CaminhoImagemAtual = artista.CaminhoImagem
+        });
     }
 
     [HttpPost]
@@ -75,12 +99,20 @@ public class AdministradorCAController : Controller
             return View(nameof(CadastrarArtistas), model);
         }
 
-        Artistas artista = new Artistas
+        Artistas artista;
+        if (model.IdArtista > 0)
         {
-            NomeAutor = model.NomeAutor!,
-            Descricao = model.Descricao,
-            Genero = model.Genero
-        };
+            artista = await _context.Artistas.FindAsync(model.IdArtista);
+            if (artista == null) return NotFound();
+        }
+        else
+        {
+            artista = new Artistas();
+            _context.Artistas.Add(artista);
+        }
+        artista.NomeAutor = model.NomeAutor;
+        artista.Descricao = model.Descricao;
+        artista.Genero = model.Genero;
 
         if (model.Foto != null)
         {
@@ -118,14 +150,13 @@ public class AdministradorCAController : Controller
         }
 
         //Adiciona o artista ao contexto
-        _context.Artistas.Add(artista);
 
         //Salva o artista no banco de dados
         await _context.SaveChangesAsync();
 
         //Armazena uma mensagem temporaria de sucesso
         //Podemos estilizar depois
-        TempData["Sucesso"] = "Artista cadastrado com sucesso";
+        TempData["Sucesso"] = model.IdArtista > 0 ? "Artista atualizado com sucesso" : "Artista cadastrado com sucesso";
 
         return RedirectToAction(nameof(CadastrarArtistas));
 

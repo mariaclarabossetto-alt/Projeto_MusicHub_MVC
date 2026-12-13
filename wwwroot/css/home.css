@@ -175,3 +175,72 @@ input[type="range"]::-webkit-slider-runnable-track {
 input[type="range"]::-moz-range-track {
     background: var(--cor-texto);
 }
+
+/* Ajustes de layout: as três fileiras ocupam a largura disponível. */
+main:has(> .primario) {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 0;
+    overflow: visible;
+}
+main:has(> .primario > section) { min-width: 0; }
+main:has(> .primario) > .primario {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    min-width: 0;
+    width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-bottom: 24px;
+}
+main:has(> .primario) > .music-player-lateral:not(.oculto) {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    width: 300px;
+    min-width: 0;
+    height: calc(100% - 20px);
+    max-height: calc(100vh - 116px);
+    overflow-y: auto;
+    position: sticky;
+    top: 10px;
+}
+main:has(> .primario) {
+    grid-template-columns: minmax(0, 1fr);
+}
+main:has(> .primario > section) { grid-auto-flow: row; }
+main:has(> .primario) > .primario > section { min-width: 0; }
+main:has(> .primario) > .primario .caroussel {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 8px;
+}
+main:has(> .primario) > .music-player-lateral:not(.oculto) ~ #botao-mostrar { display: none; }
+main:has(> .primario) { position: relative; }
+main:has(> .primario) > .music-player-lateral:not(.oculto) {
+    grid-column: 2;
+    grid-row: 1 / 4;
+}
+main:has(> .primario) { grid-template-columns: minmax(0, 1fr) 0; }
+main:has(> .primario > .music-player-lateral) { grid-template-columns: minmax(0, 1fr) 0; }
+main:has(> .primario) > .music-player-lateral:not(.oculto) { grid-column: 2; }
+main:has(> .primario) > .music-player-lateral.oculto { display: none; }
+main:has(> .primario) > .music-player-lateral:not(.oculto) { width: 300px; }
+main:has(> .primario):has(> .music-player-lateral:not(.oculto)) { grid-template-columns: minmax(0, 1fr) 320px; }
+
+.capas h3, .capas p {
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--cor-texto);
+}
+.capas div { color: var(--cor-texto); }
+
+.botao-adicionar-musica { border: 0; background: transparent; color: inherit; cursor: pointer; padding: 6px; border-radius: 50%; }
+.botao-adicionar-musica.animacao-salvo { color: #42d883; animation: musicaSalva .55s ease; }
+@keyframes musicaSalva { 0% { transform: scale(1); } 45% { transform: scale(1.35); } 100% { transform: scale(1); } }

@@ -79,6 +79,21 @@ namespace Projeto_MusicHub_MVC.Controllers
             return View(viewModel);
         }
 
+
+        [HttpGet]
+        public async Task<IActionResult> Editar(int id)
+        {
+            var episodio = await _context.Episodios.Include(e => e.IdPodcast).FirstOrDefaultAsync(e => e.IdEpisodio == id);
+            if (episodio == null) return NotFound();
+            await CarregarPodcasts();
+            return View("AdicionarEpisodio", new AdicionarEpisodioViewModel {
+                IdEpisodio = episodio.IdEpisodio, Titulo = episodio.Nome,
+                Descricao = episodio.Descricao ?? string.Empty, Categoria = episodio.Categoria,
+                PodcastId = episodio.IdPodcast.Select(p => p.IdPodcast).FirstOrDefault(),
+                CaminhoAudioAtual = episodio.CaminhoAudio, CaminhoCapaAtual = episodio.CaminhoImagem
+            });
+        }
+
         private async Task<string?> SalvarArquivoAsync(IFormFile? arquivo, string subpasta)
         {
             if (arquivo == null || arquivo.Length == 0)
@@ -101,6 +116,7 @@ namespace Projeto_MusicHub_MVC.Controllers
         [HttpPost]
         [RequestSizeLimit(104857600)] // 100 MB
         [RequestFormLimits(MultipartBodyLengthLimit = 104857600)]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> AdicionarEpisodio(AdicionarEpisodioViewModel model)
         {
             // Valida se o Podcast selecionado existe
@@ -118,7 +134,7 @@ namespace Projeto_MusicHub_MVC.Controllers
             }
 
             // verifica a extensão da imagem
-            if (model.Capa != null)
+            if (model.Capa != null && model.Capa.Length > 0)
             {
                 // obtém a extensão do arquivo e converte para letras minúsculas
                 var extensao = Path.GetExtension(model.Capa.FileName).ToLower();
@@ -134,11 +150,11 @@ namespace Projeto_MusicHub_MVC.Controllers
             }
 
             // Valida obrigatoriedade e extensão do Áudio
-            if (model.Audio == null || model.Audio.Length == 0)
+            if (model.IdEpisodio == 0 && (model.Audio == null || model.Audio.Length == 0))
             {
                 ModelState.AddModelError("Audio", "O arquivo de áudio do episódio é obrigatório.");
             }
-            else
+            else if (model.Audio != null && model.Audio.Length > 0)
             {
                 var extAudio = Path.GetExtension(model.Audio.FileName).ToLower();
                 string[] extensoesAudio = { ".mp3", ".wav", ".ogg", ".m4a" };
@@ -152,34 +168,39 @@ namespace Projeto_MusicHub_MVC.Controllers
             if (!ModelState.IsValid)
             {
                 await CarregarPodcasts();
-                return View(model);
+                return View("AdicionarEpisodio", model);
             }
 
             string? caminhoCapa = await SalvarArquivoAsync(model.Capa, "capas");
             string? caminhoAudio = await SalvarArquivoAsync(model.Audio, "audios");
 
             var podcast = await _context.Podcasts.FindAsync(model.PodcastId);
-
-            var episodio = new Episodios
+            Episodios episodio;
+            if (model.IdEpisodio > 0)
             {
-                Nome = model.Titulo,
-                Descricao = model.Descricao,
-                Categoria = model.Categoria,
-                CaminhoImagem = caminhoCapa,
-                CaminhoAudio = caminhoAudio!,
-                DataCriacao = DateOnly.FromDateTime(DateTime.Now),
-                Excluido = false
-            };
+                episodio = await _context.Episodios.Include(e => e.IdPodcast).FirstOrDefaultAsync(e => e.IdEpisodio == model.IdEpisodio);
+                if (episodio == null) return NotFound();
+                episodio.IdPodcast.Clear();
+            }
+            else
+            {
+                episodio = new Episodios { DataCriacao = DateOnly.FromDateTime(DateTime.Now), Excluido = false };
+                _context.Episodios.Add(episodio);
+            }
+            episodio.Nome = model.Titulo;
+            episodio.Descricao = model.Descricao;
+            episodio.Categoria = model.Categoria;
+            if (caminhoCapa != null) episodio.CaminhoImagem = caminhoCapa;
+            if (caminhoAudio != null) episodio.CaminhoAudio = caminhoAudio;
 
             if (podcast != null)
             {
                 episodio.IdPodcast.Add(podcast);
             }
 
-            _context.Episodios.Add(episodio);
             await _context.SaveChangesAsync();
 
-            TempData["Sucesso"] = "Episódio cadastrado com sucesso";
+            TempData["Sucesso"] = model.IdEpisodio > 0 ? "Episódio atualizado com sucesso" : "Episódio cadastrado com sucesso";
 
 
             return RedirectToAction("Index", new { podcastId = model.PodcastId });

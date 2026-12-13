@@ -4,6 +4,8 @@ namespace Projeto_MusicHub.ViewModel;
 
 public class CadastrarArtistaViewModel
 {
+    public int IdArtista { get; set; }
+    public string? CaminhoImagemAtual { get; set; }
     [Required(ErrorMessage = "Informe o nome do artista(s).")]
     [StringLength(100, ErrorMessage = "O nome deve ter no máximo 100 caracteres.")]
     public string NomeAutor { get; set; } = string.Empty;

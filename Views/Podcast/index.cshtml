@@ -1,0 +1,10 @@
+@model IEnumerable<Projeto_MusicHub.Models.Podcasts>
+@{ ViewData["Title"] = "Podcasts cadastrados"; }
+@section Styles { <link rel="stylesheet" href="~/css/adicionar-podcast.css" /> }
+<main class="pagina-podcast">
+    <div class="pagina-podcast__cabecalho"><h1 class="pagina-podcast__titulo">Podcasts cadastrados</h1>
+        <a asp-action="AdicionarPodcast">+ Novo podcast</a></div>
+    <form method="get" asp-action="Index"><input type="search" name="busca" value="@ViewBag.Busca" placeholder="Buscar podcast" /><button type="submit">Buscar</button></form>
+    @if (!Model.Any()) { <p>Nenhum podcast cadastrado.</p> }
+    else { <div class="lista-cadastros">@foreach (var item in Model) { <article><h2>@item.Nome</h2><p>@item.Descricao</p><a asp-action="Editar" asp-route-id="@item.IdPodcast">Editar</a></article> }</div> }
+</main>

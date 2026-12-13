@@ -6,6 +6,7 @@
 
 @section Styles {
     <link rel="stylesheet" href="~/css/home.css">
+    <link rel="stylesheet" href="~/css/player-lateral.css">
 }
 
 <main>
@@ -20,7 +21,7 @@
                         <h3>@musica.Nome</h3>
                         <div class="">
                             <p>@musica.Autor</p>
-                            <p onclick="AdicionarLista(@musica.Id, 'Musica')"><b><i class="fa-solid fa-circle-plus"></i></b></p>
+                            <button type="button" class="botao-adicionar-musica" aria-label="Adicionar @musica.Nome à fila" onclick="AdicionarLista(@musica.Id, 'Musica', this)"><i class="fa-solid fa-circle-plus"></i></button>
                         </div>
                     </article>
                 }

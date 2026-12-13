@@ -17,8 +17,9 @@
 
 
 <main class="album">
+    @if (TempData["Sucesso"] is string sucesso) { <p class="mensagem-sucesso" role="status">@sucesso</p> }
     <div class="album__cabecalho titulo">
-        <a asp-controller="Home" asp-action="Index">
+        <a href="../TelaInicialAdm/Artistas/Artistas.html">
 
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -27,7 +28,7 @@
             </svg>
 
         </a>
-        <h1 class="album__titulo">Adicionar Novo Álbum</h1>
+        <h1 class="album__titulo">@(Model.IdAlbuns > 0 ? "Editar Álbum" : "Adicionar Novo Álbum")</h1>
     </div>
     <form asp-controller="Album" asp-action="Adicionar" method="post" enctype="multipart/form-data"
           class="album__formulario" id="form-album">
@@ -55,7 +56,8 @@
 
 
         <div class="album__dados">
-            <div asp-validation-summary="ModelOnly" class="mensagem-erro" role="alert"></div>
+            <input type="hidden" asp-for="IdAlbuns" />
+        <div asp-validation-summary="All" class="mensagem-erro" role="alert"></div>
 
             <div class="album__campo">
                 <label for="nome-album">Nome do álbum:</label>
@@ -134,11 +136,22 @@
             </details>
 
             <div class="album__acoes">
-                <button class="album__salvar" type="submit">Salvar e postar</button>
-                <button class="album__cancelar" type="reset">Cancelar</button>
+                <button class="album__salvar" type="submit">@(Model.IdAlbuns > 0 ? "Atualizar" : "Salvar")</button>
+                <a class="botao-descartar" asp-controller="Album" asp-action="Index">Descartar</a>
             </div>
         </div>
     </form>
+
+    @if (ViewBag.Albuns is IEnumerable<Albuns> albuns && albuns.Any())
+    {
+        <section class="albuns-cadastrados">
+            <h2>Álbuns cadastrados</h2>
+            @foreach (var album in albuns)
+            {
+                <p>@album.Nome — <a asp-controller="Album" asp-action="Editar" asp-route-id="@album.IdAlbuns">Editar</a></p>
+            }
+        </section>
+    }
 </main>
 
 @section Scripts {

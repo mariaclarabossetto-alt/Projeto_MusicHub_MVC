@@ -1,0 +1,11 @@
+@model IEnumerable<Projeto_MusicHub.Models.Episodios>
+@{ ViewData["Title"] = "Episódios cadastrados"; }
+@section Styles { <link rel="stylesheet" href="~/css/adicionar-episodio.css" /> }
+<main class="pagina-podcast">
+    <div class="pagina-podcast__cabecalho"><h1 class="pagina-podcast__titulo">Episódios cadastrados</h1>
+        <a asp-action="AdicionarEpisodio">+ Novo episódio</a></div>
+    <form method="get" asp-action="Index"><input type="search" name="busca" value="@ViewBag.Busca" placeholder="Buscar episódio" /><button type="submit">Buscar</button>
+        <select name="podcastId"><option value="">Todos os podcasts</option>@foreach (var podcast in (IEnumerable<Projeto_MusicHub.Models.Podcasts>)ViewBag.Podcasts) { <option value="@podcast.IdPodcast" selected="@(ViewBag.PodcastId == podcast.IdPodcast)">@podcast.Nome</option> }</select></form>
+    @if (!Model.Any()) { <p>Nenhum episódio cadastrado.</p> }
+    else { <div class="lista-cadastros">@foreach (var item in Model) { <article><h2>@item.Nome</h2><p>@item.Descricao</p><p>@string.Join(", ", item.IdPodcast.Select(p => p.Nome))</p><a asp-action="Editar" asp-route-id="@item.IdEpisodio">Editar</a></article> }</div> }
+</main>

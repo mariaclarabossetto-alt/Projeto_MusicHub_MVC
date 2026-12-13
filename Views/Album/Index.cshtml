@@ -1,0 +1,8 @@
+@model IEnumerable<Projeto_MusicHub.Models.Albuns>
+@{ ViewData["Title"] = "Álbuns cadastrados"; }
+@section Styles { <link rel="stylesheet" href="~/css/adicionar-album.css" /> }
+<main class="album">
+ <div class="album__cabecalho titulo"><h1 class="album__titulo">Álbuns cadastrados</h1><a asp-action="Adicionar">+ Novo álbum</a></div>
+ <form method="get" asp-action="Index"><input type="search" name="busca" value="@ViewBag.Busca" placeholder="Buscar álbum ou gênero" /><button type="submit">Buscar</button></form>
+ @if (!Model.Any()) { <p>Nenhum álbum cadastrado.</p> } else { <section class="albuns-cadastrados">@foreach (var album in Model) { <article><h2>@album.Nome</h2><p>Gênero: @(album.Genero ?? "-")</p><p>@album.IdMusica.Count música(s)</p><a asp-action="Editar" asp-route-id="@album.IdAlbuns">Editar</a></article> }</section> }
+</main>

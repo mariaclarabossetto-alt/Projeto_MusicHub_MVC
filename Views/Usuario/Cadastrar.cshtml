@@ -23,7 +23,7 @@
             </svg>
 
         </a>
-        <h1>Cadastrar Usuário</h1>
+        <h1>@(Model.IdUsuario > 0 ? "Editar Usuário" : "Cadastrar Usuário")</h1>
     </div>
 
     @if (TempData["Sucesso"] is string sucesso)
@@ -40,8 +40,8 @@
                 <input asp-for="Foto" class="selecionar-foto" type="file" id="foto" form="form-usuario" accept=".jpg,.jpeg,.png,.webp">
 
                 <label for="foto" class="campo-foto" id="campo-foto">
-                        <img id="preview" class="preview-imagem" alt="Foto selecionada">
-                    <div id="conteudo-imagem">
+                        <img id="preview" class="preview-imagem" src="@Model.CaminhoFotoAtual" alt="Foto selecionada" style="@(string.IsNullOrWhiteSpace(Model.CaminhoFotoAtual) ? "display:none" : "display:block")">
+                    <div id="conteudo-imagem" style="@(string.IsNullOrWhiteSpace(Model.CaminhoFotoAtual) ? "" : "display:none")">
                         <img class="icone-imagem" src="~/imgs/Imagens/Icone_adicionar_usuario.svg" alt="Icone de foto">
                         <p>Adicionar Foto</p>
                         <p class="clique">Clique para selecionar uma foto</p>
@@ -56,7 +56,8 @@
 
         <form asp-controller="Usuario" asp-action="Cadastrar" method="post" enctype="multipart/form-data" class="form" id="form-usuario">
 
-            <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
+            <input type="hidden" asp-for="IdUsuario" />
+            <div asp-validation-summary="All" class="mensagem-erro"></div>
 
             <!-- NOME -->
             <div class="dados campo-nome">
@@ -79,8 +80,8 @@
             <!-- SENHA -->
             <div class="dados">
 
-                <label asp-for="Senha">Senha</label>
-                <input asp-for="Senha" type="password" placeholder="***********">
+                <label asp-for="Senha">Senha @(Model.IdUsuario > 0 ? "(deixe em branco para manter a atual)" : "")</label>
+                <input asp-for="Senha" type="password" placeholder="@(Model.IdUsuario > 0 ? "Nova senha (opcional)" : "***********")">
                 <span asp-validation-for="Senha" class="mensagem-erro"></span>
 
             </div>
@@ -108,7 +109,10 @@
 
             </div>
 
-            <button class="botao" type="submit">Salvar</button>
+            <div class="musica__acoes">
+            <a class="botao-descartar" asp-controller="Usuarios" asp-action="Index">Descartar</a>
+            <button class="botao" type="submit">@(Model.IdUsuario > 0 ? "Atualizar" : "Salvar")</button>
+        </div>
 
         </form>
 

@@ -39,10 +39,36 @@ public class AlbumController : Controller
     }
 
     [HttpGet]
+    public async Task<IActionResult> Index(string? busca)
+    {
+        var consulta = _context.Albuns.AsNoTracking().AsQueryable();
+        if (!string.IsNullOrWhiteSpace(busca))
+            consulta = consulta.Where(a => a.Nome.Contains(busca) || (a.Genero != null && a.Genero.Contains(busca)));
+        ViewBag.Busca = busca;
+        return View(await consulta.Include(a => a.IdMusica).OrderBy(a => a.Nome).ToListAsync());
+    }
+
+    [HttpGet]
     public async Task<IActionResult> Adicionar()
     {
         await CarregarArtistasEMusicas();
+        ViewBag.Albuns = await _context.Albuns.OrderBy(a => a.Nome).ToListAsync();
         return View(new AdicionarAlbumViewModel());
+    }
+
+
+    [HttpGet]
+    public async Task<IActionResult> Editar(int id)
+    {
+        var album = await _context.Albuns.Include(a => a.IdMusica).ThenInclude(m => m.IdArtista).FirstOrDefaultAsync(a => a.IdAlbuns == id);
+        if (album == null) return NotFound();
+        await CarregarArtistasEMusicas();
+        ViewBag.Albuns = await _context.Albuns.OrderBy(a => a.Nome).ToListAsync();
+        var artistasIds = album.IdMusica.SelectMany(m => m.IdArtista).Select(a => a.IdArtista).Distinct().ToList();
+        return View("Adicionar", new AdicionarAlbumViewModel {
+            IdAlbuns = album.IdAlbuns, Nome = album.Nome, Genero = album.Genero,
+            IdMusicas = album.IdMusica.Select(m => m.IdMusica).ToList(), IdArtistas = artistasIds
+        });
     }
 
     [HttpPost]
@@ -88,15 +114,24 @@ public class AlbumController : Controller
         if (!ModelState.IsValid)
         {
             await CarregarArtistasEMusicas();
+            ViewBag.Albuns = await _context.Albuns.OrderBy(a => a.Nome).ToListAsync();
             return View(nameof(Adicionar), model);
         }
 
-        Albuns albuns = new Albuns
+        Albuns albuns;
+        if (model.IdAlbuns > 0)
         {
-            Nome = model.Nome,
-            Genero = model.Genero,
-            DataCriacao = DateOnly.FromDateTime(DateTime.Now)
-        };
+            albuns = await _context.Albuns.Include(a => a.IdMusica).FirstOrDefaultAsync(a => a.IdAlbuns == model.IdAlbuns);
+            if (albuns == null) return NotFound();
+            albuns.IdMusica.Clear();
+        }
+        else
+        {
+            albuns = new Albuns { DataCriacao = DateOnly.FromDateTime(DateTime.Now) };
+            _context.Albuns.Add(albuns);
+        }
+        albuns.Nome = model.Nome;
+        albuns.Genero = model.Genero;
 
         if (model.Foto != null)
         {
@@ -118,10 +153,9 @@ public class AlbumController : Controller
         foreach (var musica in musicas)
             albuns.IdMusica.Add(musica);
 
-        _context.Albuns.Add(albuns);
         await _context.SaveChangesAsync();
 
-        TempData["Sucesso"] = "Álbum cadastrado com sucesso";
+        TempData["Sucesso"] = model.IdAlbuns > 0 ? "Álbum atualizado com sucesso" : "Álbum cadastrado com sucesso";
         return RedirectToAction(nameof(Adicionar));
     }
 }

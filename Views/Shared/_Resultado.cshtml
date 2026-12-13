@@ -2,12 +2,23 @@
 
 @if (Model.Count == 0)
 {
-    <p>Nenhum resultado encontrado.</p>
+    <p class="pesquisa-vazia">Nenhum resultado encontrado.</p>
 }
 else
 {
-    @foreach (var item in Model)
-    {
-        <p><strong>@item.Nome</strong> — @item.Tipo</p>
-    }
+    <ul class="pesquisa-resultados-lista">
+        @foreach (var item in Model)
+        {
+            var destino = item.Tipo switch
+            {
+                "Música" => Url.Action("Index", "Musicas", new { busca = item.Nome }),
+                "Podcast" => Url.Action("Index", "Podcast", new { busca = item.Nome }),
+                "Episódio" => Url.Action("Index", "Episodio", new { busca = item.Nome }),
+                "Artista" => Url.Action("Artistas", "Home"),
+                "Álbum" => Url.Action("Albuns", "Home"),
+                _ => Url.Action("Index", "Home")
+            };
+            <li><a href="@destino"><strong>@item.Nome</strong><span>@item.Tipo</span></a></li>
+        }
+    </ul>
 }

@@ -4,6 +4,9 @@ namespace Projeto_MusicHub_MVC.ViewModels;
 
 public class AdicionarEpisodioViewModel
 {
+    public int IdEpisodio { get; set; }
+    public string? CaminhoAudioAtual { get; set; }
+    public string? CaminhoCapaAtual { get; set; }
     [Required(ErrorMessage = "Informe o título do episódio.")]
     [StringLength(100)]
     public string Titulo { get; set; } = string.Empty;

@@ -38,14 +38,32 @@ public class UsuarioController : Controller
         return View(new CadastrarUsuarioViewModel());
     }
 
+
+    [HttpGet]
+    public async Task<IActionResult> Editar(int id)
+    {
+        var usuario = await _context.Usuario.Include(u => u.Administrador).Include(u => u.Cliente)
+            .FirstOrDefaultAsync(u => u.IdUsuario == id);
+        if (usuario == null) return NotFound();
+        await CarregarUsuarios();
+        return View("Cadastrar", new CadastrarUsuarioViewModel {
+            IdUsuario = usuario.IdUsuario, Nome = usuario.Nome, Email = usuario.Email,
+            Celular = usuario.Celular, TipoUsuario = usuario.Administrador != null ? "Administrador" : "Cliente",
+            CaminhoFotoAtual = usuario.CaminhoFoto
+        });
+    }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Cadastrar(CadastrarUsuarioViewModel model)
     {
+        if (model.IdUsuario == 0 && string.IsNullOrWhiteSpace(model.Senha))
+            ModelState.AddModelError(nameof(model.Senha), "Informe uma senha.");
+
         if (model.TipoUsuario != "Cliente" && model.TipoUsuario != "Administrador")
             ModelState.AddModelError(nameof(model.TipoUsuario), "Tipo de usuário inválido.");
 
-        bool emailExiste = await _context.Usuario.AnyAsync(U => U.Email == model.Email);
+        bool emailExiste = await _context.Usuario.AnyAsync(U => U.Email == model.Email && U.IdUsuario != model.IdUsuario);
 
         if (emailExiste)
             ModelState.AddModelError(nameof(model.Email), "Este e-mail já está cadastrado.");
@@ -68,17 +86,23 @@ public class UsuarioController : Controller
         }
 
 
-        Usuario usuario = new Usuario
+        Usuario usuario;
+        if (model.IdUsuario > 0)
         {
-            Nome = model.Nome,
-            Email = model.Email,
-            Senha = model.Senha,
-            Celular = model.Celular,
-            DataCadastro = DateTime.Now,
-            Excluido = false
-        };
-
-        usuario.Senha = _passwordHasher.HashPassword(usuario, model.Senha);
+            usuario = await _context.Usuario.Include(u => u.Administrador).Include(u => u.Cliente)
+                .FirstOrDefaultAsync(u => u.IdUsuario == model.IdUsuario);
+            if (usuario == null) return NotFound();
+        }
+        else
+        {
+            usuario = new Usuario { DataCadastro = DateTime.Now, Excluido = false };
+            _context.Usuario.Add(usuario);
+        }
+        usuario.Nome = model.Nome;
+        usuario.Email = model.Email;
+        usuario.Celular = model.Celular;
+        if (!string.IsNullOrWhiteSpace(model.Senha))
+            usuario.Senha = _passwordHasher.HashPassword(usuario, model.Senha);
 
         if (model.Foto != null)
         {
@@ -100,29 +124,18 @@ public class UsuarioController : Controller
 
         if (model.TipoUsuario == "Cliente")
         {
-            Cliente cliente = new Cliente
-            {
-              IdClienteNavigation = usuario
-            };
-
-            _context.Cliente.Add(cliente);
+            if (usuario.Administrador != null) _context.Administrador.Remove(usuario.Administrador);
+            if (usuario.Cliente == null) usuario.Cliente = new Cliente { IdClienteNavigation = usuario };
         }
-
-        if (model.TipoUsuario == "Administrador")
+        else
         {
-            Administrador administrador = new Administrador
-            {
-                IdAdminNavigation = usuario
-            };
-
-            _context.Administrador.Add(administrador);
+            if (usuario.Cliente != null) _context.Cliente.Remove(usuario.Cliente);
+            if (usuario.Administrador == null) usuario.Administrador = new Administrador { IdAdminNavigation = usuario };
         }
-
-        _context.Usuario.Add(usuario);
 
         await _context.SaveChangesAsync();
 
-        TempData["Sucesso"] = "Usuário cadastrado com sucesso";
+        TempData["Sucesso"] = model.IdUsuario > 0 ? "Usuário atualizado com sucesso" : "Usuário cadastrado com sucesso";
 
         return RedirectToAction(nameof(Cadastrar));
     }

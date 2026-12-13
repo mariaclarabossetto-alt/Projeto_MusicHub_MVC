@@ -21,7 +21,7 @@
             <h1 class="usuarios__titulo">Usuários Cadastrados</h1>
         </div>
 
-        <a class="usuarios__botao-novo" asp-controller="Usuarios" asp-action="Criar">
+        <a class="usuarios__botao-novo" asp-controller="Usuario" asp-action="Cadastrar">
             + Novo Usuário
         </a>
     </div>
@@ -86,7 +86,7 @@
                             <td>
                                 <div class="usuarios__acoes">
                                     <a class="usuarios__acao usuarios__acao--editar"
-                                       asp-controller="Usuarios" asp-action="Editar" asp-route-id="@item.IdUsuario">
+                                       asp-controller="Usuario" asp-action="Editar" asp-route-id="@item.IdUsuario">
                                         Editar
                                     </a>
                                     <form asp-controller="Usuarios" asp-action="Excluir" asp-route-id="@item.IdUsuario"
