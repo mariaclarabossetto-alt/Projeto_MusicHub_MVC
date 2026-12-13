@@ -1,46 +1,44 @@
-
 using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
-using System.Security.Cryptography;
-using System.Text;
 using Projeto_MusicHub.Data;
 using Projeto_MusicHub.Models;
 using Projeto_MusicHub_MVC.ViewModels;
-using Microsoft.IdentityModel.Tokens;
 
 namespace Projeto_MusicHub_MVC;
 
+[Authorize]
 public class PerfilController : Controller
 {
     private readonly AppDbContext _context;
-
     private readonly IWebHostEnvironment _environment;
     private readonly IPasswordHasher<Usuario> _passwordHasher;
 
-    public PerfilController(AppDbContext context, IPasswordHasher<Usuario> passwordHasher, IWebHostEnvironment environment)
+    public PerfilController(
+        AppDbContext context,
+        IPasswordHasher<Usuario> passwordHasher,
+        IWebHostEnvironment environment)
     {
         _context = context;
         _passwordHasher = passwordHasher;
-       _environment = environment;
+        _environment = environment;
     }
 
     [HttpGet]
     public async Task<IActionResult> Index()
     {
-        var idUserExiste = int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int idUsuario);
+        if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int idUsuario))
+            return Unauthorized();
 
+        var usuario = await _context.Usuario
+            .Include(u => u.Cliente)
+            .Include(u => u.Administrador)
+            .FirstOrDefaultAsync(u => u.IdUsuario == idUsuario);
 
-        var usuario = await _context.Usuario.Include(u => u.Cliente)
-        .Include(u => u.Administrador)
-        .FirstOrDefaultAsync(u => u.IdUsuario == idUsuario);
-
-        if(usuario == null)
-        {
+        if (usuario == null)
             return NotFound();
-        }
 
         var model = new EditarPerfilViewModel
         {
@@ -51,128 +49,119 @@ public class PerfilController : Controller
             TipoUsuario = usuario.Administrador != null ? "Administrador" : "Cliente"
         };
 
-        return View(model);  
+        return View(model);
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Index(EditarPerfilViewModel model)
     {
-        var idUserExiste = int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int idUsuario);
+        if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int idUsuario))
+            return Unauthorized();
 
+        var usuario = await _context.Usuario
+            .Include(u => u.Cliente)
+            .Include(u => u.Administrador)
+            .FirstOrDefaultAsync(u => u.IdUsuario == idUsuario);
 
-        var usuario = await _context.Usuario.Include(u => u.Cliente)
-        .Include(u => u.Administrador)
-        .FirstOrDefaultAsync(u => u.IdUsuario == idUsuario);
-
-        if(usuario == null)
-        {
+        if (usuario == null)
             return NotFound();
-        }
 
         model.TipoUsuario = usuario.Administrador != null ? "Administrador" : "Cliente";
-
         model.CaminhoFoto = usuario.CaminhoFoto;
 
-        var emailExiste = await _context.Usuario.AnyAsync(u => u.Email == model.Email);
-
-        if(emailExiste)
+        
+        var emailNormalizado = model.Email?.Trim().ToLower();
+        if (!string.IsNullOrEmpty(emailNormalizado) && emailNormalizado != usuario.Email.ToLower())
         {
-            ModelState.AddModelError("Email", "Esse email já está cadastrado.");
+            var emailExiste = await _context.Usuario
+                .AnyAsync(u => u.Email.ToLower() == emailNormalizado && u.IdUsuario != idUsuario);
+
+            if (emailExiste)
+                ModelState.AddModelError(nameof(model.Email), "Esse email já está cadastrado.");
         }
 
-        if(model.Foto != null)
+        
+        if (model.Foto != null)
         {
-            var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
+            var extensao = Path.GetExtension(model.Foto.FileName).ToLowerInvariant();
+            string[] extensoesPermitidas = [".jpg", ".jpeg", ".png", ".webp"];
 
-            string[] extensoesPermitidas = {".jpg", ".jpeg", ".png", ".webp"};
+            if (!extensoesPermitidas.Contains(extensao))
+                ModelState.AddModelError(nameof(model.Foto), "Formato de imagem inválido. Use JPG, PNG ou WEBP.");
+        }
 
-            if(!extensoesPermitidas.Contains(extensao))
+        
+        bool preencheuAlgumCampoSenha =
+            !string.IsNullOrWhiteSpace(model.SenhaAntiga) ||
+            !string.IsNullOrWhiteSpace(model.NovaSenha) ||
+            !string.IsNullOrWhiteSpace(model.ConfirmarSenha);
+
+        if (preencheuAlgumCampoSenha)
+        {
+            if (string.IsNullOrWhiteSpace(model.SenhaAntiga))
+                ModelState.AddModelError(nameof(model.SenhaAntiga), "Informe a senha antiga.");
+
+            if (string.IsNullOrWhiteSpace(model.NovaSenha))
+                ModelState.AddModelError(nameof(model.NovaSenha), "Informe a nova senha.");
+
+            if (string.IsNullOrWhiteSpace(model.ConfirmarSenha))
+                ModelState.AddModelError(nameof(model.ConfirmarSenha), "Confirme a nova senha.");
+            else if (model.NovaSenha != model.ConfirmarSenha)
+                ModelState.AddModelError(nameof(model.ConfirmarSenha), "A confirmação não confere com a nova senha.");
+
+            if (!string.IsNullOrWhiteSpace(model.SenhaAntiga) && !string.IsNullOrWhiteSpace(model.NovaSenha))
             {
-                ModelState.AddModelError("Foto", "Formato de imagem inválido.");
+                var verificacao = _passwordHasher.VerifyHashedPassword(usuario, usuario.Senha, model.SenhaAntiga);
+
+                if (verificacao == PasswordVerificationResult.Failed)
+                    ModelState.AddModelError(nameof(model.SenhaAntiga), "Senha incorreta!");
+                else if (model.NovaSenha == model.SenhaAntiga)
+                    ModelState.AddModelError(nameof(model.NovaSenha), "Use uma senha diferente da antiga.");
             }
         }
 
-        if(!model.SenhaAntiga.IsNullOrEmpty() && !model.NovaSenha.IsNullOrEmpty() && !model.ConfirmarSenha.IsNullOrEmpty())
-       { 
-        model.SenhaAntiga = _passwordHasher.HashPassword(usuario, model.SenhaAntiga);
-        
-        if(!string.Equals(model.SenhaAntiga, usuario.Senha, StringComparison.OrdinalIgnoreCase))
-            {
-                ModelState.AddModelError("SenhaAntiga", "Senha incorreta!");
-                return View(model);
-            }
-        
-        if(!string.Equals(model.NovaSenha, model.SenhaAntiga, StringComparison.OrdinalIgnoreCase))
-            {
-                ModelState.AddModelError("ConfirmarSenha", "Insira a mesma senha");
-                return View(model);
-            }
-        model.NovaSenha = _passwordHasher.HashPassword(usuario, model.NovaSenha);
-        if(string.Equals(model.NovaSenha, model.SenhaAntiga, StringComparison.OrdinalIgnoreCase))
-            {
-                ModelState.AddModelError("NovaSenha", "Use uma senha diferente da antiga");
-                return View(model);
-            }
-        usuario.Senha = model.NovaSenha;
-        
-        
-
-    }
-
-
-
-
-        if(!ModelState.IsValid)
-        {
+        if (!ModelState.IsValid)
             return View(model);
-        }
 
-        usuario.Nome = model.Nome;
-        usuario.Email = model.Email;
+        
+        usuario.Nome = model.Nome.Trim();
+        usuario.Email = model.Email.Trim();
         usuario.Celular = model.Celular;
 
-        if(model.Foto != null)
+        if (preencheuAlgumCampoSenha && !string.IsNullOrWhiteSpace(model.NovaSenha))
+        {
+            usuario.Senha = _passwordHasher.HashPassword(usuario, model.NovaSenha);
+        }
+
+        if (model.Foto != null)
         {
             var pasta = Path.Combine(_environment.WebRootPath, "imgs", "usuarios");
             Directory.CreateDirectory(pasta);
-            var extensao = Path.GetExtension(model.Foto.FileName).ToLower();
 
-            var nomeArquivo = Guid.NewGuid().ToString() + extensao;
-            var caminho = Path.Combine(pasta, nomeArquivo);
+            // Remove a foto antiga se existir
+            if (!string.IsNullOrEmpty(usuario.CaminhoFoto))
+            {
+                var caminhoAntigo = Path.Combine(_environment.WebRootPath, usuario.CaminhoFoto.TrimStart('/'));
+                if (System.IO.File.Exists(caminhoAntigo))
+                    System.IO.File.Delete(caminhoAntigo);
+            }
 
-            using (var stream = new FileStream(caminho, FileMode.Create))
+            var extensao = Path.GetExtension(model.Foto.FileName).ToLowerInvariant();
+            var nomeArquivo = $"{Guid.NewGuid()}{extensao}";
+            var caminhoNovo = Path.Combine(pasta, nomeArquivo);
+
+            using (var stream = new FileStream(caminhoNovo, FileMode.Create))
             {
                 await model.Foto.CopyToAsync(stream);
             }
 
-            usuario.CaminhoFoto = "/imgs/usuarios/" + nomeArquivo;
+            usuario.CaminhoFoto = $"/imgs/usuarios/{nomeArquivo}";
         }
-
-        
-
 
         await _context.SaveChangesAsync();
 
         TempData["Sucesso"] = "Usuário atualizado com sucesso.";
-
         return RedirectToAction("Index", "Home");
-
     }
-
-
-            private static string GerarHash(string senha)
-        {
-            byte[] bytes = SHA256.HashData(Encoding.UTF8.GetBytes(senha));
-            return Convert.ToHexString(bytes);
-        }
-
-        private static bool VerificarSenha(string senhaDigitada, string hashSalvo)
-        {
-            string hashDigitado = GerarHash(senhaDigitada);
-            return string.Equals(hashDigitado, hashSalvo, StringComparison.OrdinalIgnoreCase);
-        }
-
-    
-    
 }
-

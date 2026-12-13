@@ -4,18 +4,17 @@ body {
     background-size: 100% 130%;
 }
 
-.cabecalho{
-    display: none;
+section {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
 }
-
 .rodape{
     display: none;
 }
 
-section{
-    display: flex;
-    align-items: center;
-    flex-direction: column;
+.cabecalho{
+    display: none;
 }
 
 .logo {

@@ -40,7 +40,6 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.IdAdmin).HasName("PK__Administ__4C3F97F4BEDCDAC2");
 
-            entity.Property(e => e.IdAdmin).HasDefaultValueSql("NEXT VALUE FOR dbo.SeqArtistas").ValueGeneratedOnAdd();
 
             entity.HasOne(d => d.IdAdminNavigation).WithOne(p => p.Administrador)
                 .HasForeignKey<Administrador>(d => d.IdAdmin)
@@ -52,7 +51,6 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.IdAlbuns).HasName("PK__Albuns__BB2175181D1EBDC3");
 
-            entity.Property(e => e.IdAlbuns).HasDefaultValueSql("NEXT VALUE FOR dbo.SeqArtistas").ValueGeneratedOnAdd();
             entity.Property(e => e.CaminhoImagem)
                 .HasMaxLength(255)
                 .IsUnicode(false);
@@ -84,7 +82,6 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.IdArtista).HasName("PK__Artistas__0A2C19251D3A3627");
 
-            entity.Property(e => e.IdArtista).HasDefaultValueSql("NEXT VALUE FOR dbo.SeqArtistas").ValueGeneratedOnAdd();
             entity.Property(e => e.Descricao)
                 .HasMaxLength(500)
                 .IsUnicode(false);
@@ -100,7 +97,6 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.IdAutor).HasName("PK__Autores__DD33B0313DE470E2");
 
-            entity.Property(e => e.IdAutor).HasDefaultValueSql("NEXT VALUE FOR dbo.SeqArtistas").ValueGeneratedOnAdd();
             entity.Property(e => e.CaminhoImagem)
                 .HasMaxLength(255)
                 .IsUnicode(false);
@@ -132,8 +128,6 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.IdCliente).HasName("PK__Cliente__D5946642CED599BA");
 
-            entity.Property(e => e.IdCliente).HasDefaultValueSql("NEXT VALUE FOR dbo.SeqArtistas").ValueGeneratedOnAdd();
-
             entity.HasOne(d => d.IdClienteNavigation).WithOne(p => p.Cliente)
                 .HasForeignKey<Cliente>(d => d.IdCliente)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -160,7 +154,6 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.IdEpisodio).HasName("PK__Episodio__4CD9329E36A88930");
 
-            entity.Property(e => e.IdEpisodio).HasDefaultValueSql("NEXT VALUE FOR dbo.SeqArtistas").ValueGeneratedOnAdd();
             entity.Property(e => e.CaminhoAudio)
                 .HasMaxLength(255)
                 .IsUnicode(false);
@@ -195,7 +188,6 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.IdFeat).HasName("PK__Feat__02E993922B474DB1");
 
-            entity.Property(e => e.IdFeat).HasDefaultValueSql("NEXT VALUE FOR dbo.SeqArtistas").ValueGeneratedOnAdd();
 
             entity.HasOne(d => d.IdArtistaNavigation).WithMany(p => p.Feat)
                 .HasForeignKey(d => d.IdArtista)
@@ -207,7 +199,6 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.IdMusica).HasName("PK__Musicas__F026ACA7F266FEDE");
 
-            entity.Property(e => e.IdMusica).HasDefaultValueSql("NEXT VALUE FOR dbo.SeqArtistas").ValueGeneratedOnAdd();
             entity.Property(e => e.CaminhoAudio)
                 .HasMaxLength(255)
                 .IsUnicode(false);
@@ -253,7 +244,6 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.IdPlaylist).HasName("PK__Playlist__72ACF23B685E9C6E");
 
-            entity.Property(e => e.IdPlaylist).HasDefaultValueSql("NEXT VALUE FOR dbo.SeqArtistas").ValueGeneratedOnAdd();
             entity.Property(e => e.CaminhoCapa)
                 .HasMaxLength(255)
                 .IsUnicode(false);
@@ -301,7 +291,6 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.IdPodcast).HasName("PK__Podcasts__D7B8C535649D3BD4");
 
-            entity.Property(e => e.IdPodcast).HasDefaultValueSql("NEXT VALUE FOR dbo.SeqArtistas").ValueGeneratedOnAdd();
             entity.Property(e => e.CaminhoImagem)
                 .HasMaxLength(255)
                 .IsUnicode(false);

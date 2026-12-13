@@ -284,7 +284,7 @@
 
 
 /* Estilos da barra superior (caso utilizados no _Layout) */
-.Gerenciar-Usuarios {
+/* .Gerenciar-Usuarios {
     font: inherit;
     font-size: var(--fonte-subtitulo);
     font-weight: var(--peso-negrito);
@@ -322,6 +322,11 @@
     object-fit: contain;
 }
 
+
+
+
+Código anterior:
+
 /* Disposição principal da página */
 .conteudo-principal {
     display: flex;
@@ -341,7 +346,7 @@
     gap: 40px;
 }
 
-/* Foto de perfil */
+/* Foto de perfil *
 .foto-perfil {
     position: relative;
     width: 155px;
@@ -380,7 +385,7 @@
 
 #foto-input {
     display: none;
-}
+}*/
 
 /* Grid de formulário (2 colunas) */
 .formulario-usuario {
@@ -483,4 +488,83 @@
         grid-template-columns: 1fr;
         gap: 22px;
     }
+} 
+
+
+
+
+
+/* Foto de perfil */
+.foto-perfil {
+    position: relative;
+    width: 155px;
+    height: 155px;
 }
+
+.foto-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 2px solid var(--cor-barra, #A855C7);
+}
+
+.foto-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: rgba(11, 14, 43, 0.75);
+    border: 2px dashed var(--cor-borda, rgba(255, 255, 255, 0.75));
+    color: var(--cor-texto, #FFFFFF);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    padding: 15px;
+}
+
+.foto-placeholder i {
+    font-size: 2.2rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.foto-placeholder span {
+    font-size: 0.8rem;
+    opacity: 0.85;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.botao-editar {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 40px;
+    height: 40px;
+    background-color: var(--cor-barra, #A855C7);
+    color: var(--cor-branco, #FFFFFF);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--sombra-suave);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.botao-editar:hover {
+    background-color: #A861EA;
+    transform: scale(1.05);
+}
+
+#foto-input {
+    display: none;
+}
+
+
+

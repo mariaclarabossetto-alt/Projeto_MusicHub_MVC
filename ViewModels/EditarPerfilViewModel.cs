@@ -16,13 +16,13 @@ public class EditarPerfilViewModel
     public string Celular { get; set; } = null!;
 
 
-    public string SenhaAntiga { get; set; } = null!;
+    public string? SenhaAntiga { get; set; }
 
 
-    public string NovaSenha { get; set; } = null!;
+    public string? NovaSenha { get; set; }
 
     
-    public string ConfirmarSenha { get; set; } = null!;
+    public string? ConfirmarSenha { get; set; }
 
 
     public string? CaminhoFoto { get; set; }
