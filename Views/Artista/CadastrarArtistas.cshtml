@@ -96,7 +96,15 @@
                     
             </div>
             
-            <button class="botao" type="submit">Salvar</button>
+            <div class="formulario-artista__acoes">
+                <a class="botao-artista botao-artista--descartar" asp-controller="Artista"
+                   asp-action="Index">
+                    Descartar
+                </a>
+                <button type="submit" class="botao-artista botao-artista--salvar">
+                    Salvar
+                </button>
+            </div>
             
         </form>
         

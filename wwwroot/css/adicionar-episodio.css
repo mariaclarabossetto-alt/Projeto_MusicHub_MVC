@@ -5,13 +5,55 @@
     padding: 30px 30px;
 }
 
+.pagina-podcast__cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 24px;
+}
+
 .pagina-podcast__titulo {
     font-size: var(--fonte-subtitulo);
     font-weight: var(--peso-negrito);
     margin: 0;
 }
 
+.pagina-podcast__voltar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    color: var(--cor-texto);
+    text-decoration: none;
+}
 
+.pagina-podcast__voltar:hover {
+    color: var(--cor-destaque);
+}
+
+.pagina-podcast__voltar:focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 4px;
+}
+
+.formulario-podcast {
+    margin: 50px;
+    align-items: center;
+}
+
+.form {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 100px;
+    width: 100%;
+    height: auto;
+}
 
 .formulario-podcast .campo label {
     font-weight: var(--peso-negrito);
@@ -41,19 +83,6 @@
     outline-offset: 3px;
 }
 
-.formulario-podcast{
- margin: 50px;
- align-items: center;
-}
-
-.form{
-    flex-direction: row-reverse;
-    display: flex;
-    justify-content: space-between;
-    height: auto;
-    width: 100%;
-}
-
 .formulario-podcast .campo textarea {
     resize: vertical;
 }
@@ -63,10 +92,36 @@
     font-size: var(--fonte-pequena);
 }
 
+/* Coluna Direita (Capa + Áudio + Botões) */
+.formulario-podcast__topo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    flex: 1;
+    max-width: 500px;
+    margin-right: 0;
+}
+
+/* Coluna Esquerda (Dados de texto) */
+.formulario-podcast__dados {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    flex: 1;
+    max-width: 500px;
+}
+
+.capa-podcast,
+.audio-podcast,
+.formulario-podcast__acoes {
+    width: 100%;
+}
+
 .capa-podcast {
     display: flex;
     flex-direction: column;
-    align-items: left;
+    align-items: center;
     padding: 0;
 }
 
@@ -79,7 +134,7 @@
 .capa-podcast__seletor {
     position: relative;
     width: 100%;
-    max-width: 390px;
+    max-width: 100%;
 }
 
 .capa-podcast__area {
@@ -117,33 +172,13 @@
     clip-path: inset(50%);
 }
 
-.capa-podcast__arquivo:focus-visible+.capa-podcast__area {
+.capa-podcast__arquivo:focus-visible + .capa-podcast__area {
     outline: 2px solid var(--cor-destaque);
     outline-offset: 4px;
 }
 
 .capa-podcast__area:hover {
     border-color: var(--cor-destaque);
-}
-
-.formulario-podcast__topo {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 50px;
-    max-width: 100%;
-    margin-right: 100px;
-}
-
-.formulario-podcast__dados {
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    max-width: 500px;
-}
-
-.audio-podcast {
-    width: 100%;
 }
 
 .audio-podcast__seletor {
@@ -174,7 +209,6 @@
     flex-direction: column;
     gap: 4px;
     min-width: 0;
-
     text-align: center;
     font-size: var(--fonte-pequena);
 }
@@ -193,7 +227,7 @@
     clip-path: inset(50%);
 }
 
-.audio-podcast__arquivo:focus-visible+.audio-podcast__area {
+.audio-podcast__arquivo:focus-visible + .audio-podcast__area {
     outline: 2px solid var(--cor-destaque);
     outline-offset: 4px;
 }
@@ -235,34 +269,53 @@
     min-width: 0;
 }
 
+/* Botões Descartar e Salvar lado a lado */
 .formulario-podcast__acoes {
-    display: flex;
-    justify-content: right;
-    gap: 20px;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    width: 100% !important;
+    margin-top: 16px !important;
 }
 
-.botao-podcast {
-    width: 285px;
-    max-width: 100%;
-    min-height: 52px;
-    padding: 12px 24px;
-    border: 1px solid var(--cor-destaque);
-    border-radius: var(--raio-campo);
-    font: inherit;
-    font-size: var(--fonte-subtitulo);
-    font-weight: var(--peso-negrito);
-    text-transform: uppercase;
-    cursor: pointer;
+.formulario-podcast__acoes .botao-podcast {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 52px !important;
+    margin: 0 !important;
+    padding: 12px 24px !important;
+    border: 1px solid var(--cor-destaque) !important;
+    border-radius: var(--raio-campo) !important;
+    font: inherit !important;
+    font-size: var(--fonte-subtitulo) !important;
+    font-weight: var(--peso-negrito) !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    box-sizing: border-box !important;
+    transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.botao-podcast:active {
+    transform: scale(0.98);
 }
 
 .botao-podcast--descartar {
-    background-color: transparent;
-    color: var(--cor-destaque);
+    background-color: transparent !important;
+    color: var(--cor-destaque) !important;
 }
 
 .botao-podcast--salvar {
-    background-color: var(--cor-destaque);
-    color: #fff;
+    background-color: var(--cor-destaque) !important;
+    color: #fff !important;
 }
 
 .botao-podcast:hover {
@@ -274,43 +327,18 @@
     outline-offset: 4px;
 }
 
-.pagina-podcast__cabecalho {
-    display: flex;
-    align-items: center;
-    gap: 40px;
-    margin-bottom: 24px;
-}
-
-.pagina-podcast__voltar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-
-    border: 2px solid currentColor;
-    border-radius: 50%;
-    color: var(--cor-texto);
-    text-decoration: none;
-}
-
-.pagina-podcast__voltar:hover {
-    color: var(--cor-destaque);
-}
-
-.pagina-podcast__voltar:focus-visible {
-    outline: 2px solid var(--cor-destaque);
-    outline-offset: 4px;
-}
-
 /* Responsividade */
-
 @media (max-width: 800px) {
-    .formulario-podcast__topo {
-        grid-template-columns: minmax(0, 1fr);
+    .form {
+        flex-direction: column-reverse;
+        align-items: center;
         gap: 32px;
+    }
+
+    .formulario-podcast__topo,
+    .formulario-podcast__dados {
+        max-width: 100%;
+        width: 100%;
     }
 
     .formulario-podcast__inferior {
@@ -324,19 +352,23 @@
         padding: 24px 16px;
     }
 
+    .formulario-podcast {
+        margin: 24px 0;
+    }
+
     .formulario-podcast__numeracao {
         grid-template-columns: minmax(0, 1fr);
         gap: 16px;
     }
 
     .formulario-podcast__acoes {
-        flex-direction: column;
-        gap: 16px;
-        margin-top: 24px;
+        flex-direction: column !important;
+        gap: 16px !important;
+        margin-top: 24px !important;
     }
 
-    .botao-podcast {
-        width: 100%;
+    .formulario-podcast__acoes .botao-podcast {
+        width: 100% !important;
     }
 
     .pagina-podcast__cabecalho {

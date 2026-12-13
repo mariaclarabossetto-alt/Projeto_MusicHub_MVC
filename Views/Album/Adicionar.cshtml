@@ -76,8 +76,7 @@
                 <div class="album__faixa-conteudo">
                     <div class="album__campo">
                         <label for="artistas-album">Nome do(s) artista(s):</label>
-                        <select asp-for="IdArtistas" id="artistas-album" multiple
-                                aria-describedby="artistas-ajuda">
+                        <select asp-for="IdArtistas" id="artistas-album" multiple aria-describedby="artistas-ajuda">
                             @foreach (Artistas artista in (IEnumerable<Artistas>)ViewBag.Artistas)
                             {
                                 <option value="@artista.IdArtista"
@@ -133,9 +132,14 @@
                 </div>
             </details>
 
-            <div class="album__acoes">
-                <button class="album__salvar" type="submit">Salvar e postar</button>
-                <button class="album__cancelar" type="reset">Cancelar</button>
+            <div class="formulario-album__acoes">
+                <a class="botao-album botao-album--descartar" asp-controller="Album"
+                   asp-action="Index">
+                    Descartar
+                </a>
+                <button type="submit" class="botao-album botao-album--salvar">
+                    Salvar
+                </button>
             </div>
         </div>
     </form>

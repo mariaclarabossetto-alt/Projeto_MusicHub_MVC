@@ -101,19 +101,56 @@ section {
   font-size: 0.700rem;
 }
 
-.botao{
-    margin: 40px auto 15px auto;
-    border-radius: var(--raio-botao);
-    max-width: 250px;
-    width: 100%;  
-    padding: 10px 16px;
-    border: none;
+.formulario-usuario__acoes {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+    width: 100%;
+}
+
+.botao-usuario {
+    flex: 1;
+    min-height: 52px;
+    padding: 12px 24px;
+    border: 1px solid var(--cor-destaque);
+    border-radius: var(--raio-campo);
+    font: inherit;
+    font-size: var(--fonte-subtitulo);
+    font-weight: var(--peso-negrito);
     text-transform: uppercase;
-    font-size: 1.1em;
-    font-weight: 600;
-    color: var(--cor-branco);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    background-color: #4AB1DF;
+    box-sizing: border-box;
+    transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.botao-usuario:active {
+    transform: scale(0.98);
+}
+
+.botao-usuario--descartar {
+    background-color: transparent;
+    color: var(--cor-destaque);
+}
+
+.botao-usuario--salvar {
+    background-color: var(--cor-destaque);
+    color: #fff;
+}
+
+.botao-usuario:hover {
+    filter: brightness(1.1);
+}
+
+.botao-usuario:focus-visible {
+    outline: 2px solid var(--cor-texto);
+    outline-offset: 4px;
 }
 
 .dados select {
