@@ -120,6 +120,14 @@ a {
     border-radius: 5px;
 }
 
+.capas div {
+    display: flex;
+    flex-direction: row;
+    gap: 5px
+
+
+}
+
 .music-player-lateral {
 
     grid-column: 2/3;

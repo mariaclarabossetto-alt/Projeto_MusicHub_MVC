@@ -1,0 +1,128 @@
+@using Projeto_MusicHub.ViewModels
+@model EditarUsuarioViewModel
+
+@{
+    ViewData["Title"] = "Editar Usuário";
+    ViewData["BodyClass"] = "pagina-listagem";
+    bool temFotoAtual = !string.IsNullOrWhiteSpace(Model.CaminhoFotoAtual);
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/cadastro-usuario.css" asp-append-version="true">
+}
+
+<main class="conteudo-principal">
+
+    <div class="titulo">
+        <a asp-controller="Usuario" asp-action="Index" aria-label="Voltar">
+
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m14 5-7 7 7 7" />
+            </svg>
+
+        </a>
+        <h1>Editar Usuário</h1>
+    </div>
+
+    <section class="agrupar">
+
+        <article>
+            <span class="add-imagem">
+
+                <input asp-for="Foto" class="selecionar-foto" type="file" id="foto" form="form-usuario"
+                       accept=".jpg,.jpeg,.png,.webp">
+
+                <label for="foto" class="campo-foto" id="campo-foto">
+                    <img id="preview" class="preview-imagem" src="@(temFotoAtual ? Model.CaminhoFotoAtual : "")"
+                         style="@(temFotoAtual ? "display: block;" : "")" alt="Foto atual do usuário">
+                    <div id="conteudo-imagem" style="@(temFotoAtual ? "display: none;" : "")">
+                        <img class="icone-imagem" src="~/imgs/Imagens/Icone_adicionar_usuario.svg" alt="Icone de foto">
+                        <p>Alterar Foto</p>
+                        <p class="clique">Clique para selecionar uma nova foto</p>
+                    </div>
+                </label>
+
+            </span>
+
+            <span asp-validation-for="Foto" class="mensagem-erro"></span>
+
+        </article>
+
+        <form asp-controller="Usuario" asp-action="Editar" method="post" enctype="multipart/form-data" class="form"
+              id="form-usuario">
+            <input asp-for="IdUsuario" type="hidden" />
+            <input asp-for="CaminhoFotoAtual" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
+
+            <!-- NOME -->
+            <div class="dados campo-nome">
+
+                <label asp-for="Nome">Nome completo</label>
+                <input asp-for="Nome" placeholder="Ex: Márcio Oliveira">
+                <span asp-validation-for="Nome" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- EMAIL -->
+            <div class="dados">
+
+                <label asp-for="Email">E-mail</label>
+                <input asp-for="Email" type="email" id="nome" placeholder="Ex.: marcio.oliveira@email.com">
+                <span asp-validation-for="Email" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- NOVA SENHA (OPCIONAL) -->
+            <div class="dados">
+
+                <label asp-for="NovaSenha">Nova senha (opcional)</label>
+                <input asp-for="NovaSenha" type="password" placeholder="Deixe em branco para manter a atual">
+                <span asp-validation-for="NovaSenha" class="mensagem-erro"></span>
+
+            </div>
+
+            <!-- CELULAR -->
+            <div class="dados">
+
+                <label asp-for="Celular">Celular</label>
+                <input asp-for="Celular" type="tel" placeholder="Ex.: (11) 90000-0000">
+                <span asp-validation-for="Celular" class="mensagem-erro"></span>
+
+            </div>
+
+            <div class="dados">
+
+                <label asp-for="TipoUsuario">Tipo de usuário</label>
+
+                <select asp-for="TipoUsuario" id="tipo-usuario">
+                    <option value="">Selecione o tipo de usuário</option>
+                    <option value="Cliente">Cliente</option>
+                    <option value="Administrador">Administrador</option>
+                </select>
+
+                <span asp-validation-for="TipoUsuario" class="mensagem-erro"></span>
+
+            </div>
+
+            <div class="formulario-podcast__acoes">
+                <a class="botao-podcast botao-podcast--descartar" asp-controller="Usuario"
+                   asp-action="Index">
+                    Descartar
+                </a>
+                <button type="submit" class="botao-podcast botao-podcast--salvar">
+                    Salvar
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+@section Scripts {
+    <script src="~/js/cadastro-usuario.js" asp-append-version="true"></script>
+}

@@ -61,6 +61,7 @@
     flex-direction: column;
     gap: 24px;
     min-width: 0;
+
 }
 
 
@@ -243,58 +244,58 @@
 
 /* AÇÕES DO FORMULÁRIO */
 
-.album__acoes {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    margin-top: 48px;
+/* Mantém a coluna da direita com os inputs largos e centraliza só o bloco dos botões */
+.formulario-album__acoes {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: center !important; /* Centraliza o container dos botões embaixo dos inputs */
+    gap: 20px !important;
+    width: 100% !important;
+    margin-top: 24px !important;
 }
 
-.album__salvar {
-    width: 100%;
-    max-width: 425px;
-    padding: 20px 24px;
-
-    border: none;
-    border-radius: var(--raio-botao);
-    background-color: var(--cor-destaque);
-    color: var(--cor-branco);
-
+.botao-album {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 240px !important; /* Ajuste aqui a largura máxima de cada botão */
+    height: 52px !important;
+    margin: 0 !important;
+    padding: 0 24px !important;
+    border: 1px solid var(--cor-destaque);
+    border-radius: var(--raio-campo);
     font: inherit;
     font-size: var(--fonte-subtitulo);
     font-weight: var(--peso-negrito);
     text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     cursor: pointer;
+    box-sizing: border-box;
+    transition: transform 0.15s ease, filter 0.2s ease;
 }
 
-.album__salvar:hover {
-    filter: brightness(1.1);
+.botao-album:active {
+    transform: scale(0.98);
 }
 
-.album__cancelar {
-    padding: 8px 12px;
-    border: none;
+.botao-album--descartar {
     background-color: transparent;
-    color: var(--cor-texto);
-
-    font: inherit;
-    font-size: var(--fonte-pequena);
-    text-transform: uppercase;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-}
-
-.album__cancelar:hover {
     color: var(--cor-destaque);
 }
 
-.album__acoes button:focus-visible {
-    outline: 2px solid var(--cor-texto);
-    outline-offset: 4px;
+.botao-album--salvar {
+    background-color: var(--cor-destaque);
+    color: #fff;
 }
 
+.botao-album:hover {
+    filter: brightness(1.1);
+}
 /* ADAPTAÇÃO PARA TELAS MENORES */
 
 @media (max-width: 900px) {

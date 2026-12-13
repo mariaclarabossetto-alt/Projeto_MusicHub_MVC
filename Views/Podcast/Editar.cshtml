@@ -1,0 +1,104 @@
+@using Projeto_MusicHub_MVC.ViewModels
+@model EditarPodcastViewModel
+
+@{
+    ViewData["Title"] = "Editar podcast";
+    bool temCapaAtual = !string.IsNullOrWhiteSpace(Model.CaminhoCapaAtual);
+
+    var srcCapaAtual = temCapaAtual
+        ? (Model.CaminhoCapaAtual!.StartsWith("/") ? Model.CaminhoCapaAtual : "/" + Model.CaminhoCapaAtual)
+        : Url.Content("~/imgs/Imagens/Icone_adic_imagem.svg");
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/adicionar-podcast.css" asp-append-version="true" />
+}
+
+<main class="pagina-podcast">
+    <div class="pagina-podcast__cabecalho">
+        <a class="pagina-podcast__voltar" asp-controller="Podcast" asp-action="Index"
+           aria-label="Voltar para a lista de podcasts">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m14 5-7 7 7 7" />
+            </svg>
+        </a>
+        <h1 class="pagina-podcast__titulo">Editar podcast</h1>
+    </div>
+
+    <form class="formulario-podcast" asp-controller="Podcast" asp-action="Editar" method="post"
+          enctype="multipart/form-data">
+        <input asp-for="IdPodcast" type="hidden" />
+        <input asp-for="CaminhoCapaAtual" type="hidden" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="formulario-podcast__topo">
+            <div class="capa-podcast">
+                <p class="capa-podcast__titulo">Capa do podcast</p>
+                <div class="capa-podcast__seletor">
+                    <input type="file" class="capa-podcast__arquivo" id="capa-podcast" asp-for="Capa" accept="image/*"
+                           aria-describedby="ajuda-capa">
+                    <label for="capa-podcast"
+                           class="capa-podcast__area @(temCapaAtual ? "capa-podcast__area--preenchida" : "")"
+                           id="area-capa">
+                        <img id="preview-capa" src="@srcCapaAtual" alt="Pré-visualização da capa">
+                        <span class="capa-podcast__chamada" id="nome-capa"
+                              style="@(temCapaAtual ? "display: none;" : "")">Alterar imagem</span>
+                        <span id="ajuda-capa" class="ajuda-capa" style="@(temCapaAtual ? "display: none;" : "")">Clique
+                            para selecionar uma nova foto</span>
+                        </label>
+                    </div>
+                    <span asp-validation-for="Capa" class="text-danger"></span>
+                </div>
+
+                <div class="formulario-podcast__dados">
+                    <div class="campo">
+                        <label asp-for="Nome">Nome do podcast</label>
+                        <input type="text" id="nome-podcast" asp-for="Nome" placeholder="Adicione o nome do seu podcast"
+                               required>
+                        <span asp-validation-for="Nome" class="text-danger"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label asp-for="Descricao">Descrição:</label>
+                        <textarea asp-for="Descricao" id="descricao-podcast" aria-describedby="ajuda-descricao"
+                                  placeholder="Adicione uma descrição para seu podcast." rows="4" maxlength="70"></textarea>
+                        <small class="campo__ajuda" id="ajuda-descricao">Máximo de 70 caracteres</small>
+                        <span asp-validation-for="Descricao" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="formulario-podcast__acoes">
+                <a class="botao-podcast botao-podcast--descartar" asp-controller="Podcast" asp-action="Index">
+                    Descartar
+                </a>
+                <button type="submit" class="botao-podcast botao-podcast--salvar">
+                    Salvar
+                </button>
+            </div>
+        </form>
+    </main>
+
+    @section Scripts {
+        <script>
+            const inputCapa = document.getElementById('capa-podcast');
+            const previewCapa = document.getElementById('preview-capa');
+            const areaCapa = document.getElementById('area-capa');
+            const nomeCapa = document.getElementById('nome-capa');
+            const ajudaCapa = document.getElementById('ajuda-capa');
+
+            inputCapa?.addEventListener('change', function (e) {
+                const file = e.target.files[0];
+
+                if (file && file.type.startsWith('image/')) {
+                    previewCapa.src = URL.createObjectURL(file);
+                    areaCapa.classList.add('capa-podcast__area--preenchida');
+                    nomeCapa.style.display = 'none';
+                    ajudaCapa.style.display = 'none';
+                }
+            });
+        </script>
+    }

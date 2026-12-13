@@ -1,5 +1,15 @@
 document.addEventListener("DOMContentLoaded", function () {
 
+    // Se houver erro em um campo dentro de uma seção recolhida, abre a seção.
+    document.querySelectorAll(".field-validation-error").forEach(function (mensagem) {
+        if (mensagem.textContent.trim() !== "") {
+            const secao = mensagem.closest("details");
+            if (secao) {
+                secao.open = true;
+            }
+        }
+    });
+
     const foto = document.getElementById("foto");
     const preview = document.getElementById("preview");
     const conteudo = document.getElementById("conteudo-imagem");

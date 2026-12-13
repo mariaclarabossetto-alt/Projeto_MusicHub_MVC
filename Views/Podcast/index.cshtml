@@ -1,0 +1,110 @@
+@model IEnumerable<Projeto_MusicHub_MVC.ViewModels.PodcastListaViewModel>
+
+@{
+    ViewData["Title"] = "Podcasts";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/musicas-lista.css" asp-append-version="true" />
+}
+
+<main class="musicas-lista">
+    <div class="musicas-lista__topo">
+        <div class="musicas-lista__titulo-grupo">
+            <a class="musicas-lista__voltar" asp-controller="Home" asp-action="Index" aria-label="Voltar para o início">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="m14 5-7 7 7 7" />
+                </svg>
+            </a>
+            <h1 class="musicas-lista__titulo">Podcasts Cadastrados</h1>
+        </div>
+
+        <a class="musicas-lista__botao-novo" asp-controller="Podcast" asp-action="AdicionarPodcast">
+            + Novo Podcast
+        </a>
+    </div>
+
+    @if (TempData["Erro"] is string erro)
+    {
+        <p class="musicas-lista__vazio" role="alert">@erro</p>
+    }
+
+    <form class="musicas-lista__filtro" asp-controller="Podcast" asp-action="Index" method="get">
+        <input class="musicas-lista__filtro-input" type="search" name="busca" value="@ViewBag.Busca"
+               placeholder="Buscar por nome do podcast ou descrição..." />
+        <button class="musicas-lista__filtro-botao" type="submit">Buscar</button>
+    </form>
+
+    <div class="musicas-lista__tabela-container">
+        @if (!Model.Any())
+        {
+            <p class="musicas-lista__vazio">Nenhum podcast encontrado.</p>
+        }
+        else
+        {
+            <table class="musicas-lista__tabela">
+                <thead>
+                    <tr>
+                        <th>Capa</th>
+                        <th>Podcast</th>
+                        <th>Descrição</th>
+                        <th>Criação</th>
+                        <th>Episódios</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var srcCapa = string.IsNullOrWhiteSpace(item.CaminhoImagem)
+                            ? null
+                            : (item.CaminhoImagem.StartsWith("/") ? item.CaminhoImagem : "/" + item.CaminhoImagem);
+
+                        <tr>
+                            <td>
+                                @if (srcCapa != null)
+                                {
+                                    <img src="@srcCapa" alt="Capa de @item.Nome"
+                                         style="width: 48px; height: 48px; object-fit: cover; border-radius: 6px;" />
+                                }
+                                else
+                                {
+                                    <span>Sem capa</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="musicas-lista__nome-grupo">
+                                    <span class="musicas-lista__nome">@item.Nome</span>
+                                </div>
+                            </td>
+                            <td>@(string.IsNullOrWhiteSpace(item.Descricao) ? "-" : item.Descricao)</td>
+                            <td>@(item.DataCriacao?.ToString("dd/MM/yyyy") ?? "-")</td>
+                            <td>
+                                <a asp-controller="Episodio" asp-action="Index" asp-route-podcastId="@item.IdPodcast">
+                                    @item.QuantidadeEpisodios
+                                </a>
+                            </td>
+                            <td>
+                                <div class="musicas-lista__acoes">
+                                    <a class="musicas-lista__acao musicas-lista__acao--editar"
+                                       asp-controller="Podcast" asp-action="Editar" asp-route-id="@item.IdPodcast">
+                                        Editar
+                                    </a>
+                                    <form asp-controller="Podcast" asp-action="Excluir" asp-route-id="@item.IdPodcast"
+                                          method="post" data-nome="@item.Nome"
+                                          onsubmit="return confirm('Deseja realmente excluir ' + this.dataset.nome + '?');">
+                                        <button type="submit" class="musicas-lista__acao musicas-lista__acao--excluir">
+                                            Excluir
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</main>
