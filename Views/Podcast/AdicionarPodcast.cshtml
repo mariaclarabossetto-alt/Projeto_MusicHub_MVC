@@ -1,0 +1,191 @@
+@using Projeto_MusicHub_MVC.ViewModels
+@model AdicionarPodcastViewModel
+
+@{
+    ViewData["Title"] = "Adicionar podcast";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/adicionar-podcast.css" />
+}
+
+<main class="pagina-podcast">
+    <div class="pagina-podcast__cabecalho">
+        <a class="pagina-podcast__voltar" asp-controller="Podcast" asp-action="Index"
+           aria-label="Voltar para a lista de podcasts">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m14 5-7 7 7 7" />
+            </svg>
+        </a>
+        <h1 class="pagina-podcast__titulo">Adicionar podcast</h1>
+    </div>
+
+    <form class="formulario-podcast" asp-controller="Podcast" asp-action="AdicionarPodcast" method="post"
+          enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="formulario-podcast__topo">
+            <div class="capa-podcast">
+                <p class="capa-podcast__titulo">Capa do podcast</p>
+                <div class="capa-podcast__seletor">
+                    <input type="file" class="capa-podcast__arquivo" id="capa-podcast" asp-for="Capa" accept="image/*"
+                           aria-describedby="ajuda-capa">
+                    <label for="capa-podcast" class="capa-podcast__area" id="area-capa">
+                        <img id="preview-capa" src="~/imgs/Imagens/Icone_adic_imagem.svg" alt="Pré-visualização da capa">
+                        <span class="capa-podcast__chamada" id="nome-capa">Adicionar imagem</span>
+                        <span id="ajuda-capa" class="ajuda-capa">Clique para selecionar a foto do seu podcast</span>
+                    </label>
+                </div>
+                <span asp-validation-for="Capa" class="text-danger"></span>
+            </div>
+
+            <div class="formulario-podcast__dados">
+                <div class="campo">
+                    <label asp-for="Nome">Nome do podcast</label>
+                    <input type="text" id="nome-podcast" asp-for="Nome" placeholder="Adicione o nome do seu podcast"
+                           required>
+                    <span asp-validation-for="Nome" class="text-danger"></span>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="Descricao">Descrição:</label>
+                    <textarea asp-for="Descricao" id="descricao-podcast" aria-describedby="ajuda-descricao"
+                              placeholder="Adicione uma descrição para seu podcast." rows="4" maxlength="70"></textarea>
+                    <small class="campo__ajuda" id="ajuda-descricao">Máximo de 70 caracteres</small>
+                    <span asp-validation-for="Descricao" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="formulario-podcast__inferior">
+            <div class="formulario-podcast__coluna">
+                <div class="audio-podcast">
+                    <p class="audio-podcast__titulo">Áudio:</p>
+                    <div class="audio-podcast__seletor">
+                        <input type="file" class="audio-podcast__arquivo" id="audio-podcast" asp-for="Audio"
+                               accept="audio/*" aria-describedby="ajuda-audio">
+
+                        <label for="audio-podcast" class="audio-podcast__area" id="area-audio">
+                            <img src="~/imgs/Imagens/Icone_adic_audio_microfone.svg" alt="">
+                            <span class="audio-podcast__textos">
+                                <span class="audio-podcast__chamada" id="nome-audio">Adicionar áudio</span>
+                                <span id="ajuda-audio">Clique para adicionar o áudio do seu podcast.</span>
+                            </span>
+                        </label>
+
+                        <div id="preview-audio-container" class="audio-preview">
+                            <div class="audio-preview__topo">
+                                <span id="nome-audio-selecionado" class="audio-preview__nome"></span>
+                                <label for="audio-podcast" class="audio-preview__trocar">Trocar</label>
+                            </div>
+                            <audio id="player-preview-audio" controls class="audio-preview__player"></audio>
+                        </div>
+                    </div>
+                    <span asp-validation-for="Audio" class="text-danger"></span>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="Categoria">Categoria:</label>
+                    <select id="categoria-podcast" asp-for="Categoria">
+                        <option value="" selected disabled>Selecione a categoria</option>
+                        <option value="tecnologia">Tecnologia</option>
+                        <option value="musica">Música</option>
+                        <option value="educacao">Educação</option>
+                        <option value="entretenimento">Entretenimento</option>
+                    </select>
+                    <span asp-validation-for="Categoria" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="formulario-podcast__coluna">
+                <div class="campo">
+                    <label asp-for="Apresentador">Apresentador:</label>
+                    <input id="apresentador-podcast" asp-for="Apresentador" type="text"
+                           placeholder="Nome do apresentador">
+                    <span asp-validation-for="Apresentador" class="text-danger"></span>
+                </div>
+
+                <div class="formulario-podcast__numeracao">
+                    <div class="campo">
+                        <label asp-for="Episodio">Episódio:</label>
+                        <input id="episodio-podcast" asp-for="Episodio" type="number" min="1" step="1"
+                               placeholder="Ex.: 1">
+                        <span asp-validation-for="Episodio" class="text-danger"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label asp-for="Temporada">Temporada:</label>
+                        <input id="temporada-podcast" asp-for="Temporada" type="number" min="1" step="1"
+                               placeholder="Ex.: 1" aria-describedby="ajuda-temporada">
+                        <small id="ajuda-temporada" class="campo__ajuda">Não obrigatório</small>
+                        <span asp-validation-for="Temporada" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="formulario-podcast__acoes">
+            <button type="reset" class="botao-podcast botao-podcast--descartar">
+                Descartar
+            </button>
+            <button type="submit" class="botao-podcast botao-podcast--salvar">
+                Salvar
+            </button>
+        </div>
+    </form>
+</main>
+
+@section Scripts {
+    <script>
+        const inputCapa = document.getElementById('capa-podcast');
+        const previewCapa = document.getElementById('preview-capa');
+        const areaCapa = document.getElementById('area-capa');
+        const nomeCapa = document.getElementById('nome-capa');
+        const ajudaCapa = document.getElementById('ajuda-capa');
+        const iconePadraoCapa = '@Url.Content("~/imgs/Imagens/Icone_adic_imagem.svg")';
+
+        const inputAudio = document.getElementById('audio-podcast');
+        const areaAudio = document.getElementById('area-audio');
+        const previewAudioContainer = document.getElementById('preview-audio-container');
+        const nomeAudioSelecionado = document.getElementById('nome-audio-selecionado');
+        const playerPreviewAudio = document.getElementById('player-preview-audio');
+
+        inputCapa?.addEventListener('change', function (e) {
+            const file = e.target.files[0];
+
+            if (file && file.type.startsWith('image/')) {
+                previewCapa.src = URL.createObjectURL(file);
+                areaCapa.classList.add('capa-podcast__area--preenchida');
+                nomeCapa.style.display = 'none';
+                ajudaCapa.style.display = 'none';
+            }
+        });
+
+        inputAudio?.addEventListener('change', function (e) {
+            const file = e.target.files[0];
+
+            if (file) {
+                areaAudio.style.display = 'none';
+                nomeAudioSelecionado.textContent = file.name;
+                playerPreviewAudio.src = URL.createObjectURL(file);
+                previewAudioContainer.classList.add('audio-preview--ativo');
+            }
+        });
+
+        document.querySelector('.formulario-podcast')?.addEventListener('reset', function () {
+            // Restaura capa
+            previewCapa.src = iconePadraoCapa;
+            areaCapa.classList.remove('capa-podcast__area--preenchida');
+            nomeCapa.style.display = '';
+            ajudaCapa.style.display = '';
+
+            // Restaura áudio
+            playerPreviewAudio.pause();
+            playerPreviewAudio.removeAttribute('src');
+            previewAudioContainer.classList.remove('audio-preview--ativo');
+            areaAudio.style.display = '';
+        });
+    </script>
+}
