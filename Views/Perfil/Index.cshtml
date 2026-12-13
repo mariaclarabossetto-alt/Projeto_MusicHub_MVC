@@ -20,7 +20,8 @@
             <img id="foto-preview" 
                  src="@(temFoto ? Url.Content(Model.CaminhoFoto) : "")" 
                  class="foto-avatar @(temFoto ? "" : "oculto")" 
-                 alt="Foto do usuário" />
+                 alt="Foto do usuário" 
+                 onerror="this.classList.add('oculto'); document.getElementById('foto-placeholder').classList.remove('oculto');"/>
 
             <!-- Placeholder caso ainda não tenha foto -->
             <div id="foto-placeholder" class="foto-placeholder @(temFoto ? "oculto" : "")">
