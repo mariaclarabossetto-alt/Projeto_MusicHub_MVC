@@ -20,32 +20,33 @@
     </div>
 
     <form class="musica__formulario" asp-controller="Musicas" asp-action="Criar" method="post" enctype="multipart/form-data">
-        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
 
         <div class="musica__campos">
             <div class="musica__campo">
                 <label asp-for="NomeMusica">Título da Música</label>
-                <input asp-for="NomeMusica" type="text" placeholder="Ex.: Aquarela" required />
-                <span asp-validation-for="NomeMusica"></span>
+                <input asp-for="NomeMusica" type="text" placeholder="Ex.: Aquarela" />
+                <span asp-validation-for="NomeMusica" class="mensagem-erro"></span>
             </div>
 
             <div class="musica__campo">
                 <label asp-for="Versao">Versão</label>
-                <input asp-for="Versao" type="text" placeholder="Ex.: Ao Vivo ou Remix" required />
-                <span asp-validation-for="Versao"></span>
+                <input asp-for="Versao" type="text" placeholder="Ex.: Ao Vivo ou Remix" />
+                <span asp-validation-for="Versao" class="mensagem-erro"></span>
             </div>
 
             <div class="musica__campo">
                 <label asp-for="IdArtistaPrincipal">Artista Principal</label>
-                <select asp-for="IdArtistaPrincipal" asp-items="Model.Artistas" required>
+                <select asp-for="IdArtistaPrincipal" asp-items="Model.Artistas">
                     <option value="" disabled selected>Selecione o perfil do artista primário</option>
                 </select>
-                <span asp-validation-for="IdArtistaPrincipal"></span>
+                <span asp-validation-for="IdArtistaPrincipal" class="mensagem-erro"></span>
             </div>
 
             <div class="musica__campo">
                 <label asp-for="ArtistasParticipantes">Artistas Participantes</label>
                 <input asp-for="ArtistasParticipantes" type="text" placeholder="Ex.: João Bosco, Ana Castela" />
+                <span asp-validation-for="ArtistasParticipantes" class="mensagem-erro"></span>
             </div>
 
             <div class="musica__campo">
@@ -53,32 +54,38 @@
                 <select asp-for="IdAlbum" asp-items="Model.Albuns">
                     <option value="">Single (Sem álbum)</option>
                 </select>
+                <span asp-validation-for="IdAlbum" class="mensagem-erro"></span>
             </div>
 
             <div class="musica__campo">
                 <label asp-for="Genero">Gênero</label>
                 <input asp-for="Genero" type="text" placeholder="Ex.: MPB" />
+                <span asp-validation-for="Genero" class="mensagem-erro"></span>
             </div>
 
             <div class="musica__campo">
                 <label asp-for="Compositor">Compositor(es) / Letrista(s)</label>
                 <input asp-for="Compositor" type="text" placeholder="Ex.: Toquinho" />
+                <span asp-validation-for="Compositor" class="mensagem-erro"></span>
             </div>
 
             <div class="musica__campo">
                 <label asp-for="Produtora">Produtor(es)</label>
                 <input asp-for="Produtora" type="text" placeholder="Ex.: Toquinho" />
+                <span asp-validation-for="Produtora" class="mensagem-erro"></span>
             </div>
 
             <div class="musica__campo">
                 <label asp-for="Gravadora">Selo / Gravadora</label>
                 <input asp-for="Gravadora" type="text" placeholder="Ex.: MGM MUSIC" aria-describedby="gravadora-ajuda" />
                 <small class="musica__ajuda" id="gravadora-ajuda">Não obrigatório</small>
+                <span asp-validation-for="Gravadora" class="mensagem-erro"></span>
             </div>
 
             <div class="musica__campo">
                 <label asp-for="DataLancamento">Data e Hora de Lançamento</label>
                 <input asp-for="DataLancamento" type="datetime-local" />
+                <span asp-validation-for="DataLancamento" class="mensagem-erro"></span>
             </div>
 
             <div class="musica__campo">
@@ -88,6 +95,7 @@
                     <option value="Publica">Pública</option>
                     <option value="Privada">Privada</option>
                 </select>
+                <span asp-validation-for="Visibilidade" class="mensagem-erro"></span>
             </div>
 
             <div class="musica__campo musica__campo--explicito">
@@ -103,7 +111,7 @@
             <label asp-for="ArquivoAudio" class="musica__arquivo-titulo">Arquivo de Áudio:</label>
             <div class="musica__upload">
                 <input asp-for="ArquivoAudio" type="file" class="musica__upload-input"
-                       accept="audio/*" aria-describedby="audio-ajuda" required />
+                       accept="audio/*" aria-describedby="audio-ajuda" />
                 <label asp-for="ArquivoAudio" class="musica__upload-area">
                     <svg class="musica__upload-icone" xmlns="http://www.w3.org/2000/svg" width="40" height="40"
                          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
@@ -119,7 +127,7 @@
                     </span>
                 </label>
             </div>
-            <span asp-validation-for="ArquivoAudio"></span>
+            <span asp-validation-for="ArquivoAudio" class="mensagem-erro"></span>
         </div>
 
         <div class="musica__acoes">

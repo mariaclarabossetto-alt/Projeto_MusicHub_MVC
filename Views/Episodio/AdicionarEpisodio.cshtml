@@ -22,8 +22,9 @@
         <h1 class="pagina-podcast__titulo">Adicionar Episódio</h1>
     </div>
 
-    <form class="formulario-podcast" asp-action="AdicionarEpisodio" method="post" enctype="multipart/form-data">
-        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <form class="formulario-podcast" asp-controller="Episodio" asp-action="AdicionarEpisodio" method="post"
+          enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
 
         <section class="form">
 
@@ -32,7 +33,7 @@
                 <div class="capa-podcast">
                     <p class="capa-podcast__titulo">Capa do Episódio</p>
                     <div class="capa-podcast__seletor">
-                        <input type="file" class="capa-podcast__arquivo mensagem-erro" id="capa-podcast" asp-for="Capa"
+                        <input type="file" class="capa-podcast__arquivo" id="capa-podcast" asp-for="Capa"
                                accept="image/*" aria-describedby="ajuda-capa">
                         <label for="capa-podcast" class="capa-podcast__area" id="area-capa">
                             <img id="preview-capa" src="~/imgs/Imagens/Icone_adic_imagem.svg"
@@ -43,13 +44,13 @@
                             </span>
                         </label>
                     </div>
-                    <span asp-validation-for="Capa" class="text-danger"></span>
+                    <span asp-validation-for="Capa" class="mensagem-erro"></span>
                 </div>
 
                 <div class="audio-podcast">
                     <p class="audio-podcast__titulo">Áudio:</p>
                     <div class="audio-podcast__seletor" id="seletor-audio">
-                        <input type="file" class="audio-podcast__arquivo mensagem-erro" id="audio-podcast"
+                        <input type="file" class="audio-podcast__arquivo" id="audio-podcast"
                                asp-for="Audio" accept="audio/*" aria-describedby="ajuda-audio">
                         <label for="audio-podcast" class="audio-podcast__area" id="area-audio">
                             <img src="~/imgs/Imagens/Icone_adic_audio_microfone.svg" alt="">
@@ -73,7 +74,7 @@
                             <audio id="player-preview-audio" controls style="width: 100%; height: 32px;"></audio>
                         </div>
                     </div>
-                    <span asp-validation-for="Audio" class="text-danger"></span>
+                    <span asp-validation-for="Audio" class="mensagem-erro"></span>
                 </div>
 
                 <!-- Botões -->
@@ -87,55 +88,56 @@
                     </button>
                 </div>
             </div>
-        
 
-        <!-- COLUNA ESQUERDA (Dados de texto) -->
-        <div class="formulario-podcast__dados">
-            <div class="campo">
-                <label asp-for="Titulo">Título</label>
-                <input class="mensagem-erro" type="text" id="nome-podcast" asp-for="Titulo"
-                       placeholder="Adicione o título do seu episódio">
-                <span asp-validation-for="Titulo" class="text-danger"></span>
-            </div>
-
-            <div class="campo">
-                <label asp-for="Descricao">Descrição:</label>
-                <textarea asp-for="Descricao" id="descricao-podcast" aria-describedby="ajuda-descricao"
-                          placeholder="Adicione uma descrição para seu episódio." rows="4" maxlength="70"></textarea>
-                <small class="campo__ajuda" id="ajuda-descricao">Máximo de 70 caracteres</small>
-                <span asp-validation-for="Descricao" class="text-danger"></span>
-            </div>
-
-            <div class="formulario-podcast__coluna">
+            <!-- COLUNA ESQUERDA (Dados de texto) -->
+            <div class="formulario-podcast__dados">
                 <div class="campo">
-                    <label asp-for="PodcastId">Podcast:</label>
-                    <select id="artista-podcast" asp-for="PodcastId"
-                            asp-items="@(new SelectList(ViewBag.Podcasts, "IdPodcast", "Nome"))">
-                        <option value="">Selecione um podcast...</option>
-                    </select>
-                    <span asp-validation-for="PodcastId" class="text-danger"></span>
+                    <label asp-for="Titulo">Título</label>
+                    <input type="text" id="nome-podcast" asp-for="Titulo"
+                           placeholder="Adicione o título do seu episódio">
+                    <span asp-validation-for="Titulo" class="mensagem-erro"></span>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="Descricao">Descrição:</label>
+                    <textarea asp-for="Descricao" id="descricao-podcast" aria-describedby="ajuda-descricao"
+                              placeholder="Adicione uma descrição para seu episódio." rows="4" maxlength="70"></textarea>
+                    <small class="campo__ajuda" id="ajuda-descricao">Máximo de 70 caracteres</small>
+                    <span asp-validation-for="Descricao" class="mensagem-erro"></span>
+                </div>
+
+                <div class="formulario-podcast__coluna">
+                    <div class="campo">
+                        <label asp-for="PodcastId">Podcast:</label>
+                        <select id="artista-podcast" asp-for="PodcastId"
+                                asp-items="@(new SelectList(ViewBag.Podcasts, "IdPodcast", "Nome"))">
+                            <option value="">Selecione um podcast...</option>
+                        </select>
+                        <span asp-validation-for="PodcastId" class="mensagem-erro"></span>
+                    </div>
+                </div>
+
+                <div class="formulario-podcast__coluna">
+                    <div class="campo">
+                        <label asp-for="Categoria">Categoria:</label>
+                        <input type="text" id="categoria-podcast" asp-for="Categoria"
+                               placeholder="Adicione a categoria. Ex: Informativo">
+                        <span asp-validation-for="Categoria" class="mensagem-erro"></span>
+                    </div>
+                </div>
+
+                <div class="formulario-podcast__coluna">
+                    <div class="campo">
+                        <label asp-for="Convidado">Convidado (Opcional):</label>
+                        <input id="convidado-podcast" asp-for="Convidado" type="text"
+                               placeholder="Nome do convidado">
+                        <span asp-validation-for="Convidado" class="mensagem-erro"></span>
+                    </div>
                 </div>
             </div>
 
-            <div class="formulario-podcast__coluna">
-                <div class="campo">
-                    <label asp-for="Categoria">Categoria:</label>
-                    <input class="mensagem-erro" type="text" id="categoria-podcast" asp-for="Categoria"
-                           placeholder="Adicione a categoria. Ex: Informativo">
-                </div>
-            </div>
-
-            <div class="formulario-podcast__coluna">
-                <div class="campo">
-                    <label asp-for="Convidado">Convidado (Opcional):</label>
-                    <input class="mensagem-erro" id="convidado-podcast" asp-for="Convidado" type="text"
-                           placeholder="Nome do convidado">
-                </div>
-            </div>
-        </div>
-
-    </section>
-</form>
+        </section>
+    </form>
 </main>
 
 @section Scripts {

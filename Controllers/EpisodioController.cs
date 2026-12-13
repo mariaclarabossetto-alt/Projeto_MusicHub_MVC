@@ -126,7 +126,7 @@ namespace Projeto_MusicHub_MVC.Controllers
 
             var viewModel = new AdicionarEpisodioViewModel
             {
-                PodcastId = podcastId ?? 0
+                PodcastId = podcastId
             };
 
             return View(viewModel);
@@ -141,13 +141,9 @@ namespace Projeto_MusicHub_MVC.Controllers
         [RequestFormLimits(MultipartBodyLengthLimit = 104857600)]
         public async Task<IActionResult> AdicionarEpisodio(AdicionarEpisodioViewModel model)
         {
-            if (model.PodcastId <= 0)
+            if (model.PodcastId.HasValue)
             {
-                ModelState.AddModelError(nameof(model.PodcastId), "Selecione um podcast.");
-            }
-            else
-            {
-                bool podcastExiste = await _context.Podcasts.AnyAsync(p => p.IdPodcast == model.PodcastId);
+                bool podcastExiste = await _context.Podcasts.AnyAsync(p => p.IdPodcast == model.PodcastId.Value);
                 if (!podcastExiste)
                 {
                     ModelState.AddModelError(nameof(model.PodcastId), "O podcast selecionado é inválido.");
@@ -159,11 +155,7 @@ namespace Projeto_MusicHub_MVC.Controllers
                 ModelState.AddModelError(nameof(model.Capa), "Formato de imagem inválido. Utilize um arquivo .png, .jpg, .jpeg ou .webp.");
             }
 
-            if (model.Audio == null || model.Audio.Length == 0)
-            {
-                ModelState.AddModelError(nameof(model.Audio), "O arquivo de áudio do episódio é obrigatório.");
-            }
-            else if (!ExtensaoAudioValida(model.Audio.FileName))
+            if (model.Audio is { Length: > 0 } && !ExtensaoAudioValida(model.Audio.FileName))
             {
                 ModelState.AddModelError(nameof(model.Audio), "Formato de áudio inválido. Use .mp3, .wav, .ogg ou .m4a.");
             }
@@ -182,7 +174,7 @@ namespace Projeto_MusicHub_MVC.Controllers
                 caminhoCapa = await SalvarArquivoAsync(model.Capa, "capas");
                 caminhoAudio = await SalvarArquivoAsync(model.Audio, "audios");
 
-                var podcast = await _context.Podcasts.FindAsync(model.PodcastId);
+                var podcast = await _context.Podcasts.FindAsync(model.PodcastId!.Value);
 
                 var episodio = new Episodios
                 {

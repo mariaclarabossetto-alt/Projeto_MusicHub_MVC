@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Mvc;
 using Projeto_MusicHub.Data;
 using Microsoft.EntityFrameworkCore;
@@ -7,7 +6,6 @@ using Projeto_MusicHub.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Projeto_MusicHub.ViewModels;
 using Microsoft.AspNetCore.Authorization;
-
 
 namespace Projeto_MusicHub_MVC.Controllers
 {
@@ -87,6 +85,8 @@ namespace Projeto_MusicHub_MVC.Controllers
                 return View(vm);
             }
 
+            int idArtistaPrincipal = vm.IdArtistaPrincipal!.Value;
+
             // 1. Salvar o arquivo de áudio em wwwroot/audio/musicas
             string? caminhoAudio = null;
             if (vm.ArquivoAudio is { Length: > 0 })
@@ -112,7 +112,7 @@ namespace Projeto_MusicHub_MVC.Controllers
 
                 // 3. Garantir um IdFeat válido (coluna NOT NULL em Musicas)
                 var feat = await _context.Feat
-                    .FirstOrDefaultAsync(f => f.IdArtista == vm.IdArtistaPrincipal);
+                    .FirstOrDefaultAsync(f => f.IdArtista == idArtistaPrincipal);
 
                 if (feat == null)
                 {
@@ -120,7 +120,7 @@ namespace Projeto_MusicHub_MVC.Controllers
                     feat = new Feat
                     {
                         IdFeat = proximoIdFeat,
-                        IdArtista = vm.IdArtistaPrincipal
+                        IdArtista = idArtistaPrincipal
                     };
                     _context.Feat.Add(feat);
                     await _context.SaveChangesAsync();
@@ -145,7 +145,7 @@ namespace Projeto_MusicHub_MVC.Controllers
                 };
 
                 // 5. Vincular Artista Principal (Musicas_Artistas)
-                var artistaPrincipal = await _context.Artistas.FindAsync(vm.IdArtistaPrincipal);
+                var artistaPrincipal = await _context.Artistas.FindAsync(idArtistaPrincipal);
                 if (artistaPrincipal != null)
                 {
                     musica.IdArtista.Add(artistaPrincipal);

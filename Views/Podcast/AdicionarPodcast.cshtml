@@ -24,7 +24,7 @@
 
     <form class="formulario-podcast" asp-controller="Podcast" asp-action="AdicionarPodcast" method="post"
           enctype="multipart/form-data">
-        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div asp-validation-summary="ModelOnly" class="mensagem-erro"></div>
 
         <div class="formulario-podcast__topo">
             <div class="capa-podcast">
@@ -39,15 +39,14 @@
                         <span id="ajuda-capa" class="ajuda-capa">Clique para selecionar a foto do seu podcast</span>
                     </label>
                 </div>
-                <span asp-validation-for="Capa" class="text-danger"></span>
+                <span asp-validation-for="Capa" class="mensagem-erro"></span>
             </div>
 
             <div class="formulario-podcast__dados">
                 <div class="campo">
                     <label asp-for="Nome">Nome do podcast</label>
-                    <input type="text" id="nome-podcast" asp-for="Nome" placeholder="Adicione o nome do seu podcast"
-                           required>
-                    <span asp-validation-for="Nome" class="text-danger"></span>
+                    <input type="text" id="nome-podcast" asp-for="Nome" placeholder="Adicione o nome do seu podcast">
+                    <span asp-validation-for="Nome" class="mensagem-erro"></span>
                 </div>
 
                 <div class="campo">
@@ -55,7 +54,7 @@
                     <textarea asp-for="Descricao" id="descricao-podcast" aria-describedby="ajuda-descricao"
                               placeholder="Adicione uma descrição para seu podcast." rows="4" maxlength="70"></textarea>
                     <small class="campo__ajuda" id="ajuda-descricao">Máximo de 70 caracteres</small>
-                    <span asp-validation-for="Descricao" class="text-danger"></span>
+                    <span asp-validation-for="Descricao" class="mensagem-erro"></span>
                 </div>
             </div>
         </div>
@@ -84,7 +83,7 @@
                             <audio id="player-preview-audio" controls class="audio-preview__player"></audio>
                         </div>
                     </div>
-                    <span asp-validation-for="Audio" class="text-danger"></span>
+                    <span asp-validation-for="Audio" class="mensagem-erro"></span>
                 </div>
 
                 <div class="campo">
@@ -96,7 +95,7 @@
                         <option value="educacao">Educação</option>
                         <option value="entretenimento">Entretenimento</option>
                     </select>
-                    <span asp-validation-for="Categoria" class="text-danger"></span>
+                    <span asp-validation-for="Categoria" class="mensagem-erro"></span>
                 </div>
             </div>
 
@@ -105,7 +104,7 @@
                     <label asp-for="Apresentador">Apresentador:</label>
                     <input id="apresentador-podcast" asp-for="Apresentador" type="text"
                            placeholder="Nome do apresentador">
-                    <span asp-validation-for="Apresentador" class="text-danger"></span>
+                    <span asp-validation-for="Apresentador" class="mensagem-erro"></span>
                 </div>
 
                 <div class="formulario-podcast__numeracao">
@@ -113,7 +112,7 @@
                         <label asp-for="Episodio">Episódio:</label>
                         <input id="episodio-podcast" asp-for="Episodio" type="number" min="1" step="1"
                                placeholder="Ex.: 1">
-                        <span asp-validation-for="Episodio" class="text-danger"></span>
+                        <span asp-validation-for="Episodio" class="mensagem-erro"></span>
                     </div>
 
                     <div class="campo">
@@ -121,7 +120,7 @@
                         <input id="temporada-podcast" asp-for="Temporada" type="number" min="1" step="1"
                                placeholder="Ex.: 1" aria-describedby="ajuda-temporada">
                         <small id="ajuda-temporada" class="campo__ajuda">Não obrigatório</small>
-                        <span asp-validation-for="Temporada" class="text-danger"></span>
+                        <span asp-validation-for="Temporada" class="mensagem-erro"></span>
                     </div>
                 </div>
             </div>
@@ -176,13 +175,11 @@
         });
 
         document.querySelector('.formulario-podcast')?.addEventListener('reset', function () {
-            // Restaura capa
             previewCapa.src = iconePadraoCapa;
             areaCapa.classList.remove('capa-podcast__area--preenchida');
             nomeCapa.style.display = '';
             ajudaCapa.style.display = '';
 
-            // Restaura áudio
             playerPreviewAudio.pause();
             playerPreviewAudio.removeAttribute('src');
             previewAudioContainer.classList.remove('audio-preview--ativo');
