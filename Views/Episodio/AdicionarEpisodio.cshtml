@@ -32,7 +32,7 @@
                 <div class="capa-podcast">
                     <p class="capa-podcast__titulo">Capa do Episódio</p>
                     <div class="capa-podcast__seletor">
-                        <input type="file" class="capa-podcast__arquivo" id="capa-podcast" asp-for="Capa" accept="image/*" aria-describedby="ajuda-capa">
+                        <input type="file" class="capa-podcast__arquivo mensagem-erro" id="capa-podcast" asp-for="Capa" accept="image/*" aria-describedby="ajuda-capa">
                         <label for="capa-podcast" class="capa-podcast__area" id="area-capa">
                             <img id="preview-capa" src="~/imgs/Imagens/Icone_adic_imagem.svg" alt="Pré-visualização da capa"> 
                                  <span class="capa-podcast__chamada" id="nome-capa">Adicionar imagem</span>
@@ -47,7 +47,7 @@
                 <div class="audio-podcast">
                     <p class="audio-podcast__titulo">Áudio:</p>
                     <div class="audio-podcast__seletor" id="seletor-audio">
-                        <input type="file" class="audio-podcast__arquivo" id="audio-podcast" asp-for="Audio" accept="audio/*" aria-describedby="ajuda-audio">
+                        <input type="file" class="audio-podcast__arquivo mensagem-erro" id="audio-podcast" asp-for="Audio" accept="audio/*" aria-describedby="ajuda-audio">
                         <label for="audio-podcast" class="audio-podcast__area" id="area-audio">
                             <img src="~/imgs/Imagens/Icone_adic_audio_microfone.svg" alt="">
                             <span class="audio-podcast__textos">
@@ -86,8 +86,8 @@
             <div class="formulario-podcast__dados">
                 <div class="campo">
                     <label asp-for="Titulo">Título</label>
-                    <input type="text" id="nome-podcast" asp-for="Titulo"
-                           placeholder="Adicione o título do seu episódio" required>
+                    <input class="mensagem-erro" type="text" id="nome-podcast" asp-for="Titulo"
+                           placeholder="Adicione o título do seu episódio" >
                     <span asp-validation-for="Titulo" class="text-danger"></span>
                 </div>
 
@@ -103,7 +103,7 @@
                     <div class="campo">
                         <label asp-for="PodcastId">Podcast:</label>
                         <select id="artista-podcast" asp-for="PodcastId"
-                                asp-items="@(new SelectList(ViewBag.Podcasts, "IdPodcast", "Nome"))" required>
+                                asp-items="@(new SelectList(ViewBag.Podcasts, "IdPodcast", "Nome"))" >
                             <option value="">Selecione um podcast...</option>
                         </select>
                         <span asp-validation-for="PodcastId" class="text-danger"></span>
@@ -113,7 +113,7 @@
                 <div class="formulario-podcast__coluna">
                     <div class="campo">
                         <label asp-for="Categoria">Categoria:</label>
-                        <input type="text" id="categoria-podcast" asp-for="Categoria"
+                        <input class="mensagem-erro" type="text" id="categoria-podcast" asp-for="Categoria"
                                placeholder="Adicione a categoria. Ex: Informativo">
                     </div>
                 </div>
@@ -121,7 +121,7 @@
                 <div class="formulario-podcast__coluna">
                     <div class="campo">
                         <label asp-for="Convidado">Convidado (Opcional):</label>
-                        <input id="convidado-podcast" asp-for="Convidado" type="text" placeholder="Nome do convidado">
+                        <input class="mensagem-erro" id="convidado-podcast" asp-for="Convidado" type="text" placeholder="Nome do convidado">
                     </div>
                 </div>
             </div>
